@@ -1,2 +1,112 @@
 # Degra-Parser-Pb
 Web app that automatically parses pdf from degra and shows it cleanly and individually for your group
+
+## Repository structure
+
+| Folder | Contents |
+|---|---|
+| `parser/` | PDF schedule parsing library (`degra.parser`) and a CLI |
+| `degra-parser-api/` | API (ASP.NET Core, EF Core, PostgreSQL) and `docker-compose.yml` |
+| `degra-parser-web/` | Frontend (Angular) |
+
+## Running in development
+
+### Requirements
+
+- .NET SDK 10
+- Docker (PostgreSQL database and, optionally, the API)
+- Node.js + npm and the Angular CLI: `npm install -g @angular/cli`
+- EF Core tool: `dotnet tool install --global dotnet-ef`
+
+### 1. Database configuration (once)
+
+In `degra-parser-api/`, copy `env.example` to `.env` and set your own values
+(`.env` is in `.gitignore`):
+
+```
+DB_USER=planpb
+DB_PASSWORD=<your-password>
+DB_NAME=planpb
+```
+
+`docker-compose.yml` reads these values from `.env`.
+
+### 2. Database
+
+```bash
+cd degra-parser-api
+docker compose up -d db
+```
+
+The database is available on `localhost:5432` (for DBeaver and for an API run locally).
+
+### 3. Migrations (once, and after every new migration)
+
+The API does **not** apply migrations on startup. Apply them manually:
+
+```bash
+cd degra-parser-api/degra-parser-api
+dotnet ef database update
+```
+
+`dotnet ef` takes the connection string from user-secrets (see below).
+
+### 4. API
+
+There are two options.
+
+**a) In Docker** (API on `http://localhost:8080`):
+
+```bash
+cd degra-parser-api
+docker compose up -d --build
+```
+
+The connection string is defined in `docker-compose.yml` and built from the values in `.env`.
+
+**b) Locally** (Visual Studio or `dotnet run`, API on `http://localhost:5212`):
+
+The connection string is kept in user-secrets, not in the repository:
+
+```bash
+cd degra-parser-api/degra-parser-api
+dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=<DB_NAME>;Username=<DB_USER>;Password=<DB_PASSWORD>"
+dotnet run
+```
+
+The values must match the `.env` file from step 1.
+
+Check: `http://localhost:8080/health/db` (Docker) or `http://localhost:5212/health/db` (local)
+returns `Connection Healthy`.
+
+After startup, `ScheduleSyncService` downloads the PDFs from the URLs in `appsettings.json`
+(`ScheduleSync:Urls`) every `ScheduleSync:IntervalMinutes` minutes and stores the schedules in the database.
+
+### 5. Frontend
+
+```bash
+cd degra-parser-web
+npm install
+ng serve
+```
+
+The app runs on `http://localhost:4200`. Requests to `/api/...` are forwarded to the API
+by the proxy defined in `degra-parser-web/proxy.config.json`. Set its `target` to the API address:
+`http://localhost:8080` (API in Docker) or `http://localhost:5212` (API run locally).
+Restart `ng serve` after changing the file.
+
+## Tests
+
+```bash
+dotnet test
+```
+
+The API tests start their own PostgreSQL container (Testcontainers), so Docker must be running.
+
+## CI/CD
+
+- **CI (backend):** the `CI Backend` GitHub Actions workflow (`.github/workflows/ci-backend.yml`)
+  restores, builds and tests the whole `degra-parser.slnx` solution on pushes and pull requests
+  to `main` and `develop`. It runs only when backend files change.
+- **Frontend CI:** not set up yet.
+- **CD:** not set up yet. There is no automated deployment.
