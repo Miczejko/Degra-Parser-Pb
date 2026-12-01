@@ -1,0 +1,16 @@
+<h2>Plany zajęć</h2>
+
+@if (schedulesLite(); as list) {
+  <ul>
+    @for (s of list; track s.id) {
+      <li>
+        <a [routerLink]="['/schedules', s.id]">{{ s.title }}</a>
+         (aktualizacja: {{ s.updatedAt | date: 'dd.MM.yyyy HH:mm' }})
+        </li>
+    } @empty {
+      <li>Brak planów.</li>
+    }
+  </ul>
+} @else {
+  <p>Ładowanie...</p>
+}

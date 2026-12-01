@@ -1,0 +1,31 @@
+<a routerLink="/">← Wszystkie plany</a>
+
+@if (schedule.isLoading()) {
+  <p>Ładowanie...</p>
+} @else if (schedule.error()) {
+  <p>Nie udało się pobrać planu.</p>
+} @else if (schedule.value(); as s) {
+  <h2>{{ s.title }}</h2>
+  <p>Aktualizacja: {{ s.updatedAt | date: 'dd.MM.yyyy HH:mm' }}</p>
+
+  @for (d of byDay(); track d.day) {
+    <h3>{{ d.day }}</h3>
+    <table>
+      <thead>
+        <tr><th>Godziny</th><th>Przedmiot</th><th>Typ</th><th>Sala</th><th>Prowadzący</th><th>Grupa</th></tr>
+      </thead>
+      <tbody>
+        @for (e of d.entries; track $index) {
+          <tr>
+            <td>{{ e.start }}–{{ e.end }}</td>
+            <td>{{ e.subject }}</td>
+            <td>{{ e.type }}</td>
+            <td>{{ e.room }}</td>
+            <td>{{ e.teacher }}</td>
+            <td>{{ e.group }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}
