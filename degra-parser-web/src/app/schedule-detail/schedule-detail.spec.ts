@@ -1,21 +1,91 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ScheduleDetail } from './schedule-detail';
+import { ClassEntry, Schedule } from '../models';
+
+function entry(day: string, start: string, subject: string): ClassEntry {
+  return {
+    day,
+    start,
+    end: '23:59',
+    subject,
+    subjectShort: null,
+    type: 'Wykład',
+    room: null,
+    teacher: null,
+    group: null,
+    part: null,
+  };
+}
+
+const schedule: Schedule = {
+  id: 'abc',
+  title: 'ISI 1',
+  updatedAt: '2026-11-28T10:00:00+00:00',
+  sourceUrl: 'https://example.com/isi1.pdf',
+  data: {
+    title: 'ISI 1',
+    updatedAt: null,
+    warnings: [],
+    entries: [
+      entry('Wtorek', '10:15', 'Fizyka'),
+      entry('Poniedziałek', '12:00', 'Algebra'),
+      entry('Poniedziałek', '08:30', 'Analiza'),
+    ],
+  },
+};
 
 describe('ScheduleDetail', () => {
-  let component: ScheduleDetail;
-  let fixture: ComponentFixture<ScheduleDetail>;
+  let http: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ScheduleDetail],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(ScheduleDetail);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    http = TestBed.inject(HttpTestingController);
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  afterEach(() => http.verify());
+
+  it('requests the schedule with the id taken from the input', async () => {
+    const fixture = TestBed.createComponent(ScheduleDetail);
+    fixture.componentRef.setInput('id', 'abc');
+    fixture.detectChanges(); // starts the request
+
+    const req = http.expectOne('/api/schedules/abc');
+    expect(req.request.method).toBe('GET');
+    req.flush(schedule);
+  });
+
+  it('groups entries by day in week order and sorts them by start time', async () => {
+    const fixture = TestBed.createComponent(ScheduleDetail);
+    fixture.componentRef.setInput('id', 'abc');
+    fixture.detectChanges(); // starts the request
+    http.expectOne('/api/schedules/abc').flush(schedule);
+    await fixture.whenStable();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h2')?.textContent).toContain('ISI 1');
+    expect(Array.from(el.querySelectorAll('h3')).map((h) => h.textContent?.trim())).toEqual([
+      'Poniedziałek',
+      'Wtorek',
+    ]);
+    const subjects = Array.from(el.querySelectorAll('tbody tr')).map(
+      (tr) => tr.querySelectorAll('td')[1].textContent?.trim(),
+    );
+    expect(subjects).toEqual(['Analiza', 'Algebra', 'Fizyka']);
+  });
+
+  it('shows an error message when the request fails', async () => {
+    const fixture = TestBed.createComponent(ScheduleDetail);
+    fixture.componentRef.setInput('id', 'missing');
+    fixture.detectChanges(); // starts the request
+    http.expectOne('/api/schedules/missing').flush('nope', { status: 404, statusText: 'Not Found' });
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Nie udało się');
   });
 });

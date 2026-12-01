@@ -1,6 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ScheduleList } from './schedule-list/schedule-list';
 
 @Component({
   imports: [RouterOutlet],
@@ -9,5 +8,4 @@ import { ScheduleList } from './schedule-list/schedule-list';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('degra-parser-web');
 }

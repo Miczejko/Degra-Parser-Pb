@@ -95,7 +95,9 @@ by the proxy defined in `degra-parser-web/proxy.config.json`. Set its `target` t
 `http://localhost:8080` (API in Docker) or `http://localhost:5212` (API run locally).
 Restart `ng serve` after changing the file.
 
-## Tests
+## Tests and linting
+
+Backend:
 
 ```bash
 dotnet test
@@ -103,10 +105,19 @@ dotnet test
 
 The API tests start their own PostgreSQL container (Testcontainers), so Docker must be running.
 
+Frontend (from `degra-parser-web/`):
+
+```bash
+npm test -- --no-watch   # unit tests (Vitest)
+npm run lint             # ESLint (angular-eslint)
+```
+
 ## CI/CD
 
 - **CI (backend):** the `CI Backend` GitHub Actions workflow (`.github/workflows/ci-backend.yml`)
   restores, builds and tests the whole `degra-parser.slnx` solution on pushes and pull requests
   to `main` and `develop`. It runs only when backend files change.
-- **Frontend CI:** not set up yet.
+- **CI (frontend):** the `CI Frontend` workflow (`.github/workflows/ci-frontend.yml`) runs
+  `npm run lint`, the unit tests and a production build of `degra-parser-web` on pushes and pull
+  requests to `main` and `develop`. It runs only when frontend files change.
 - **CD:** not set up yet. There is no automated deployment.
