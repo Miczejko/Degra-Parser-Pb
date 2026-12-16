@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 0.2.0, …, M9 = 1.0.0).
+
+## [Unreleased]
+
+### Added
+
+- Pull request template and this changelog.
+
+## [0.1.0] - 2026-12-16
+
+Initial prototype.
+
+### Added
+
+- PDF schedule parser with a CLI.
+- API with background synchronization of schedules from degra and endpoints to read them.
+- PostgreSQL storage with EF Core, Docker Compose setup.
+- Angular frontend with a basic schedule view.
+- CI for backend and frontend.
+- Project documentation in `docs/` (Polish).
+
+[Unreleased]: https://github.com/Miczejko/Degra-Parser-Pb/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Miczejko/Degra-Parser-Pb/releases/tag/v0.1.0
