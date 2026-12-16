@@ -1,0 +1,34 @@
+export interface ScheduleLite {
+    id: string;
+    title: string;
+    updatedAt: string;
+}
+
+export interface Schedule {
+  id: string;
+  title: string;
+  updatedAt: string;
+  sourceUrl: string;
+  data: ParsedSchedule;
+}
+
+export interface ParsedSchedule {
+  title: string | null;
+  updatedAt: string | null;
+  entries: ClassEntry[];
+  warnings: string[];
+  // timeSlots i groups dodamy, jak będą potrzebne
+}
+
+export interface ClassEntry {
+  day: string;
+  start: string;
+  end: string;
+  subject: string;
+  subjectShort: string | null;
+  type: string;
+  room: string | null;
+  teacher: string | null;
+  group: string | null;
+  part: number | null;
+}
