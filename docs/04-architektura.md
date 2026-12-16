@@ -1,0 +1,427 @@
+# 4. Architektura
+
+## 4.1 Stan obecny (grudzień 2026)
+
+| Komponent | Technologia | Stan |
+|---|---|---|
+| `parser/degra.parser` | .NET 10, PdfPig | Parsuje PDF do `Schedule` (`TimeSlots`, `Groups`, `Entries`, `Warnings`). Test inwariantów na 4 PDF-ach w `testData/` |
+| `parser/.../cli` | .NET 10 | Narzędzie wiersza poleceń do ręcznego parsowania |
+| `degra-parser-api` | ASP.NET Core 10, EF Core, Npgsql | `ScheduleSyncService` (BackgroundService) pobiera PDF-y z listy w `appsettings.json`, porównuje hash, parsuje i robi upsert do tabeli `schedules` (wynik parsera w kolumnie `jsonb`). `SchedulesController`: `GET /api/schedules`, `/lite`, `/{id}`. `/health/db` |
+| `api.Test` | xUnit, Testcontainers (PostgreSQL), WebApplicationFactory | Testy bazy, zachowania encji, synchronizacji (fałszywy HTTP i `TimeProvider`) i kontrolera |
+| `degra-parser-web` | Angular 22, signals, `httpResource`, Vitest, ESLint | Lista planów i widok planu pogrupowany po dniach (tabela) |
+| CI | GitHub Actions | `ci-backend.yml` i `ci-frontend.yml`, uruchamiane dla `main` i `develop` |
+| Infrastruktura | Docker Compose | PostgreSQL 17 + API; migracje stosowane ręcznie |
+
+### Dług techniczny do usunięcia przy okazji prac
+
+| Problem | Gdzie | Zadanie |
+|---|---|---|
+| Lista PDF-ów wpisana ręcznie, interwał 1 min | `appsettings.json` | T1.6 |
+| Dzień tygodnia jako polski napis, porównywanie napisów we froncie | `Models.cs`, `schedule-detail.ts` | T1.2 |
+| Brak stabilnego identyfikatora zajęć | `ClassEntry` | T1.4 |
+| `UpdatedAt` oznacza czas synchronizacji, nie publikacji planu na degrze | `Schedule` (API) | T1.7 (dwa osobne pola) |
+| Model frontendu nie ma `groups` i `timeSlots` | `models.ts` | T2.1 |
+| `GET /api/schedules` zwraca wszystkie pełne plany (duża odpowiedź, nieużywane przez front) | `SchedulesController` | T1.7 (usunąć lub ograniczyć) |
+| Kontener API uruchamiany z `ASPNETCORE_ENVIRONMENT: Development` | `docker-compose.yml` | T3.4 |
+| `UseHttpsRedirection` zbędne za Cloudflare (TLS kończy się na proxy) | `Program.cs` | T3.4 |
+| CI nie uruchamia się dla branchy funkcjonalnych | workflows | T0.2 |
+| Biblioteka parsera pisze na konsolę (`Console.WriteLine`) | `PlanParser.cs` | T0.4 (usunąć albo `ILogger`) |
+| Komentarze i komunikaty po polsku (konwencja: angielski, NFR-MAINT-07) | parser, `docker-compose.yml`, workflow CI, `models.ts` | T0.4 |
+
+## 4.2 Architektura docelowa
+
+Struktura repozytorium pozostaje bez zmian (parser, API, web). Wewnątrz API wydzielamy warstwy:
+
+```
+degra-parser-api/
+  degra-parser-api/
+    Domain/          czysta logika bez EF i HTTP: ClassKey, OccurrenceGenerator, ScheduleMatcher,
+                     NoteRelocator, TeacherNameMatcher, IcsWriter, AcademicCalendar
+    Data/            AppDbContext, konfiguracja encji, seed kalendarza
+    Models/          encje EF
+    Services/        BackgroundService: ScheduleSyncService, SourceDiscoveryService,
+                     TeacherSyncService, CleanupService; serwisy aplikacyjne
+    Auth/            uwierzytelnianie ciasteczkiem, sekrety, rate limiting
+    Controllers/     REST API
+    Calendar/        pliki JSON kalendarza akademickiego (np. 2026-zima.json)
+  api.UnitTests/     NOWY: testy jednostkowe Domain/, bez Dockera
+  api.Test/          istniejące testy integracyjne (Testcontainers)
+```
+
+Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko i bez Dockera
+(lokalnie przy każdej zmianie), a integracyjne pozostają w `api.Test`.
+
+### Komponenty i przepływy
+
+1. **SourceDiscoveryService** (co 6 h): pobiera listę planów studiów stacjonarnych z degry (`page=st`),
+   aktualizuje tabelę źródeł (URL, kierunek, semestr). Źródła, które zniknęły, oznacza jako nieaktywne.
+2. **ScheduleSyncService** (co 15 min): dla każdego aktywnego źródła pobiera PDF → hash → przy zmianie:
+   parsuje → walidacja (FR-SYN-03) → dopasowanie stary ↔ nowy (`ScheduleMatcher`) → w jednej transakcji:
+   zapis nowej wersji, zapis historii zmian, przeniesienie wpisów użytkowników (`NoteRelocator`).
+3. **TeacherSyncService** (raz na dobę, w nocy): lista nauczycieli z `page=nau` (`<option value=ID>`),
+   dla każdego strona planu: zajęcia i konsultacje z listy „Szczegółowy rozkład zajęć” / atrybutów `data-content`.
+4. **CleanupService** (raz na dobę): trwałe usuwanie wpisów po karencji, wygasłych kodów parowania,
+   kont nieaktywnych 13 miesięcy.
+5. **API**: odczyt planów, kalendarza i terminów; konto; wpisy i reguły; eksport `.ics`.
+6. **Frontend**: Angular; komunikacja wyłącznie z API pod tą samą domeną (`/api`, `/cal`).
+
+## 4.3 Model danych (docelowy)
+
+Typy: `date`/`time` dla czasu lokalnego zajęć, `timestamptz` (UTC) dla znaczników technicznych.
+
+### Plany
+
+```
+schedules                        -- istniejąca tabela, rozszerzona
+  id                uuid PK
+  source_url        text UNIQUE
+  title             text
+  study_mode        text         -- 'stacjonarne'
+  program           text         -- kierunek, np. 'informatyka'
+  semester_no       int
+  is_active         bool         -- false, gdy plan zniknął z degry
+  content_hash      text
+  data              jsonb        -- surowy wynik parsera (degra.parser.Schedule)
+  synced_at         timestamptz  -- ostatnia zmiana treści (obecne UpdatedAt)
+  checked_at        timestamptz  -- ostatnie sprawdzenie (także bez zmian)
+  last_error        text NULL    -- ostatni błąd pobrania/parsowania/walidacji
+
+schedule_changes
+  id                uuid PK
+  schedule_id       uuid FK → schedules
+  detected_at       timestamptz
+  class_key         text
+  kind              text         -- moved | added | removed
+  old_slot          jsonb NULL   -- {day, start, end, room, teacher}
+  new_slot          jsonb NULL
+  INDEX (schedule_id, detected_at)
+```
+
+Zajęcia nie są spłaszczane do osobnej tabeli (decyzja ADR-012): plan ma kilkaset pozycji, filtrowanie
+w pamięci jest tanie, a `class_key` jest liczony deterministycznie z danych w `data`.
+
+### Kalendarz akademicki
+
+```
+semesters
+  id                text PK      -- np. '2026-zima'
+  starts_on         date
+  ends_on           date
+
+academic_days                    -- jeden wiersz na każdy dzień semestru
+  date              date PK
+  semester_id       text FK → semesters
+  kind              text         -- classes | free
+  acts_as_weekday   int NULL     -- zamiana dni: 1..7 (ISO); NULL = zgodnie z kalendarzem
+  week_type         text NULL    -- I | II | both (I/II); NULL dla dni wolnych (w tym tygodni X)
+  label             text NULL    -- np. 'Święto Niepodległości', 'wg planu piątkowego'
+```
+
+Plik źródłowy jest przepisywany ręcznie z obrazka kalendarza publikowanego przez uczelnię (tabela tygodni:
+wiersze to dni tygodnia, kolumny to tygodnie, dni wolne na czerwono, pod spodem typ tygodnia I / II / I/II / X).
+Format pliku odpowiada obrazkowi, żeby przepisywanie było proste:
+
+```json
+{
+  "id": "2026-zima",
+  "startsOn": "2026-10-01",
+  "endsOn": "2027-02-03",
+  "weeks": [
+    { "from": "2026-10-01", "type": "I" },
+    { "from": "2026-10-05", "type": "II" },
+    { "from": "2026-10-12", "type": "I" },
+    { "from": "2026-10-19", "type": "II" },
+    { "from": "2026-10-26", "type": "I" },
+    { "from": "2026-11-02", "type": "II" },
+    { "from": "2026-11-09", "type": "I" },
+    { "from": "2026-11-16", "type": "II" },
+    { "from": "2026-11-23", "type": "I" },
+    { "from": "2026-11-30", "type": "II" },
+    { "from": "2026-12-07", "type": "I" },
+    { "from": "2026-12-14", "type": "II" },
+    { "from": "2026-12-21", "type": "I" },
+    { "from": "2026-12-28", "type": "X" },
+    { "from": "2027-01-04", "type": "X" },
+    { "from": "2027-01-11", "type": "II" },
+    { "from": "2027-01-18", "type": "I" },
+    { "from": "2027-01-25", "type": "I/II" },
+    { "from": "2027-02-01", "type": "I" }
+  ],
+  "freeDays": [
+    { "from": "2026-11-09", "to": "2026-11-11" },
+    { "from": "2026-12-24", "to": "2027-01-08", "label": "Przerwa świąteczna" }
+  ],
+  "swaps": []
+}
+```
+
+(Kalendarz semestru zimowego 2026/27 odczytany z obrazka; w T1.5 trafia do `Calendar/2026-zima.json`.
+Tygodnie X są pomijane w naprzemienności, a po tygodniu I/II znów jest I, więc typu nie da się pewnie wyliczać wzorem.)
+Każdy tydzień trwa od podanej daty do dnia przed kolejnym wpisem.
+Seed rozwija plik do wierszy `academic_days` (idempotentnie: wstaw lub zaktualizuj). Dni tygodnia typu `X`
+są zapisywane jako wolne (`kind = free`), bo X oznacza tydzień bez zajęć. Weekendy nie mają znaczenia dla studiów
+stacjonarnych. Zamiany dni (`swaps`) mają format `{ "date", "actsAs": "friday", "label" }`; obrazek ich nie
+pokazuje, więc ich źródło to Q-14.
+
+### Nauczyciele
+
+```
+teachers
+  id                int PK       -- ID z degry
+  display_name      text         -- 'Adamski Marcin'
+  surname           text
+  first_name        text
+  title             text NULL    -- 'dr inż.'
+  synced_at         timestamptz
+
+teacher_consultations
+  id                uuid PK
+  teacher_id        int FK → teachers
+  weekday           int
+  starts_at         time
+  ends_at           time
+  room              text NULL
+```
+
+### Konta i sekrety
+
+```
+users
+  id                uuid PK
+  created_at        timestamptz
+  last_seen_at      timestamptz
+  recovery_saved    bool         -- użytkownik potwierdził zapisanie kodu
+  preferences       jsonb        -- {scheduleId, groups[], hiddenSubjects[], icsShowCancelled}
+  changes_seen_at   timestamptz  -- do FR-CHG-03
+
+user_secrets
+  id                uuid PK
+  user_id           uuid FK → users ON DELETE CASCADE
+  kind              text         -- session | recovery | pairing | calendar
+  hash              bytea UNIQUE -- SHA-256 sekretu
+  label             text NULL    -- dla sesji: 'Safari, iOS'
+  created_at        timestamptz
+  last_used_at      timestamptz NULL
+  expires_at        timestamptz NULL   -- pairing: +10 min
+  INDEX (user_id, kind)
+```
+
+Ograniczenia: najwyżej jeden aktywny `recovery` i jeden `calendar` na użytkownika (wymiana = usunięcie starego
+i dodanie nowego w transakcji).
+
+### Wpisy i reguły
+
+```
+notes
+  id                uuid PK
+  user_id           uuid FK → users ON DELETE CASCADE
+  schedule_id       uuid FK → schedules
+  class_key         text NULL    -- NULL = wpis do samego dnia (FR-NOTE-03)
+  date              date
+  starts_at         time NULL    -- termin zajęć, do którego przypięty jest wpis
+  week_pattern      text NULL    -- pozycja w szablonie (rozróżnia zajęcia naprzemienne)
+  kind              text         -- note | exam | cancelled | moved
+  text              text NULL    -- maks. 1000 znaków
+  moved_to_date     date NULL    -- tylko dla kind = moved
+  moved_to_start    time NULL
+  moved_to_end      time NULL
+  moved_to_room     text NULL
+  status            text         -- ok | needs_review
+  created_at, updated_at   timestamptz
+  deleted_at        timestamptz NULL   -- miękkie usunięcie (karencja)
+  INDEX (user_id, schedule_id, date)
+  INDEX (schedule_id, class_key) WHERE deleted_at IS NULL
+
+series_rules  -- odnosi się do jednej pozycji w szablonie: (class_key, starts_at, week_pattern)
+  id                uuid PK
+  user_id           uuid FK → users ON DELETE CASCADE
+  schedule_id       uuid FK → schedules
+  class_key         text
+  starts_at         time         -- które wystąpienie w tygodniu
+  week_pattern      text         -- Every | WeekI | WeekII: pozycja w szablonie, której dotyczy reguła
+  pattern           text         -- every | week1 | week2 | dates
+  valid_from        date NULL
+  valid_to          date NULL
+  dates             date[] NULL  -- dla pattern = dates
+  created_at, updated_at   timestamptz
+  deleted_at        timestamptz NULL
+  UNIQUE (user_id, schedule_id, class_key, starts_at, week_pattern) WHERE deleted_at IS NULL
+```
+
+## 4.4 Kluczowe algorytmy
+
+Wszystkie w `Domain/`, jako czyste funkcje z testami jednostkowymi.
+
+### A. Klucz zajęć (`ClassKey`)
+
+```
+class_key = hex(SHA-256(normalize(subject) | normalize(type) | normalize(group)))[..16]
+normalize(s) = trim, zredukowane wielokrotne spacje, ToUpperInvariant
+```
+
+Bez dnia, godziny, sali i prowadzącego, bo te mogą się zmieniać przy tych samych zajęciach.
+**Uwaga:** zmiana funkcji `normalize` zmienia wszystkie klucze. Taka zmiana wymaga migracji danych
+(przeliczenia `class_key` w `notes`, `series_rules`, `schedule_changes`). Funkcja jest pokryta testem
+z ustalonymi wartościami, żeby zmiana nie przeszła niezauważona.
+
+### B. Dopasowanie wersji planu (`ScheduleMatcher`)
+
+Wejście: zajęcia starej i nowej wersji. Wyjście: lista par i klasyfikacja.
+
+1. Grupowanie po `class_key`.
+2. W każdej grupie: pary z identyczną pozycją (dzień + start + wzorzec tygodni) → `unchanged` (zmiana sali lub prowadzącego
+   jest odnotowywana w szczegółach, ale termin się nie zmienia).
+3. Pozostałe w grupie: parowanie zachłanne po koszcie: ten sam dzień przed innym dniem, potem najmniejsza
+   różnica godziny rozpoczęcia, potem zgodny wzorzec tygodni, przy remisie kolejność w tygodniu. Pary → `moved`.
+4. Stare bez pary → `removed`; nowe bez pary → `added`.
+5. Walidacja: jeśli `removed` > 30% starych zajęć → wersja odrzucona (FR-SYN-03).
+
+Wynik musi być deterministyczny (ta sama para wejść → ten sam wynik).
+
+### C. Przeniesienie wpisów (`NoteRelocator`)
+
+Dla każdej pary `moved` (stary dzień i start → nowy dzień i start) i każdego wpisu z
+`class_key` = klucz, `starts_at` = stary start, `weekday(date)` = stary dzień, `date >= dziś`:
+
+1. Nowa data = data w tym samym tygodniu ISO, przypadająca na nowy dzień; nowy `starts_at`.
+2. Jeśli nowa data nie jest dniem zajęć (dzień wolny, poza semestrem, wykluczona przez typ tygodnia lub regułę),
+   wpis zostaje na nowej dacie ze statusem `needs_review`.
+3. Każda zmiana trafia do komunikatu dla użytkownika (FR-NOTE-08).
+
+Dla `removed`: `deleted_at = now()` dla wpisów i reguł danego klucza. Dla `added` z kluczem, który ma
+wpisy oznaczone jako usunięte w karencji: przywrócenie (`deleted_at = NULL`) i próba dopasowania terminu jak wyżej.
+
+Reguły typu `dates` są przesuwane tak samo (każda data osobno). Reguły `every/week1/week2` pozostają bez zmian,
+aktualizowany jest tylko `starts_at`.
+
+### D. Generowanie terminów (`OccurrenceGenerator`)
+
+Wejście: zajęcia planu po filtrze grup, dni kalendarza akademickiego w zakresie, reguły i wpisy użytkownika (opcjonalnie).
+
+```
+dla każdego dnia d w zakresie:
+  jeśli d.kind = free → pomiń (dzień oznaczony w UI)
+  weekday = d.acts_as_weekday ?? isoWeekday(d.date)
+  dla każdych zajęć z (day = weekday):
+     reguła = reguła użytkownika dla pozycji (class_key, start, week_pattern), jeśli istnieje
+     jeśli reguła:   odbywa się = pasuje(reguła, d)          → pewny
+     w przeciwnym razie:
+        Every       → odbywa się                                       → pewny
+        WeekI       → odbywa się, gdy d.week_type ∈ {I, both}          → niepewny
+        WeekII      → odbywa się, gdy d.week_type ∈ {II, both}         → niepewny
+     jeśli odbywa się: termin(class_key, d.date, start)
+zastosuj wpisy: cancelled → status odwołany; moved → przenieś termin (zachowując pierwotny jako odniesienie);
+                pozostałe wpisy dołącz do terminu
+```
+
+Pierwszeństwo: wpis dla terminu > reguła serii > wzorzec z PDF-a (FR-RULE-03).
+
+**Zajęcia naprzemienne.** W PDF-ie ten sam przedmiot może mieć oba trójkąty w jednym bloku: w `isi5.pdf`
+wykład „Systemy mobilne” (wtorek 14:00, B5) w tygodniu I prowadzi jedna osoba, w tygodniu II druga.
+Obie pozycje mają ten sam `class_key` i godzinę, a różnią się wzorcem tygodni. Dlatego reguły są przypisane do
+pozycji (z `week_pattern`), a nie do samego klucza. Wpisy wskazują termin przez (`class_key`, datę, godzinę).
+W zwykłym tygodniu odbywa się tylko jedna z pozycji, więc termin jest jednoznaczny. W tygodniu I/II mogłyby
+wystąpić obie (Q-14), dlatego wpis zapisuje też `week_pattern` pozycji.
+
+### E. Dopasowanie nauczycieli (`TeacherNameMatcher`)
+
+1. Z nazwy z PDF-a usuń tytuły (`prof.`, `dr hab.`, `dr inż.`, `mgr` itd.) i rozbij na człony.
+2. Postać „A. Borowska” → (inicjał A, nazwisko Borowska); „Anna Borowska” → (Anna, Borowska).
+3. Dopasuj do `teachers` po nazwisku (bez uwzględniania wielkości liter), potem po imieniu lub inicjale.
+4. Dokładnie jeden kandydat → dopasowanie; zero lub kilku → brak (FR-TCH-05).
+
+### F. Konto i sesja
+
+- **Utworzenie** (`POST /api/account`): nowy `users` + sekret `session` (ciasteczko) + sekret `recovery`
+  (zwracany w odpowiedzi jeden raz).
+- **Uwierzytelnianie**: handler ciasteczka → SHA-256 tokenu → wyszukanie w `user_secrets` (kind = session) →
+  `ClaimsPrincipal` z `user_id`. `last_used_at` i `users.last_seen_at` aktualizowane najwyżej raz na godzinę.
+- **Odzyskanie** (`POST /api/account/recover`): hash kodu → znaleziony `recovery` → nowa sesja.
+- **Parowanie**: zalogowane urządzenie tworzy sekret `pairing` (10 min). Nowe urządzenie
+  `POST /api/account/pair` → sekret usunięty, nowa sesja.
+- **Token kalendarza**: sekret `calendar`; `GET /cal/{token}.ics` szuka po hashu, nie wymaga ciasteczka.
+
+### G. Generowanie `.ics` (`IcsWriter`)
+
+- `VCALENDAR` z `VTIMEZONE` Europe/Warsaw, `X-WR-CALNAME`, `REFRESH-INTERVAL;VALUE=DURATION:PT6H`,
+  `X-PUBLISHED-TTL:PT6H`.
+- Każdy termin to osobny `VEVENT` (bez `RRULE`, ADR-011).
+- `UID` = hash(schedule_id, class_key, pierwotna data, pierwotny start) + `@planpb`; przeniesienie
+  przez użytkownika zmienia `DTSTART`, ale nie `UID`.
+- `SUMMARY` = skrót przedmiotu + typ; `LOCATION` = sala; `DESCRIPTION` = pełna nazwa, prowadzący, grupa, notatki.
+- Escapowanie zgodne z RFC 5545 (przecinki, średniki, nowe linie) i zawijanie linii do 75 oktetów.
+
+## 4.5 API (docelowe)
+
+Wszystkie odpowiedzi w JSON (camelCase), błędy jako `ProblemDetails`.
+
+### Publiczne (bez konta)
+
+| Metoda i ścieżka | Opis |
+|---|---|
+| `GET /api/schedules/lite` | Lista planów (istnieje), rozszerzona o kierunek, semestr, `isActive` |
+| `GET /api/schedules/{id}` | Plan ze szczegółami (istnieje) |
+| `GET /api/schedules/{id}/changes?since=` | Historia zmian planu |
+| `GET /api/semesters/current` | Bieżący semestr z dniami |
+| `GET /api/occurrences?scheduleId&groups&from&to` | Terminy w zakresie dat; z ciasteczkiem uwzględnia reguły i wpisy użytkownika |
+| `GET /api/export.ics?scheduleId&groups&weeks` | Jednorazowy eksport (z ciasteczkiem: z korektami) |
+| `GET /api/teachers/{id}` | Nauczyciel z konsultacjami |
+| `GET /cal/{token}.ics` | Subskrypcja kalendarza |
+| `GET /health/db`, `GET /health/sync` | Stan |
+
+### Konto (ciasteczko sesji, oprócz tworzenia, odzyskiwania i parowania)
+
+| Metoda i ścieżka | Opis |
+|---|---|
+| `POST /api/account` | Utworzenie konta; ustawia ciasteczko, zwraca kod odzyskiwania |
+| `GET /api/account` | Dane konta i preferencje |
+| `PUT /api/account/preferences` | Zapis preferencji |
+| `POST /api/account/recovery-code` | Nowy kod odzyskiwania (stary traci ważność) |
+| `POST /api/account/recovery-code/confirm` | Potwierdzenie zapisania kodu |
+| `POST /api/account/recover` | Odzyskanie kodem; ustawia ciasteczko |
+| `POST /api/account/pairing` | Nowy kod parowania (zwraca kod, dane do QR, czas wygaśnięcia) |
+| `POST /api/account/pair` | Zalogowanie kodem parowania; ustawia ciasteczko |
+| `GET /api/account/sessions` | Lista urządzeń |
+| `DELETE /api/account/sessions/{id}` | Wylogowanie urządzenia |
+| `POST /api/account/logout` | Wylogowanie bieżącego urządzenia |
+| `GET /api/account/export` | Eksport danych (JSON) |
+| `DELETE /api/account` | Usunięcie konta |
+| `POST /api/account/calendar-feed` | Nowy token subskrypcji, zwraca URL |
+| `GET/POST/PUT/DELETE /api/notes` | Wpisy (filtrowanie po planie i zakresie dat) |
+| `GET/POST/PUT/DELETE /api/series-rules` | Reguły serii |
+| `GET /api/account/notifications` | Komunikaty o zmianach i przeniesionych wpisach od ostatniej wizyty |
+
+## 4.6 Wdrożenie (docelowe)
+
+Decyzja: ADR-015. Wszystko na darmowych pakietach; jedyny koszt to domena.
+
+```
+przeglądarka ──HTTPS──▶ Cloudflare (DNS, TLS, CDN)  planpb.<domena>
+                          │
+                          ├─ /            → Cloudflare Pages (build Angulara)
+                          └─ /api/*, /cal/* → Pages Function (proxy)
+                                               │  + service token Cloudflare Access
+                                               │  + nagłówek z IP klienta
+                                               ▼
+                         Cloudflare Tunnel ──▶ istniejąca VM Oracle Cloud (współdzielona z inną aplikacją)
+                                               cloudflared → api (Docker) → db (PostgreSQL 17, Docker)
+```
+
+- **Jedna domena dla przeglądarki:** frontend i API są pod `planpb.<domena>`, bo Pages Function przekazuje
+  `/api/*` i `/cal/*` do API. Ciasteczko sesji jest więc ciasteczkiem pierwszej strony (NFR-SEC-02, ADR-007),
+  bez CORS.
+- **Brak otwartych portów na VM:** `cloudflared` nawiązuje połączenie wychodzące. Nazwa hosta źródła
+  (np. `origin.planpb.<domena>`) jest chroniona przez Cloudflare Access: przepuszcza tylko żądania z service tokenem
+  dodawanym przez Pages Function. Firewall VM: tylko SSH (najlepiej też przez Tunnel albo z ograniczeniem IP).
+- **IP klienta:** Pages Function przekazuje `CF-Connecting-IP` w nagłówku `X-Client-IP`. API ufa temu nagłówkowi,
+  bo bezpośredni dostęp do źródła jest zablokowany (NFR-SEC-08).
+- **Wspólna VM:** PlanPB działa obok istniejącej aplikacji, w osobnym projekcie Compose z limitami zasobów (T3.2, R-14).
+  Przy wzroście ruchu przeniesienie na inny serwer tym samym skryptem.
+- **Architektura:** obrazy Dockera wieloarchitekturowe (`amd64` + `arm64`), bo VM Ampere to ARM (kształt VM: Q-15),
+  a lokalnie i przy ewentualnej przeprowadzce może to być x86.
+- **Migracje:** EF Core migration bundle uruchamiany jako krok wdrożenia przed startem nowej wersji API.
+- **Kopie zapasowe:** `pg_dump` z crona, szyfrowane, do Cloudflare R2 (darmowe 10 GB) (NFR-REL-04).
+- **Wdrożenie frontendu:** Cloudflare Pages z integracją GitHub. Każdy PR dostaje podgląd pod osobnym adresem.
+- **Wdrożenie API:** GitHub Actions po merge do `main` buduje obraz, publikuje go w GHCR i wdraża na VM
+  (SSH przez Cloudflare Tunnel albo `docker compose pull` uruchamiany z workflow; szczegóły w T3.5).
+- **Odtworzenie VM:** skrypt `deploy/setup-vm.sh` instaluje Docker, cloudflared i cron kopii (NFR-REL-07).
