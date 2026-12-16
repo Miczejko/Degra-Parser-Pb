@@ -112,12 +112,11 @@ academic_days                    -- jeden wiersz na każdy dzień semestru
   date              date PK
   semester_id       text FK → semesters
   kind              text         -- classes | free
-  acts_as_weekday   int NULL     -- zamiana dni: 1..7 (ISO); NULL = zgodnie z kalendarzem
   week_type         text NULL    -- I | II | both (I/II); NULL dla dni wolnych (w tym tygodni X)
-  label             text NULL    -- np. 'Święto Niepodległości', 'wg planu piątkowego'
+  label             text NULL    -- np. 'Święto Niepodległości', 'Przerwa świąteczna'
 ```
 
-Plik źródłowy jest przepisywany ręcznie z obrazka kalendarza publikowanego przez uczelnię (tabela tygodni:
+Plik źródłowy powstaje z obrazka kalendarza na stronie głównej degry (`rozklad.php?page=st`; tabela tygodni:
 wiersze to dni tygodnia, kolumny to tygodnie, dni wolne na czerwono, pod spodem typ tygodnia I / II / I/II / X).
 Format pliku odpowiada obrazkowi, żeby przepisywanie było proste:
 
@@ -150,8 +149,7 @@ Format pliku odpowiada obrazkowi, żeby przepisywanie było proste:
   "freeDays": [
     { "from": "2026-11-09", "to": "2026-11-11" },
     { "from": "2026-12-24", "to": "2027-01-08", "label": "Przerwa świąteczna" }
-  ],
-  "swaps": []
+  ]
 }
 ```
 
@@ -160,8 +158,10 @@ Tygodnie X są pomijane w naprzemienności, a po tygodniu I/II znów jest I, wi�
 Każdy tydzień trwa od podanej daty do dnia przed kolejnym wpisem.
 Seed rozwija plik do wierszy `academic_days` (idempotentnie: wstaw lub zaktualizuj). Dni tygodnia typu `X`
 są zapisywane jako wolne (`kind = free`), bo X oznacza tydzień bez zajęć. Weekendy nie mają znaczenia dla studiów
-stacjonarnych. Zamiany dni (`swaps`) mają format `{ "date", "actsAs": "friday", "label" }`; obrazek ich nie
-pokazuje, więc ich źródło to Q-14.
+stacjonarnych. Tydzień `I/II` jest zapisywany jako `both`: odbywają się zajęcia obu typów tygodni (Q-14).
+Dni wolne można porównać z harmonogramem roku akademickiego (zarządzenie rektora, PDF na `pb.edu.pl`).
+Zamiany dni („wg rozkładu na piątek”, np. 17.06 i 23.06.2027) są poza zakresem (Q-14): w te dni aplikacja pokazuje
+zwykły plan danego dnia tygodnia.
 
 ### Nauczyciele
 
@@ -301,7 +301,7 @@ Wejście: zajęcia planu po filtrze grup, dni kalendarza akademickiego w zakresi
 ```
 dla każdego dnia d w zakresie:
   jeśli d.kind = free → pomiń (dzień oznaczony w UI)
-  weekday = d.acts_as_weekday ?? isoWeekday(d.date)
+  weekday = isoWeekday(d.date)
   dla każdych zajęć z (day = weekday):
      reguła = reguła użytkownika dla pozycji (class_key, start, week_pattern), jeśli istnieje
      jeśli reguła:   odbywa się = pasuje(reguła, d)          → pewny
@@ -320,8 +320,8 @@ Pierwszeństwo: wpis dla terminu > reguła serii > wzorzec z PDF-a (FR-RULE-03).
 wykład „Systemy mobilne” (wtorek 14:00, B5) w tygodniu I prowadzi jedna osoba, w tygodniu II druga.
 Obie pozycje mają ten sam `class_key` i godzinę, a różnią się wzorcem tygodni. Dlatego reguły są przypisane do
 pozycji (z `week_pattern`), a nie do samego klucza. Wpisy wskazują termin przez (`class_key`, datę, godzinę).
-W zwykłym tygodniu odbywa się tylko jedna z pozycji, więc termin jest jednoznaczny. W tygodniu I/II mogłyby
-wystąpić obie (Q-14), dlatego wpis zapisuje też `week_pattern` pozycji.
+W zwykłym tygodniu odbywa się tylko jedna z pozycji, więc termin jest jednoznaczny. W tygodniu I/II odbywają
+się obie (Q-14), dlatego wpis zapisuje też `week_pattern` pozycji.
 
 ### E. Dopasowanie nauczycieli (`TeacherNameMatcher`)
 

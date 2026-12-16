@@ -6,7 +6,7 @@
 Dokumentacja przygotowana przed rozbudową projektu o notatki, kalendarz akademicki, konto anonimowe,
 eksport do kalendarza i dane nauczycieli. Opisuje, **co** budujemy, **dlaczego** i **w jakiej kolejności**.
 
-Status: **szkic do akceptacji**. Po akceptacji zmiany w zakresie wprowadzamy przez edycję tych plików
+Status: **zaakceptowana** (grudzień 2026). Zmiany w zakresie wprowadzamy przez edycję tych plików
 (w tym samym PR co kod albo osobnym PR z dokumentacją).
 
 ## Spis treści
@@ -34,9 +34,8 @@ tekstu, w osobnym pliku.
 | **Zajęcia** | Jedna pozycja szablonu, np. „Logika, wykład, grupa Wszyscy, wtorek 11:00–11:45, B5” |
 | **Klucz zajęć (`class_key`)** | Stabilny identyfikator zajęć: hash z (przedmiot, typ, grupa). Nie zawiera dnia, godziny, sali ani prowadzącego |
 | **Termin (wystąpienie)** | Konkretne odbycie się zajęć w danym dniu, np. „Logika, 14.10.2026, 11:00” |
-| **Kalendarz akademicki** | Lista dni semestru z informacją: dzień zajęć czy wolny, typ tygodnia, zamiana dni. Uczelnia publikuje go jako obrazek (tabela tygodni z oznaczeniami I, II, I/II, X i dniami wolnymi na czerwono) |
-| **Typ tygodnia** | Oznaczenie tygodnia w kalendarzu akademickim: **I**, **II** (tygodnie naprzemienne), **I/II** (szczegóły: Q-14) albo **X** (tydzień bez zajęć) |
-| **Zamiana dni** | Dzień, w którym obowiązuje plan innego dnia tygodnia, np. „środa wg planu piątkowego” |
+| **Kalendarz akademicki** | Lista dni semestru z informacją: dzień zajęć czy wolny, typ tygodnia. Publikowany jako obrazek na stronie głównej degry (tabela tygodni z oznaczeniami I, II, I/II, X i dniami wolnymi na czerwono) |
+| **Typ tygodnia** | Oznaczenie tygodnia w kalendarzu akademickim: **I**, **II** (tygodnie naprzemienne), **I/II** (zajęcia obu typów) albo **X** (tydzień bez zajęć) |
 | **Wzorzec tygodni (`WeekPattern`)** | Oznaczenie zajęć w PDF-ie: blok pełny = co tydzień, trójkątne pole = tylko tydzień I albo tylko tydzień II (domyślnie lewy górny trójkąt = I, konfigurowalne). Ten sam przedmiot może mieć oba trójkąty, np. wykład prowadzony naprzemiennie przez dwie osoby |
 | **Pozycja w szablonie (`slot`)** | Jedno miejsce zajęć w tygodniowym szablonie: (`class_key`, dzień, godzina rozpoczęcia, wzorzec tygodni). Wpisy i reguły odnoszą się do pozycji, a nie do samego klucza |
 | **Reguła serii** | Korekta użytkownika dla całych zajęć, np. „co tydzień, od 1.10 do 15.11” |

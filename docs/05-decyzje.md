@@ -21,16 +21,17 @@ Generator musi być szybki (NFR-PERF-01) i dobrze przetestowany.
 
 ## ADR-002: Kalendarz akademicki jako jawna lista dni w pliku JSON w repozytorium
 
-**Kontekst.** Typy tygodni (I, II, I/II, X), dni wolne i zamiany dni ustala uczelnia i publikuje je jako jeden obrazek.
+**Kontekst.** Typy tygodni (I, II, I/II, X) i dni wolne są publikowane jako jeden obrazek na stronie głównej degry.
 Przerwy i tygodnie I/II łamią prostą naprzemienność.
 
-**Decyzja.** Plik JSON na semestr, o strukturze odpowiadającej obrazkowi (lista tygodni z typem, dni wolne, zamiany),
+**Decyzja.** Plik JSON na semestr, o strukturze odpowiadającej obrazkowi (lista tygodni z typem, dni wolne),
 rozwijany przy starcie do tabeli `academic_days`. Typ zapisany jawnie dla każdego tygodnia.
 
 **Konsekwencje.** Każdy semestr ma inny kalendarz, więc co semestr trzeba odczytać nowy obrazek i wdrożyć plik.
 Narzędzie `calendar-import` (T1.11) generuje plik z kolorów komórek; człowiek sprawdza wynik na podglądzie w PR. Walidacja pliku
 wyłapuje braki (tydzień bez typu, nakładające się zakresy).
-Zmiana przechodzi przez PR i jest wersjonowana.
+Zmiana przechodzi przez PR i jest wersjonowana. Zamiany dni (1–2 w roku, tylko w przypisie harmonogramu rektora)
+są poza zakresem (Q-14).
 
 **Odrzucone.** Wyliczanie typu tygodnia wzorem (błędy po przerwach i przy tygodniach I/II); automatyczne odczytywanie
 obrazka przez OCR cyfr (zawodne i zbędne: daty wynikają z pozycji komórki i daty startu, a typy tygodni z kolorów); panel administracyjny (koszt budowy nieproporcjonalny do jednej

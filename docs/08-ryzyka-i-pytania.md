@@ -5,7 +5,6 @@
 | ID | Pytanie | Blokuje | Kto / jak ustalić |
 |---|---|---|---|
 | **Q-11** | Domena: jaka nazwa i końcówka? Domen `.pl` nie da się kupić w Cloudflare Registrar: kupujemy u polskiego rejestratora i przenosimy DNS do Cloudflare. Przy nazwie z „pb” zob. R-13. **Odłożone** do researchu | T3.1 | Opiekun |
-| **Q-14** | Kalendarz: (a) co oznacza tydzień **I/II** (25–31 stycznia)? Odbywają się zajęcia obu typów, a może część dni jest „I”, a część „II”? Przy zajęciach naprzemiennych (np. Systemy mobilne) oba warianty naraz nie są możliwe. (b) Czy w tym semestrze są zamiany dni („środa wg planu piątkowego”)? (c) Pod jakim adresem publikowany jest obrazek kalendarza? | T1.5 | Opiekun: ogłoszenie uczelni |
 | **Q-15** | Istniejąca VM: jaki kształt (Ampere A1 ARM czy E2.1.Micro AMD z 1 GB RAM) i ile pamięci jest wolne? Czy druga aplikacja używa już PostgreSQL, Dockera, `cloudflared` albo nginx na portach 80/443? | T3.2 | Opiekun |
 
 ## 8.2 Pytania z odpowiedziami
@@ -24,6 +23,7 @@
 | Q-10 | Co oznacza tydzień X? | Brak zajęć | Dni tygodnia X zapisywane jako wolne (FR-CAL-01, §4.3); pozostałe wątki w Q-14 |
 | Q-12 | Konto Oracle | Istniejąca VM z inną aplikacją o małym ruchu; później ewentualnie przeniesienie (np. Google Cloud) | T3.2: izolacja na wspólnej VM, przenośność; R-14; zasoby VM: Q-15 |
 | Q-13 | Kierunki na start | `INF1`, `INF2`; później ewentualnie pozostałe z listy (nie więcej) | FR-SYN-01, T1.6 |
+| Q-14 | Kalendarz: (a) co oznacza tydzień I/II? (b) czy są zamiany dni? (c) skąd brać kalendarz? | (a) Odbywają się zajęcia z obu typów tygodni, w miarę możliwości: organizacja tego tygodnia jest umowna. (b) Są (np. 17.06 i 23.06.2027 „wg rozkładu na piątek”, w przypisie harmonogramu rektora), ale **pomijamy je**. (c) Obrazek z typami tygodni: strona główna degry (`rozklad.php?page=st`); dni wolne także w harmonogramie roku akademickiego (zarządzenie rektora, PDF na `pb.edu.pl`, bez typów tygodni) | I/II = `both`, terminy z obu wzorców (algorytm D, FR-PLAN-08: niepewne); zamiany dni usunięte z FR-CAL-01, FR-PLAN-06/10, modelu (`acts_as_weekday`, `swaps`) i ADR-002; źródła w procedurze nowego semestru (07) |
 
 ## 8.3 Założenia
 

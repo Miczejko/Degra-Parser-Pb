@@ -43,7 +43,7 @@ Aplikacja webowa (mobile-first), która:
 | Plan dla moich grup | nie | tak (lista tekstowa, trzeba wpisać numery grup) | tak | tak |
 | Oznaczenie tygodni I/II | tak (trójkątne pola) | **nie** | tak | tak |
 | Konkretne daty | nie | nie | tak | tak |
-| Zamiany dni, dni wolne | nie | nie | tak | tak |
+| Dni wolne i typy tygodni w datach | nie | nie | tak | tak |
 | Własne korekty terminów | nie | nie | nie | **tak** |
 | Notatki do terminów | nie | nie | nie | **tak** |
 | Informacja o zmianach planu | nie | nie | nie | **tak** |
