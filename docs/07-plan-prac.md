@@ -30,7 +30,7 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 ## M0: Przygotowanie
 
 #### T0.1 Akceptacja dokumentacji i odpowiedzi na otwarte pytania
-- Przegląd `docs/`, poprawki, odpowiedzi na pytania z [08-ryzyka-i-pytania.md](08-ryzyka-i-pytania.md) (otwarte: Q-11, Q-14, Q-15; pozostałe mają odpowiedzi).
+- Przegląd `docs/`, poprawki, odpowiedzi na pytania z [08-ryzyka-i-pytania.md](08-ryzyka-i-pytania.md) (otwarte: Q-11, Q-15, oba dopiero na M3; pozostałe mają odpowiedzi).
 - **Gotowe, gdy:** dokumentacja ma status „zaakceptowana”, pytania blokujące M1 mają odpowiedzi.
 
 #### T0.2 Rozszerzenie CI i nowy projekt testów jednostkowych
@@ -88,10 +88,10 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 #### T1.5 Kalendarz akademicki
 - Encje `semesters`, `academic_days` + migracja.
 - Format pliku `Calendar/<semestr>.json` (§4.3 w architekturze) + walidacja (daty w zakresie, każdy tydzień ma typ, brak nakładających się zakresów).
-- Seed przy starcie (idempotentny upsert), domenowy `AcademicCalendar` (dzień → rodzaj, efektywny dzień tygodnia, typ tygodnia).
-- Przepisanie obrazka kalendarza bieżącego semestru (2026/27 zima) do pliku. Tydzień X = dni wolne; znaczenie I/II wg Q-14.
+- Seed przy starcie (idempotentny upsert), domenowy `AcademicCalendar` (dzień → rodzaj, typ tygodnia).
+- Przepisanie obrazka kalendarza bieżącego semestru (2026/27 zima) do pliku. Tydzień X = dni wolne; I/II = zajęcia obu typów tygodni (Q-14).
 - `GET /api/semesters/current`.
-- **Wym.:** FR-CAL-01..03, FR-CAL-05. **Testy:** jednostkowe (walidacja pliku, zamiana dni, typy tygodni I/II/I-II/X);
+- **Wym.:** FR-CAL-01..03, FR-CAL-05. **Testy:** jednostkowe (walidacja pliku, typy tygodni I/II/I-II/X);
   integracyjne (seed dwukrotnie = ten sam stan; endpoint).
 
 #### T1.6 Automatyczne wykrywanie planów
@@ -161,7 +161,7 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 - **Wym.:** FR-PLAN-01, -02, -04 (lokalnie). **Zależy:** T2.1, T1.6. **Testy:** frontend (logika wyboru grup, zapis i odczyt preferencji).
 
 #### T2.5 Widok tygodnia
-- Siatka tygodnia z datami (desktop) / lista dni (telefon); nawigacja tydzień wstecz/naprzód/dziś; dni wolne i zamiany z etykietą.
+- Siatka tygodnia z datami (desktop) / lista dni (telefon); nawigacja tydzień wstecz/naprzód/dziś; dni wolne z etykietą.
 - Bez kalendarza dla okresu: szablon bez dat + komunikat.
 - **Wym.:** FR-PLAN-06, -10, FR-CAL-04, NFR-UX-02. **Zależy:** T2.3, T2.4. **Testy:** frontend (stany komponentu, nawigacja).
 
@@ -197,12 +197,14 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
   - własny kontener PostgreSQL albo osobna baza i użytkownik na istniejącym serwerze, jeśli druga aplikacja już go ma;
   - osobna nazwa hosta w Cloudflare Tunnel (ten sam `cloudflared`, jeśli już działa, albo nowy tunel).
 - Skrypt `deploy/setup-vm.sh` (idempotentny) instaluje tylko to, czego brakuje, i nie zmienia konfiguracji drugiej aplikacji.
+  Pliki z repo (np. `docker-compose.prod.yml`) pobiera z `main` albo z tagu wydania, nie z domyślnego brancha (`develop`).
 - Bez usług specyficznych dla Oracle: przeniesienie na inny serwer (np. Google Cloud) = skrypt + odtworzenie kopii.
 - **Wym.:** NFR-REL-07. **Gotowe, gdy:** obie aplikacje działają, a restart PlanPB nie wpływa na drugą.
 
 #### T3.3 Cloudflare Tunnel, Access i Pages
 - Tunnel z VM do `origin.planpb.<domena>`; Cloudflare Access z service tokenem na tę nazwę hosta.
-- Cloudflare Pages z integracją GitHub dla `degra-parser-web` (podglądy PR).
+- Cloudflare Pages z integracją GitHub dla `degra-parser-web` (podglądy PR). **Production branch = `main`** ustawiony
+  jawnie (domyślny branch repo to `develop`, Pages może go podpowiedzieć); `develop` i PR-y jako podglądy.
 - Pages Function `functions/api/[[path]].ts` i `functions/cal/[[path]].ts`: proxy do źródła z service tokenem i nagłówkiem `X-Client-IP`.
 - **Wym.:** NFR-SEC-01, -08, ADR-015. **Testy:** ręczne: bezpośrednie wywołanie `origin.…` bez tokenu → odrzucone;
   ciasteczko sesji ustawiane na domenie frontendu.
@@ -215,6 +217,10 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 
 #### T3.5 Pipeline wdrożenia API
 - Workflow `deploy-api.yml`: build obrazu `linux/arm64` (najlepiej też `amd64`) → GHCR → migration bundle → aktualizacja na VM.
+- Domyślny branch repo to `develop`, więc wdrożenie musi jawnie wskazywać `main`:
+  - wyzwalacz `on: push: branches: [main]` (albo tagi `v*`), nie domyślny branch;
+  - `workflow_dispatch` w UI podpowiada domyślny branch: job z warunkiem `if: github.ref == 'refs/heads/main'`;
+  - workflowy `schedule:` (cron) zawsze działają na domyślnym branchu: nie używać ich do wdrożeń.
 - **Wym.:** NFR-MAINT-04. **Gotowe, gdy:** merge do `main` (lub ręczne uruchomienie) wdraża nową wersję bez ręcznych kroków na serwerze.
 
 #### T3.6 Kopie zapasowe
@@ -427,9 +433,11 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 Wykonywana raz na semestr, gdy uczelnia opublikuje kalendarz (zwykle przed 1 października i przed semestrem letnim).
 Przypomnienie: cykliczne issue w GitHubie oraz ostrzeżenie z FR-CAL-08.
 
-1. Pobranie obrazka kalendarza, zapis w `parser/degra.parser/testData/calendar/<semestr>.png`.
+1. Pobranie obrazka kalendarza ze strony głównej degry (`https://degra.wi.pb.edu.pl/rozklady/rozklad.php?page=st`),
+   zapis w `parser/degra.parser/testData/calendar/<semestr>.png`.
 2. `calendar-import` → `Calendar/<semestr>.json` (albo ręczne przepisanie, jeśli narzędzie zgłosi błąd).
-3. Porównanie podglądu (FR-CAL-07) z obrazkiem; uzupełnienie zamian dni, których obrazek nie pokazuje (Q-14).
+3. Porównanie podglądu (FR-CAL-07) z obrazkiem; kontrola dni wolnych z harmonogramem roku akademickiego
+   (zarządzenie rektora, PDF na `pb.edu.pl`).
 4. PR z plikiem JSON i obrazkiem; walidacja w CI (test seedu); merge i wdrożenie.
 5. Sprawdzenie listy planów na degrze (nowe semestry kierunków `INF1`, `INF2`) i `/health/sync` po pierwszej synchronizacji.
 

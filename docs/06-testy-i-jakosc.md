@@ -23,7 +23,7 @@
    - Pary wersji planu (przed i po zmianie) dla testów dopasowania: tworzone z istniejących PDF-ów
      przez modyfikację sparsowanego JSON-a.
 4. **Przypadki brzegowe obowiązkowe** dla:
-   - generatora terminów: zamiana dni, dzień wolny, tygodnie I, II, I/II i X, początek i koniec semestru, zmiana czasu (DST);
+   - generatora terminów: dzień wolny, tygodnie I, II, I/II i X, początek i koniec semestru, zmiana czasu (DST);
    - dopasowania: kilka wystąpień tego samego klucza, zamiana dwóch zajęć miejscami, masowe zniknięcie (> 30%);
    - przenoszenia wpisów: wpis w przeszłości, termin docelowy w dzień wolny, powrót zajęć w karencji;
    - `.ics`: znaki specjalne w nazwach (przecinek, średnik, polskie znaki), długie linie;
@@ -59,7 +59,8 @@ Zgodnie z ADR-016: kod, komentarze, logi, nazwy w bazie, README, commity i PR-y 
 ### Branche
 
 - `main`: wersja produkcyjna; merge tylko z `develop` (wydanie kamienia milowego) albo hotfix.
-- `develop`: integracja; merge zadań przez PR.
+- `develop`: integracja; merge zadań przez PR. **Domyślny branch repozytorium**: szablon PR-a działa od razu,
+  a `Closes #N` w opisie PR-a zamyka issue (i kartę na tablicy) przy merge'u zadania.
 - Branche zadań: `feature/T1.4-class-key`, `fix/...`, `docs/...`, z `develop`.
 - Jedno zadanie z planu = jeden PR (duże zadania można dzielić, małe łączyć w jeden PR).
 

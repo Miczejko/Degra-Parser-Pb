@@ -27,8 +27,8 @@ Kryteria akceptacji:
 
 | ID | Wymaganie | Prio | Etap |
 |---|---|---|---|
-| FR-CAL-01 | System przechowuje dla semestru: datę początku i końca, dni wolne, zamiany dni („środa wg planu piątkowego”) i typ tygodnia (I, II, I/II, X). Tydzień X oznacza brak zajęć: wszystkie jego dni są wolne | M | M1 |
-| FR-CAL-02 | Kalendarz semestru jest przepisywany ręcznie z obrazka publikowanego przez uczelnię do pliku JSON w repozytorium i wczytywany do bazy przy starcie aplikacji (idempotentnie) | M | M1 |
+| FR-CAL-01 | System przechowuje dla semestru: datę początku i końca, dni wolne i typ tygodnia (I, II, I/II, X). Tydzień X oznacza brak zajęć: wszystkie jego dni są wolne. W tygodniu I/II odbywają się zajęcia obu typów tygodni (Q-14). Zamiany dni („środa wg planu piątkowego”) są poza zakresem (Q-14) | M | M1 |
+| FR-CAL-02 | Kalendarz semestru jest przepisywany z obrazka na stronie głównej degry (`rozklad.php?page=st`) do pliku JSON w repozytorium i wczytywany do bazy przy starcie aplikacji (idempotentnie) | M | M1 |
 | FR-CAL-03 | Typ tygodnia jest zapisany jawnie dla każdego tygodnia, nie wyliczany wzorem (kalendarz zawiera nieregularności, np. tygodnie I/II i X) | M | M1 |
 | FR-CAL-04 | Gdy dla danego okresu nie ma kalendarza, UI pokazuje szablon tygodniowy bez dat z komunikatem | S | M2 |
 | FR-CAL-05 | Kalendarz jest dostępny przez API (dla frontu i do weryfikacji) | M | M1 |
@@ -49,13 +49,13 @@ Kryteria akceptacji:
 | FR-PLAN-07 | Widok „teraz / następne”: trwające zajęcia, następne zajęcia (godzina, sala, czas do rozpoczęcia), pozostałe dzisiaj | S | M2 |
 | FR-PLAN-08 | Terminy niepewne (zajęcia oznaczone w PDF-ie jako tydzień I lub II, bez reguły użytkownika) są wyróżnione wizualnie | S | M6 |
 | FR-PLAN-09 | Szczegóły zajęć: pełna nazwa, skrót, typ, sala, prowadzący, grupa, godziny, notatki | M | M2 |
-| FR-PLAN-10 | Dni wolne i zamiany dni są widoczne w widoku tygodnia | M | M2 |
+| FR-PLAN-10 | Dni wolne są widoczne w widoku tygodnia (z etykietą, np. „Przerwa świąteczna”) | M | M2 |
 
 Kryteria akceptacji:
 
 - **FR-PLAN-02**: wybór Ps 2 automatycznie obejmuje nadrzędną grupę Ćw 1 (według `GroupNode.Parent/Children`).
-- **FR-PLAN-06**: w tygodniu z zamianą „środa wg planu piątkowego” w środę wyświetlają się zajęcia piątkowe,
-  a dzień jest oznaczony komunikatem.
+- **FR-PLAN-06**: w tygodniu I/II wyświetlają się zajęcia z obu typów tygodni (I i II);
+  tydzień X wyświetla się jako tydzień wolny, a nie pusty.
 
 ## 2.4 Zmiany w planie (FR-CHG)
 
