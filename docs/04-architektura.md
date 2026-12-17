@@ -7,7 +7,7 @@
 | `parser/degra.parser` | .NET 10, PdfPig | Parsuje PDF do `Schedule` (`TimeSlots`, `Groups`, `Entries`, `Warnings`). Test inwariantów na 4 PDF-ach w `testData/` |
 | `parser/.../cli` | .NET 10 | Narzędzie wiersza poleceń do ręcznego parsowania |
 | `degra-parser-api` | ASP.NET Core 10, EF Core, Npgsql | `ScheduleSyncService` (BackgroundService) pobiera PDF-y z listy w `appsettings.json`, porównuje hash, parsuje i robi upsert do tabeli `schedules` (wynik parsera w kolumnie `jsonb`). `SchedulesController`: `GET /api/schedules`, `/lite`, `/{id}`. `/health/db` |
-| `api.Test` | xUnit, Testcontainers (PostgreSQL), WebApplicationFactory | Testy bazy, zachowania encji, synchronizacji (fałszywy HTTP i `TimeProvider`) i kontrolera |
+| `api.IntegrationTests` | xUnit, Testcontainers (PostgreSQL), WebApplicationFactory | Testy bazy, zachowania encji, synchronizacji (fałszywy HTTP i `TimeProvider`) i kontrolera |
 | `degra-parser-web` | Angular 22, signals, `httpResource`, Vitest, ESLint | Lista planów i widok planu pogrupowany po dniach (tabela) |
 | CI | GitHub Actions | `ci-backend.yml` i `ci-frontend.yml`, uruchamiane dla `main` i `develop` |
 | Infrastruktura | Docker Compose | PostgreSQL 17 + API; migracje stosowane ręcznie |
@@ -45,11 +45,11 @@ degra-parser-api/
     Controllers/     REST API
     Calendar/        pliki JSON kalendarza akademickiego (np. 2026-zima.json)
   api.UnitTests/     NOWY: testy jednostkowe Domain/, bez Dockera
-  api.Test/          istniejące testy integracyjne (Testcontainers)
+  api.IntegrationTests/  testy integracyjne (Testcontainers)
 ```
 
 Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko i bez Dockera
-(lokalnie przy każdej zmianie), a integracyjne pozostają w `api.Test`.
+(lokalnie przy każdej zmianie), a integracyjne są w `api.IntegrationTests`.
 
 ### Komponenty i przepływy
 

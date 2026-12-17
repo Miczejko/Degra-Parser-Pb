@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | **Parser** | Wynik parsowania prawdziwych PDF-ów: inwarianty (istnieje) i porównanie z zatwierdzonym wynikiem (golden file) | xUnit | `parser/.../degra.parser.test` | lokalnie + CI |
 | **Domena (jednostkowe)** | `ClassKey`, `ScheduleMatcher`, `NoteRelocator`, `OccurrenceGenerator`, `TeacherNameMatcher`, `IcsWriter`, parsery HTML degry, generowanie i weryfikacja sekretów | xUnit | `api.UnitTests` (nowy) | lokalnie przy każdej zmianie + CI |
-| **Integracyjne API** | Endpointy, uwierzytelnianie, rate limiting, migracje, transakcja synchronizacji, seed kalendarza | xUnit + Testcontainers + WebApplicationFactory (istnieje) | `api.Test` | CI, lokalnie z Dockerem |
+| **Integracyjne API** | Endpointy, uwierzytelnianie, rate limiting, migracje, transakcja synchronizacji, seed kalendarza | xUnit + Testcontainers + WebApplicationFactory (istnieje) | `api.IntegrationTests` | CI, lokalnie z Dockerem |
 | **Frontend jednostkowe** | Serwisy, filtr grup, wyliczenia dat, komponenty (renderowanie stanów: ładowanie, błąd, puste) | Vitest (istnieje) | `degra-parser-web/src` | lokalnie + CI |
 | **E2E** | Krytyczne ścieżki: wybór grup → plan; utworzenie konta → notatka → odzyskanie konta na „drugim urządzeniu” | Playwright | `degra-parser-web/e2e` | CI (od M5) |
 | **Ręczne** | Subskrypcja kalendarza w iOS, Google Calendar i Outlook; PWA na iPhonie i Androidzie | lista kontrolna 6.4 | — | przed wydaniem M7 i M9 |
