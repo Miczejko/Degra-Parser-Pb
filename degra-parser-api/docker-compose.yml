@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      - "5432:5432"          # do podglądu z DBeavera / API odpalanego z VS; na serwerze usuń
+      - "5432:5432"          # for DBeaver / API run from VS; remove on the server
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

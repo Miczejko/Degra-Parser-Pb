@@ -33,4 +33,8 @@ File.WriteAllText(jsonPath, json);
 
 Console.Error.WriteLine($"Classes: {schedule.Entries.Count}");
 
+// The parser library does not write to the console; the CLI shows its warnings instead
+foreach (var warning in schedule.Warnings)
+    Console.Error.WriteLine($"Warning: {warning}");
+
 

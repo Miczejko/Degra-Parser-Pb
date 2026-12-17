@@ -17,7 +17,7 @@ export interface ParsedSchedule {
   updatedAt: string | null;
   entries: ClassEntry[];
   warnings: string[];
-  // timeSlots i groups dodamy, jak będą potrzebne
+  // timeSlots and groups will be added when needed
 }
 
 export interface ClassEntry {

@@ -23,9 +23,9 @@
             var pdf = PdfDocument.Open(pdfPath);
             var page = pdf.GetPage(1);
 
-            Console.WriteLine($"Strona: {page.Width} x {page.Height}");
-
             List<ClassEntry> classEntries = new List<ClassEntry>();
+            //Problems found while parsing (skipped blocks, unrecognized text); returned in Schedule.Warnings
+            List<string> warnings = new List<string>();
 
             var h = page.Height;
             var words = ExtractRuns(page, h);   
@@ -34,13 +34,6 @@
 
             //Top position of the grid containing the schedule, used to filter out blocks that are not classes
             double gridTop = timeslots.Min(s => s.Box.Top) - 3;
-
-            foreach (var ts in timeslots)
-                Console.WriteLine($"Slot: {ts.Start} - {ts.End}, Box: {ts.Day}");
-
-            Console.WriteLine("------------------------------------------");
-
-            Console.WriteLine($"Liter: {page.Letters.Count}, słów: {words.Count()}, ścieżek: {page.Paths.Count}");
 
             var shapes = new List<(Box Box, bool Triangle)>();
 
@@ -52,7 +45,6 @@
             //Adding all blocks to the shapes list, along with their bounding box and whether they are triangles or not
             foreach (var colorBoxes in byColor)
             {
-                Console.WriteLine($"Kolor {colorBoxes.Key}: {colorBoxes.Count()} bloków");
                 foreach (var p in colorBoxes)
                 {
                     var r = p.GetBoundingRectangle();
@@ -70,10 +62,6 @@
                 .ToList();
 
             var headers = ExtractHeaders(blocks, words, gridTop);
-            foreach (HeaderColumn header in headers)
-            {
-                Console.WriteLine(header.Category);
-            }
 
             //Adding text runs to the blocks, and creating ClassEntry objects for each block
             foreach (var b in blocks.Where(b => b.Box.Top > gridTop - 1.5))
@@ -89,7 +77,7 @@
 
                 if (timeSlots.Count == 0)
                 {
-                    Console.WriteLine($"  ! Blok bez godzin: {b.Box}");
+                    warnings.Add($"Block without time slots at ({b.Box.Left:F0}, {b.Box.Top:F0}), skipped");
                     continue;
                 }
 
@@ -101,22 +89,20 @@
                     var cell = ParseText(lines);
                     if (cell is null)
                     {
-                        Console.WriteLine($"  ! Nie rozpoznano tekstu: \"{string.Join(" | ", lines)}\"");
+                        warnings.Add($"Unrecognized cell text, skipped: \"{string.Join(" | ", lines)}\"");
                         continue;
                     }
-
-                    Console.WriteLine($"Blok {b}");
 
                     classEntries.Add(new ClassEntry(
                         dayNames.TryGetValue(timeSlots.First().Day, out string? dayName) ? dayName : "Nieznany",
                         timeSlots.First().Start,
                         timeSlots.Last().End,
                         cell.Subject,
-                        cell.Short,     // skrót przedmiotu
-                        cell.Type,      // typ zajęć
-                        cell.Room,      // sala
-                        cell.Teacher,   // nauczyciel
-                        group,          // grupa
+                        cell.Short,     // subject abbreviation
+                        cell.Type,      // class type
+                        cell.Room,      // room
+                        cell.Teacher,   // teacher
+                        group,          // group
                         b.IsSplit ? i + 1 : null));
 
                 }
@@ -125,7 +111,7 @@
             List<GroupNode> groups = makeGroups(headers);   //all groups, with their parent/child relationships
             List<TimePeriod> periods = makeTimePeriods(timeslots);  //all time periods, with their start/end times and the 45-minute units that make them up
 
-            return new Schedule("test", "0", periods, groups, classEntries, new List<string>());
+            return new Schedule("test", "0", periods, groups, classEntries, warnings);
         }                         
     }
 }

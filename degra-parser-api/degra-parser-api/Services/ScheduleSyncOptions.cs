@@ -1,5 +1,3 @@
-using static System.Net.WebRequestMethods;
-
 namespace degra_parser_api.Services
 {
     public class ScheduleSyncOptions

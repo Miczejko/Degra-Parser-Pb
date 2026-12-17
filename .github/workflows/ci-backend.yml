@@ -1,7 +1,7 @@
 name: CI Backend
 
-# Build + testy całego backendu .NET (API, parser, CLI) z jednej solucji degra-parser.slnx.
-# Odpala się tylko wtedy, gdy zmiana dotyczy backendu, żeby zmiany we froncie go nie uruchamiały.
+# Build and test the whole .NET backend (API, parser, CLI) from the degra-parser.slnx solution.
+# Runs only when the change touches the backend, so frontend-only changes do not trigger it.
 on:
   push:
     branches: [main, develop, 'feature/**']
@@ -17,9 +17,9 @@ on:
       - 'parser/**'
       - 'degra-parser.slnx'
       - '.github/workflows/ci-backend.yml'
-  workflow_dispatch: # ręczne uruchomienie z zakładki Actions
+  workflow_dispatch: # manual run from the Actions tab
 
-# Nowy push na ten sam branch/PR anuluje poprzedni, jeszcze trwający run
+# A new push to the same branch/PR cancels the previous run that is still in progress
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
