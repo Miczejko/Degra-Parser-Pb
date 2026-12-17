@@ -88,6 +88,8 @@ namespace degra_parser_api.Services
                 var parsed = degra.parser.PlanParser.Parse(tempPath);
                 logger.LogInformation("[{Url}] Parsed {Entries} entries, {Warnings} warning(s)",
                     url, parsed.Entries.Count, parsed.Warnings.Count);
+                foreach (var warning in parsed.Warnings)
+                    logger.LogWarning("[{Url}] Parser warning: {Warning}", url, warning);
 
                 var now = time.GetUtcNow();
                 if (existing is null)
