@@ -19,7 +19,7 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         ],
         Warnings: ["ostrzeżenie"]);
 
-    // Rekordy z listami nie mają równości strukturalnej, więc porównujemy JSON.
+    // Records with lists have no structural equality, so we compare JSON.
     private static string Json(Parsed s) => JsonSerializer.Serialize(s, JsonOpts.Default);
 
     private static Schedule NewSchedule(Guid? id = null) => new()
