@@ -2,7 +2,7 @@ name: CI Frontend
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, 'feature/**']
     paths:
       - 'degra-parser-web/**'
       - '.github/workflows/ci-frontend.yml'
