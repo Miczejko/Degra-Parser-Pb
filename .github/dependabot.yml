@@ -1,5 +1,6 @@
 # Weekly dependency updates. PRs target the default branch (develop).
-# Minor and patch updates are grouped into one PR per ecosystem; major updates come as separate PRs.
+# Each ecosystem gets at most two PRs a week: one for minor and patch updates, one for major updates.
+# Groups span all listed directories, so a package used by several projects is bumped in one PR.
 version: 2
 updates:
   - package-ecosystem: nuget
@@ -11,14 +12,23 @@ updates:
     groups:
       nuget-minor-patch:
         update-types: [minor, patch]
+      nuget-major:
+        update-types: [major]
 
   - package-ecosystem: npm
     directory: /degra-parser-web
     schedule:
       interval: weekly
+    ignore:
+      # @angular/build 22 does not accept TypeScript 7 as a peer (npm ERESOLVE, closed PR #30).
+      # Upgrade TypeScript together with Angular as a separate task.
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+      npm-major:
+        update-types: [major]
 
   - package-ecosystem: github-actions
     directory: /
@@ -27,3 +37,5 @@ updates:
     groups:
       actions-minor-patch:
         update-types: [minor, patch]
+      actions-major:
+        update-types: [major]
