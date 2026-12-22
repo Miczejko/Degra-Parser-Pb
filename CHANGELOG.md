@@ -11,6 +11,8 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 ### Added
 
 - Pull request template and this changelog.
+- Golden file tests for the parser: the full parse result of every PDF in `testData/` is compared with an approved
+  `*.expected.json` snapshot; `UPDATE_GOLDEN=1` regenerates the snapshots for an intended change.
 
 ## [0.1.0] - 2026-12-16
 
