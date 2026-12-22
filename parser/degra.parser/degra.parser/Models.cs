@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace degra.parser
 {
@@ -20,7 +21,9 @@ namespace degra.parser
     public record GroupNode(string Name, string Category, string? Parent, List<string> Children);
 
     public record ClassEntry(
-        string Day,
+        // Serialized as an English name ("Monday"), not a number: readable in JSON, and no confusion
+        // between .NET numbering (Sunday = 0) and ISO numbering (Sunday = 7).
+        [property: JsonConverter(typeof(JsonStringEnumConverter<DayOfWeek>))] DayOfWeek Day,
         string Start,
         string End,
         string Subject,

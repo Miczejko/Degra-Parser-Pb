@@ -1,3 +1,5 @@
+import { Weekday } from './weekdays';
+
 export interface ScheduleLite {
     id: string;
     title: string;
@@ -21,7 +23,7 @@ export interface ParsedSchedule {
 }
 
 export interface ClassEntry {
-  day: string;
+  day: Weekday;
   start: string;
   end: string;
   subject: string;

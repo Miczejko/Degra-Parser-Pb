@@ -4,8 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ScheduleDetail } from './schedule-detail';
 import { ClassEntry, Schedule } from '../models';
+import { Weekday } from '../weekdays';
 
-function entry(day: string, start: string, subject: string): ClassEntry {
+function entry(day: Weekday, start: string, subject: string): ClassEntry {
   return {
     day,
     start,
@@ -30,9 +31,9 @@ const schedule: Schedule = {
     updatedAt: null,
     warnings: [],
     entries: [
-      entry('Wtorek', '10:15', 'Fizyka'),
-      entry('Poniedziałek', '12:00', 'Algebra'),
-      entry('Poniedziałek', '08:30', 'Analiza'),
+      entry('Tuesday', '10:15', 'Fizyka'),
+      entry('Monday', '12:00', 'Algebra'),
+      entry('Monday', '08:30', 'Analiza'),
     ],
   },
 };
@@ -60,7 +61,7 @@ describe('ScheduleDetail', () => {
     req.flush(schedule);
   });
 
-  it('groups entries by day in week order and sorts them by start time', async () => {
+  it('groups entries by day in week order, shows Polish day names and sorts by start time', async () => {
     const fixture = TestBed.createComponent(ScheduleDetail);
     fixture.componentRef.setInput('id', 'abc');
     fixture.detectChanges(); // starts the request

@@ -3,8 +3,7 @@ import { Component, computed, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Schedule } from '../models';
-
-const DAY_ORDER = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
+import { WEEKDAY_LABELS, WEEKDAYS } from '../weekdays';
 
 @Component({
   selector: 'app-schedule-detail',
@@ -19,9 +18,10 @@ export class ScheduleDetail {
 
   protected readonly byDay = computed(() => {
     const entries = this.schedule.value()?.data.entries ?? [];
-    return DAY_ORDER
+    return WEEKDAYS
       .map(day => ({
         day,
+        label: WEEKDAY_LABELS[day],
         entries: entries
           .filter(e => e.day === day)
           .sort((a, b) => a.start.localeCompare(b.start)),

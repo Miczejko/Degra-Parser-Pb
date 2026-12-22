@@ -226,7 +226,7 @@
   ],
   "Entries": [
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "KOMUNIKACJA CZŁOWIEK - KOMPUTER",
@@ -238,7 +238,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "KCK",
@@ -250,7 +250,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "KCK",
@@ -262,7 +262,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "KCK",
@@ -274,7 +274,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "KCK",
@@ -286,7 +286,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "KCK",
@@ -298,7 +298,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "KCK",
@@ -310,7 +310,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "KCK",
@@ -322,7 +322,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "KCK",
@@ -334,7 +334,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "KCK",
@@ -346,7 +346,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "KCK",
@@ -358,7 +358,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "KCK",
@@ -370,7 +370,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Sem.",
@@ -382,7 +382,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Sem.",
@@ -394,7 +394,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Sem.",
@@ -406,7 +406,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Sem.",
@@ -418,7 +418,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Sem.",
@@ -430,7 +430,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Sem.",
@@ -442,7 +442,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Sem.",
@@ -454,7 +454,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Sem.",
@@ -466,7 +466,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Sem.",
@@ -478,7 +478,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "08:30",
       "End": "11:00",
       "Subject": "Dokumentacja biznesowa",
@@ -490,7 +490,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "11:00",
       "End": "13:30",
       "Subject": "Dokumentacja biznesowa",
@@ -502,7 +502,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "16:45",
       "Subject": "Zarządzanie projektami",
@@ -514,7 +514,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:45",
       "End": "19:10",
       "Subject": "Zarządzanie projektami",
@@ -526,7 +526,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "08:30",
       "End": "11:00",
       "Subject": "Organizacja i zarządzanie",
@@ -538,7 +538,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:45",
       "End": "15:30",
       "Subject": "Organizacja i zarządzanie",
