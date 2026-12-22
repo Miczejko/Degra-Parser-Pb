@@ -1,0 +1,554 @@
+{
+  "Title": "test",
+  "UpdatedAt": "0",
+  "TimeSlots": [
+    {
+      "Number": 1,
+      "Start": "08:30",
+      "End": "10:00",
+      "Units": [
+        {
+          "Start": "08:30",
+          "End": "09:15"
+        },
+        {
+          "Start": "09:15",
+          "End": "10:00"
+        }
+      ]
+    },
+    {
+      "Number": 2,
+      "Start": "10:15",
+      "End": "11:45",
+      "Units": [
+        {
+          "Start": "10:15",
+          "End": "11:00"
+        },
+        {
+          "Start": "11:00",
+          "End": "11:45"
+        }
+      ]
+    },
+    {
+      "Number": 3,
+      "Start": "12:00",
+      "End": "13:30",
+      "Units": [
+        {
+          "Start": "12:00",
+          "End": "12:45"
+        },
+        {
+          "Start": "12:45",
+          "End": "13:30"
+        }
+      ]
+    },
+    {
+      "Number": 4,
+      "Start": "14:00",
+      "End": "15:30",
+      "Units": [
+        {
+          "Start": "14:00",
+          "End": "14:45"
+        },
+        {
+          "Start": "14:45",
+          "End": "15:30"
+        }
+      ]
+    },
+    {
+      "Number": 5,
+      "Start": "16:00",
+      "End": "17:30",
+      "Units": [
+        {
+          "Start": "16:00",
+          "End": "16:45"
+        },
+        {
+          "Start": "16:45",
+          "End": "17:30"
+        }
+      ]
+    },
+    {
+      "Number": 6,
+      "Start": "17:40",
+      "End": "19:10",
+      "Units": [
+        {
+          "Start": "17:40",
+          "End": "18:25"
+        },
+        {
+          "Start": "18:25",
+          "End": "19:10"
+        }
+      ]
+    },
+    {
+      "Number": 7,
+      "Start": "19:20",
+      "End": "20:50",
+      "Units": [
+        {
+          "Start": "19:20",
+          "End": "20:05"
+        },
+        {
+          "Start": "20:05",
+          "End": "20:50"
+        }
+      ]
+    }
+  ],
+  "Groups": [
+    {
+      "Name": "Ćw 1",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 1"
+      ]
+    },
+    {
+      "Name": "Ćw 2",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 3"
+      ]
+    },
+    {
+      "Name": "Ćw 3",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 5"
+      ]
+    },
+    {
+      "Name": "Ćw 4",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 7"
+      ]
+    },
+    {
+      "Name": "Ćw 5",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 9"
+      ]
+    },
+    {
+      "Name": "Ćw 6",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 11"
+      ]
+    },
+    {
+      "Name": "Ps 1",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 2",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 3",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 4",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 5",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 6",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 7",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 8",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 9",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 10",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 11",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    }
+  ],
+  "Entries": [
+    {
+      "Day": "Środa",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "KOMUNIKACJA CZŁOWIEK - KOMPUTER",
+      "SubjectShort": "KCK",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "Karol Wójcik",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "Karol Wójcik",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 10",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "Karol Wójcik",
+      "Group": "Ps 9",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "T. Dimitrova-Grekow",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "KCK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "dr M. Skoczylas",
+      "Group": "Ps 11",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "prof. K. Saeed",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "prof. K. Saeed",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "prof. J. Stepaniuk",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "prof. J. Stepaniuk",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A027",
+      "Teacher": "dr inż. Eugenia Busłowska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "dr A. Łupińska-Dubicka",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "dr A. Łupińska-Dubicka",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A213",
+      "Teacher": "dr inż. Dorota Duda",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Sem.",
+      "SubjectShort": null,
+      "Type": "Seminarium",
+      "Room": "A227",
+      "Teacher": "dr inż. Marek Tabędzki",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "08:30",
+      "End": "11:00",
+      "Subject": "Dokumentacja biznesowa",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C22",
+      "Teacher": "dr Agnieszka Konopelko",
+      "Group": "Ćw 6",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "11:00",
+      "End": "13:30",
+      "Subject": "Dokumentacja biznesowa",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C22",
+      "Teacher": "dr Agnieszka Konopelko",
+      "Group": "Ćw 5",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "16:45",
+      "Subject": "Zarządzanie projektami",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C22",
+      "Teacher": "prof. dr hab. inż. Zbigniew Skibko",
+      "Group": "Ćw 1",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:45",
+      "End": "19:10",
+      "Subject": "Zarządzanie projektami",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C22",
+      "Teacher": "prof. dr hab. inż. Zbigniew Skibko",
+      "Group": "Ćw 2",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "08:30",
+      "End": "11:00",
+      "Subject": "Organizacja i zarządzanie",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C17",
+      "Teacher": "dr inż. Zbigniew Sołjan",
+      "Group": "Ćw 4",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:45",
+      "End": "15:30",
+      "Subject": "Organizacja i zarządzanie",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C17",
+      "Teacher": "dr inż. Zbigniew Sołjan",
+      "Group": "Ćw 3",
+      "Part": null
+    }
+  ],
+  "Warnings": []
+}

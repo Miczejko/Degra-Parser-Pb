@@ -1,0 +1,1126 @@
+{
+  "Title": "test",
+  "UpdatedAt": "0",
+  "TimeSlots": [
+    {
+      "Number": 1,
+      "Start": "08:30",
+      "End": "10:00",
+      "Units": [
+        {
+          "Start": "08:30",
+          "End": "09:15"
+        },
+        {
+          "Start": "09:15",
+          "End": "10:00"
+        }
+      ]
+    },
+    {
+      "Number": 2,
+      "Start": "10:15",
+      "End": "11:45",
+      "Units": [
+        {
+          "Start": "10:15",
+          "End": "11:00"
+        },
+        {
+          "Start": "11:00",
+          "End": "11:45"
+        }
+      ]
+    },
+    {
+      "Number": 3,
+      "Start": "12:00",
+      "End": "13:30",
+      "Units": [
+        {
+          "Start": "12:00",
+          "End": "12:45"
+        },
+        {
+          "Start": "12:45",
+          "End": "13:30"
+        }
+      ]
+    },
+    {
+      "Number": 4,
+      "Start": "14:00",
+      "End": "15:30",
+      "Units": [
+        {
+          "Start": "14:00",
+          "End": "14:45"
+        },
+        {
+          "Start": "14:45",
+          "End": "15:30"
+        }
+      ]
+    },
+    {
+      "Number": 5,
+      "Start": "16:00",
+      "End": "17:30",
+      "Units": [
+        {
+          "Start": "16:00",
+          "End": "16:45"
+        },
+        {
+          "Start": "16:45",
+          "End": "17:30"
+        }
+      ]
+    },
+    {
+      "Number": 6,
+      "Start": "17:40",
+      "End": "19:10",
+      "Units": [
+        {
+          "Start": "17:40",
+          "End": "18:25"
+        },
+        {
+          "Start": "18:25",
+          "End": "19:10"
+        }
+      ]
+    },
+    {
+      "Number": 7,
+      "Start": "19:20",
+      "End": "20:50",
+      "Units": [
+        {
+          "Start": "19:20",
+          "End": "20:05"
+        },
+        {
+          "Start": "20:05",
+          "End": "20:50"
+        }
+      ]
+    }
+  ],
+  "Groups": [
+    {
+      "Name": "Ćw 1",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 1"
+      ]
+    },
+    {
+      "Name": "Ćw 2",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 3"
+      ]
+    },
+    {
+      "Name": "Ćw 3",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 5"
+      ]
+    },
+    {
+      "Name": "Ćw 4",
+      "Category": "Ćw",
+      "Parent": null,
+      "Children": [
+        "Ps 7"
+      ]
+    },
+    {
+      "Name": "Ps 1",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 2",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 3",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 4",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 5",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 6",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "Ps 7",
+      "Category": "Ps",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 1",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 2",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 3",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 4",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 5",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 6",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 7",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 8",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 9",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    },
+    {
+      "Name": "L 10",
+      "Category": "L",
+      "Parent": null,
+      "Children": []
+    }
+  ],
+  "Entries": [
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A202",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "L 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A230",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "L 4",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A202",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "L 4",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "dr inż. Aleksander Sawicki",
+      "Group": "L 3",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A230",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "L 5",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "dr M. Omieljanowicz",
+      "Group": "L 7",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "I. Balyka",
+      "Group": "L 9",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "I. Balyka",
+      "Group": "L 10",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "A. Klimowicz",
+      "Group": "L 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "A. Klimowicz",
+      "Group": "L 2",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "L 9",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "W. Jakowluk",
+      "Group": "L 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "W. Jakowluk",
+      "Group": "L 4",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "W. Jakowluk",
+      "Group": "L 5",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "W. Jakowluk",
+      "Group": "L 6",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "W. Jakowluk",
+      "Group": "L 7",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "MSC",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A102",
+      "Teacher": "W. Jakowluk",
+      "Group": "L 8",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "L 8",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "mgr inż. Daniel Grabowski",
+      "Group": "L 6",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "09:15",
+      "End": "11:00",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "mgr inż. Ihar Balyka",
+      "Group": "L 10",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "mgr inż. Ihar Balyka",
+      "Group": "L 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Arch.",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A229",
+      "Teacher": "dr inż. Aleksander Sawicki",
+      "Group": "L 1",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A202",
+      "Teacher": "mgr inż. Piotr Mojkowski",
+      "Group": "L 3",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A201",
+      "Teacher": "mgr inż. Patryk Orłowski",
+      "Group": "L 6",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A201",
+      "Teacher": "mgr inż. Patryk Orłowski",
+      "Group": "L 5",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A202",
+      "Teacher": "mgr inż. Piotr Mojkowski",
+      "Group": "L 2",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A202",
+      "Teacher": "mgr M. Choromański",
+      "Group": "L 8",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A201",
+      "Teacher": "mgr inż. Dariusz Jankowski",
+      "Group": "L 9",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A202",
+      "Teacher": "mgr M. Choromański",
+      "Group": "L 7",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Sieci komputerowe",
+      "SubjectShort": null,
+      "Type": "Laboratorium",
+      "Room": "A201",
+      "Teacher": "mgr inż. Dariusz Jankowski",
+      "Group": "L 10",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "dr Joanna Karbowska-Chilińska",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "mgr inż. Paweł Zabielski",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "dr Joanna Karbowska-Chilińska",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "dr inż. Krzysztof Ostrowski",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A230",
+      "Teacher": "dr inż. Daniel Reska",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "B3",
+      "Teacher": "dr inż. Daniel Reska",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "dr inż. Krzysztof Ostrowski",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "09:15",
+      "End": "11:00",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "mgr inż. Joanna Gościk",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "dr Joanna Karbowska-Chilińska",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "11:00",
+      "End": "12:45",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "mgr inż. Joanna Gościk",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "mgr inż. Joanna Gościk",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "mgr inż. Tomasz Hordjewicz",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "dr inż. Anna Borowska",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "dr inż. Anna Borowska",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "mgr inż. Joanna Gościk",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "dr inż. Marcin Adamski",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "mgr inż. Paweł Zabielski",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "dr inż. Marcin Adamski",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZTP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "dr inż. Marek Tabędzki",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "prof. dr hab. Piotr Hońko",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Bazy danych",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "prof. dr hab. Piotr Hońko",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "ALGORYTMY I STRUKTURY DANYCH",
+      "SubjectShort": "ASD",
+      "Type": "Wykład",
+      "Room": "C25/1",
+      "Teacher": "dr inż. Krzysztof Ostrowski",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SIECI KOMPUTEROWE",
+      "SubjectShort": "Sieci",
+      "Type": "Wykład",
+      "Room": "C25/1",
+      "Teacher": "dr inż. Andrzej Chmielewski",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "BAZY DANYCH",
+      "SubjectShort": "BD",
+      "Type": "Wykład",
+      "Room": "C25/1",
+      "Teacher": "dr inż. Eugenia Busłowska",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "MODUŁOWE SYSTEMY CYFROWE",
+      "SubjectShort": "MSC",
+      "Type": "Wykład",
+      "Room": "C25/2",
+      "Teacher": "dr inż. Mirosław Omieljanowicz",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ARCHITEKTURA KOMPUTERÓW",
+      "SubjectShort": "Arch.",
+      "Type": "Wykład",
+      "Room": "C25/2",
+      "Teacher": "dr inż. Mirosław Omieljanowicz",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "HES",
+      "SubjectShort": "HES",
+      "Type": "Wykład",
+      "Room": null,
+      "Teacher": "Opis poniżej",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "ZAAWANSOWANE TECHNIKI PROGRAMISTYCZNE",
+      "SubjectShort": "ZTP",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marek Tabędzki",
+      "Group": "Wszyscy",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C16",
+      "Teacher": "dr inż. Krzysztof Ostrowski",
+      "Group": "Ćw 1",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C17",
+      "Teacher": "dr inż. Anna Borowska",
+      "Group": "Ćw 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C17",
+      "Teacher": "dr inż. Anna Borowska",
+      "Group": "Ćw 2",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Algorytmy i struktury danych",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "C16",
+      "Teacher": "dr inż. Krzysztof Ostrowski",
+      "Group": "Ćw 4",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/2",
+      "Teacher": "mgr Alina Jabłońska Domurat",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/3",
+      "Teacher": "mgr J. Nazarko",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P1/2",
+      "Teacher": "mgr Wojciech Rogalski",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/19",
+      "Teacher": "mgr Aniela Staszewska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P1/14",
+      "Teacher": "mgr Irena Kamińska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Język hiszpański (obieralny) CNK P2/19 Język rosyjski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P1/14",
+      "Teacher": "mgr Dorota Szuper-Jakubiuk mgr Violetta Grabińska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "09:15",
+      "End": "11:00",
+      "Subject": "Wychowanie fizyczne",
+      "SubjectShort": null,
+      "Type": "Wychowanie fizyczne",
+      "Room": "Hala ACS",
+      "Teacher": "9:30 - 11:00",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "09:15",
+      "End": "11:00",
+      "Subject": "Wychowanie fizyczne",
+      "SubjectShort": null,
+      "Type": "Wychowanie fizyczne",
+      "Room": "Hala ACS",
+      "Teacher": "9:30 - 11:00",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "09:15",
+      "End": "11:00",
+      "Subject": "Wychowanie fizyczne",
+      "SubjectShort": null,
+      "Type": "Wychowanie fizyczne",
+      "Room": "Hala ACS",
+      "Teacher": "9:30 - 11:00",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "11:00",
+      "End": "12:45",
+      "Subject": "Wychowanie fizyczne",
+      "SubjectShort": null,
+      "Type": "Wychowanie fizyczne",
+      "Room": "Hala ACS",
+      "Teacher": "11:00 - 12:30",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "11:00",
+      "End": "12:45",
+      "Subject": "Wychowanie fizyczne",
+      "SubjectShort": null,
+      "Type": "Wychowanie fizyczne",
+      "Room": "Hala ACS",
+      "Teacher": "11:00 - 12:30",
+      "Group": null,
+      "Part": null
+    }
+  ],
+  "Warnings": []
+}
