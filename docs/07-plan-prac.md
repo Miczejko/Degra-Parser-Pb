@@ -138,6 +138,20 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 - **Wym.:** FR-CAL-06, -07. **Zależy:** T1.5 (format pliku). **Testy:** jednostkowe na obrazku semestru 2026/27 zima
   (`parser/degra.parser/testData/calendar/2026-zima.png`): wynik równy ręcznie sprawdzonemu JSON-owi.
 
+#### T1.13 Poprawki parsera z przeglądu golden files
+Błędy znalezione przy ręcznej weryfikacji golden files (T1.1) w `isi3` i `isi5`, poprawiane razem:
+- `Schedule.Title` i `UpdatedAt` czytane z PDF-a (dziś stałe `"test"` i `"0"` w `PlanParser.Parse`).
+- Nałożone bloki w tej samej komórce (isi3, wtorek 17:40: język rosyjski pod hiszpańskim, identyczne prostokąty)
+  → osobny wpis dla każdego bloku zamiast jednego sklejonego tekstu.
+- Grupy wykładowe (isi5): `Ćw`/`Ps` dostają właściwego rodzica `W 1–3` według położenia kolumn (dziś zawsze `W 1`).
+- Wychowanie fizyczne bez prowadzącego (isi3): godzina z treści („9:30 - 11:00”) nie trafia do `Teacher`;
+  sprawdzenie `Start`/`End` względem tej godziny i powtórzonych wpisów.
+- Zajęcia z prowadzącymi opisanymi pod planem (isi3, HES: „Opis poniżej”) → `Teacher` = `null` i oznaczenie
+  „prowadzący w opisie planu” zamiast napisu jako nazwiska.
+- Poza zakresem: seminaria w isi7 (`"Sem."` zamiast nazwy) – do poprawy przy planach z następnego semestru.
+- **Wym.:** NFR-MAINT-03. **Zależy:** T1.1. **Testy:** parser: golden files `isi3`, `isi5` zaktualizowane
+  (diff pokazuje tylko te poprawki) + testy jednostkowe dla nałożonych bloków i grup wykładowych.
+
 ---
 
 ## M2: Plan spersonalizowany z datami

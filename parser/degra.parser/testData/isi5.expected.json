@@ -1,0 +1,1385 @@
+{
+  "Title": "test",
+  "UpdatedAt": "0",
+  "TimeSlots": [
+    {
+      "Number": 1,
+      "Start": "08:30",
+      "End": "10:00",
+      "Units": [
+        {
+          "Start": "08:30",
+          "End": "09:15"
+        },
+        {
+          "Start": "09:15",
+          "End": "10:00"
+        }
+      ]
+    },
+    {
+      "Number": 2,
+      "Start": "10:15",
+      "End": "11:45",
+      "Units": [
+        {
+          "Start": "10:15",
+          "End": "11:00"
+        },
+        {
+          "Start": "11:00",
+          "End": "11:45"
+        }
+      ]
+    },
+    {
+      "Number": 3,
+      "Start": "12:00",
+      "End": "13:30",
+      "Units": [
+        {
+          "Start": "12:00",
+          "End": "12:45"
+        },
+        {
+          "Start": "12:45",
+          "End": "13:30"
+        }
+      ]
+    },
+    {
+      "Number": 4,
+      "Start": "14:00",
+      "End": "15:30",
+      "Units": [
+        {
+          "Start": "14:00",
+          "End": "14:45"
+        },
+        {
+          "Start": "14:45",
+          "End": "15:30"
+        }
+      ]
+    },
+    {
+      "Number": 5,
+      "Start": "16:00",
+      "End": "17:30",
+      "Units": [
+        {
+          "Start": "16:00",
+          "End": "16:45"
+        },
+        {
+          "Start": "16:45",
+          "End": "17:30"
+        }
+      ]
+    },
+    {
+      "Number": 6,
+      "Start": "17:40",
+      "End": "19:10",
+      "Units": [
+        {
+          "Start": "17:40",
+          "End": "18:25"
+        },
+        {
+          "Start": "18:25",
+          "End": "19:10"
+        }
+      ]
+    },
+    {
+      "Number": 7,
+      "Start": "19:20",
+      "End": "20:50",
+      "Units": [
+        {
+          "Start": "19:20",
+          "End": "20:05"
+        },
+        {
+          "Start": "20:05",
+          "End": "20:50"
+        }
+      ]
+    }
+  ],
+  "Groups": [
+    {
+      "Name": "W 1",
+      "Category": "W",
+      "Parent": null,
+      "Children": [
+        "Ćw 1",
+        "Ćw 2",
+        "Ćw 3",
+        "Ćw 4",
+        "Ćw 5",
+        "Ćw 6",
+        "Ps 1",
+        "Ps 2",
+        "Ps 3"
+      ]
+    },
+    {
+      "Name": "W 2",
+      "Category": "W",
+      "Parent": null,
+      "Children": [
+        "Ćw 7",
+        "Ćw 8",
+        "Ćw 9",
+        "Ćw 10",
+        "Ćw 11",
+        "Ćw 12",
+        "Ps 4",
+        "Ps 5",
+        "Ps 6"
+      ]
+    },
+    {
+      "Name": "W 3",
+      "Category": "W",
+      "Parent": null,
+      "Children": [
+        "Ćw 13",
+        "Ćw 14",
+        "Ćw 15",
+        "Ćw 16",
+        "Ćw 17",
+        "Ćw 18",
+        "Ps 7",
+        "Ps 8",
+        "Ps 9"
+      ]
+    },
+    {
+      "Name": "Ćw 1",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 2",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 3",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 4",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 5",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 6",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 7",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 8",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 9",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 10",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 11",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 12",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 13",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 14",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 15",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 16",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 17",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ćw 18",
+      "Category": "Ćw",
+      "Parent": "W 1",
+      "Children": []
+    },
+    {
+      "Name": "Ps 1",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 1",
+        "Ćw 2"
+      ]
+    },
+    {
+      "Name": "Ps 2",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 3",
+        "Ćw 4"
+      ]
+    },
+    {
+      "Name": "Ps 3",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 5",
+        "Ćw 6"
+      ]
+    },
+    {
+      "Name": "Ps 4",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 7",
+        "Ćw 8"
+      ]
+    },
+    {
+      "Name": "Ps 5",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 9",
+        "Ćw 10"
+      ]
+    },
+    {
+      "Name": "Ps 6",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 11",
+        "Ćw 12"
+      ]
+    },
+    {
+      "Name": "Ps 7",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 13",
+        "Ćw 14"
+      ]
+    },
+    {
+      "Name": "Ps 8",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 15",
+        "Ćw 16"
+      ]
+    },
+    {
+      "Name": "Ps 9",
+      "Category": "Ps",
+      "Parent": "W 1",
+      "Children": [
+        "Ćw 17",
+        "Ćw 18"
+      ]
+    }
+  ],
+  "Entries": [
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SYSTEMY MOBILNE",
+      "SubjectShort": "SM",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 1",
+      "Part": 1
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SYSTEMY MOBILNE",
+      "SubjectShort": "SM",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "W 1",
+      "Part": 2
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SYSTEMY MOBILNE",
+      "SubjectShort": "SM",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 2",
+      "Part": 1
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SYSTEMY MOBILNE",
+      "SubjectShort": "SM",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "W 2",
+      "Part": 2
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SYSTEMY MOBILNE",
+      "SubjectShort": "SM",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 3",
+      "Part": 1
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "SYSTEMY MOBILNE",
+      "SubjectShort": "SM",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "W 3",
+      "Part": 2
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "OCHRONA WŁASNOŚCI INTELEKTUALNEJ",
+      "SubjectShort": "OWI",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Rajmund Stasiewicz",
+      "Group": "W 1",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "OCHRONA WŁASNOŚCI INTELEKTUALNEJ",
+      "SubjectShort": "OWI",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Rajmund Stasiewicz",
+      "Group": "W 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "OCHRONA WŁASNOŚCI INTELEKTUALNEJ",
+      "SubjectShort": "OWI",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Rajmund Stasiewicz",
+      "Group": "W 3",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "GRAFIKA KOMPUTEROWA",
+      "SubjectShort": "Graf.",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 1",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "GRAFIKA KOMPUTEROWA",
+      "SubjectShort": "Graf.",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "GRAFIKA KOMPUTEROWA",
+      "SubjectShort": "Graf.",
+      "Type": "Wykład",
+      "Room": "B5",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 3",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ADMINISTRACJA SYSTEMAMI LINUX",
+      "SubjectShort": "ASL",
+      "Type": "Wykład",
+      "Room": "C16",
+      "Teacher": "prof. dr hab. inż. Ireneusz Mrozek",
+      "Group": "W 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZAAWANSOWANA ADMINISTRACJA SYSTEMAMI LINUX",
+      "SubjectShort": "ZASL",
+      "Type": "Wykład",
+      "Room": "C16",
+      "Teacher": "dr inż. Andrzej Chmielewski",
+      "Group": "W 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "AUTOMATYZACJA ZARZADZANIEM SYSTEMAMI LINUX",
+      "SubjectShort": "AZSL",
+      "Type": "Wykład",
+      "Room": "C16",
+      "Teacher": "dr inż. Andrzej Chmielewski",
+      "Group": "W 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "APLIKACJE INTERNETOWE OPARTE O KOMPONENTY",
+      "SubjectShort": "AIOoK",
+      "Type": "Wykład",
+      "Room": "C21",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "W 2",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "APLIKACJE WEBOWE W ASP MVC",
+      "SubjectShort": "ASP MVC",
+      "Type": "Wykład",
+      "Room": "C21",
+      "Teacher": "dr inż. Maciej Kopczyński",
+      "Group": "W 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "PROGRAMOWANIE APLIKACJI W JĘZYKU JAVASCRIPT",
+      "SubjectShort": "PAwJJS",
+      "Type": "Wykład",
+      "Room": "C25/1",
+      "Teacher": "dr inż. Marek Tabędzki",
+      "Group": "W 2",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "19:20",
+      "End": "20:50",
+      "Subject": "WIDZENIE MASZYNOWE",
+      "SubjectShort": "WM",
+      "Type": "Wykład",
+      "Room": "C21",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "W 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ZAAWANSOWANE METODY I TECHNIKI PROGR. W PYTHONIE",
+      "SubjectShort": "ZMiTPwP",
+      "Type": "Wykład",
+      "Room": "C16",
+      "Teacher": "dr inż. Tomasz Łukaszuk",
+      "Group": "W 3",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "WPROWADZENIE DO GOOGLE CLOUD PLATFORM",
+      "SubjectShort": "Google",
+      "Type": "Wykład",
+      "Room": "C25/1",
+      "Teacher": "dr inż. Jerzy Krawczuk",
+      "Group": "W 3",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "RZECZYWISTOŚĆ WIRTUALNA",
+      "SubjectShort": "RW",
+      "Type": "Wykład",
+      "Room": "C25/2",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "W 3",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P1/14",
+      "Teacher": "mgr B. Falkowska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/2",
+      "Teacher": "mgr Alina Jabłońska Domurat",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/3",
+      "Teacher": "mgr J. Nazarko",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P1/2",
+      "Teacher": "mgr Wojciech Rogalski",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/14",
+      "Teacher": "mgr Beata Smolarczyk",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/19",
+      "Teacher": "mgr Aniela Staszewska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P2/20",
+      "Teacher": "mgr Dorota Śleszyńska",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Język angielski",
+      "SubjectShort": null,
+      "Type": "Lektorat",
+      "Room": "CNK P1/1",
+      "Teacher": "mgr Maciej Śleszyński",
+      "Group": null,
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "19:20",
+      "End": "20:50",
+      "Subject": "PZ1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "A212",
+      "Teacher": "dr inż. Paweł Tadejko",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "PZ1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "A211",
+      "Teacher": "dr inż. Paweł Tadejko",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "PZ1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "A228",
+      "Teacher": "mgr I. Kartowicz-Stolarska",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "PZ1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "A211",
+      "Teacher": "dr inż. Paweł Tadejko",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "19:20",
+      "End": "20:50",
+      "Subject": "PZ1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "A230",
+      "Teacher": "mgr inż. Jakub Kowalewski",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Projekt zespołowy 1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "B5",
+      "Teacher": "mgr inż. Paweł Zabielski",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Projekt zespołowy 1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "B5",
+      "Teacher": "dr inż. Maciej Kopczyński",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Projekt zespołowy 1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "B5",
+      "Teacher": "dr inż. Maciej Kopczyński",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Środa",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Projekt zespołowy 1",
+      "SubjectShort": null,
+      "Type": "Projekt",
+      "Room": "B5",
+      "Teacher": "mgr inż. Tomasz Hordjewicz",
+      "Group": "Ps 9",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "dr T. Dimitrova-Grekow",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "Ps 9",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "dr T. Dimitrova-Grekow",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A04",
+      "Teacher": "dr T. Dimitrova-Grekow",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A136",
+      "Teacher": "mgr inż. Jakub Hapunik",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "mgr inż. Patryk Milewski",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "mgr inż. Patryk Milewski",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "mgr inż. Jakub Hapunik",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "19:20",
+      "End": "20:50",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "mgr inż. Patryk Milewski",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "mgr inż. Tomasz Cekało",
+      "Group": "Ps 9",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "mgr inż. Tomasz Cekało",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "19:20",
+      "End": "20:50",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "mgr K. Protasiuk",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "Adrian Twardowski",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Systemy mobilne",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A206",
+      "Teacher": "Adrian Twardowski",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "mgr M. Siebiatyński",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "Graf.",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A212",
+      "Teacher": "mgr inż. Ihar Balyka",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ASL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr inż. Kamil Duda",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZASL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr inż. Kamil Duda",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "AZSL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr inż. Kamil Duda",
+      "Group": "Ps 3",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ASL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZASL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "AZSL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "Ps 2",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "AZSL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZASL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Piątek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ASL",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A135",
+      "Teacher": "mgr B. Chmielewski",
+      "Group": "Ps 1",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "AIOoK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A024",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "AIOoK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A024",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Poniedziałek",
+      "Start": "14:00",
+      "End": "15:30",
+      "Subject": "AIOoK",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A024",
+      "Teacher": "dr inż. Urszula Kużelewska",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "ASP MVC",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "dr inż. Maciej Kopczyński",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ASP MVC",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "dr inż. Maciej Kopczyński",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "ASP MVC",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "dr inż. Maciej Kopczyński",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "08:30",
+      "End": "10:00",
+      "Subject": "PAwJJS",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "mgr K. Seweryn",
+      "Group": "Ps 4",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "PAwJJS",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "mgr K. Seweryn",
+      "Group": "Ps 5",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "PAwJJS",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A203",
+      "Teacher": "mgr K. Seweryn",
+      "Group": "Ps 6",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "ZMiTPwP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A026",
+      "Teacher": "mgr inż. Jakub Zaprzałka",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "ZMiTPwP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A026",
+      "Teacher": "mgr inż. Jakub Zaprzałka",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "ZMiTPwP",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A025",
+      "Teacher": "dr inż. Tomasz Łukaszuk",
+      "Group": "Ps 9",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "Google",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "dr inż. Jerzy Krawczuk",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "Google",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A211",
+      "Teacher": "dr inż. Jerzy Krawczuk",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "17:40",
+      "End": "19:10",
+      "Subject": "WM",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "19:20",
+      "End": "20:50",
+      "Subject": "WM",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "dr inż. Marcin Skoczylas",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "10:15",
+      "End": "11:45",
+      "Subject": "RW",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "Ps 7",
+      "Part": null
+    },
+    {
+      "Day": "Czwartek",
+      "Start": "12:00",
+      "End": "13:30",
+      "Subject": "RW",
+      "SubjectShort": null,
+      "Type": "Pracownia specjalistyczna",
+      "Room": "A02",
+      "Teacher": "dr inż. Adam Borowicz",
+      "Group": "Ps 8",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "J.hisz.(o)",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "CNK P2/19",
+      "Teacher": "V. Grabińska",
+      "Group": "Ćw 4",
+      "Part": null
+    },
+    {
+      "Day": "Wtorek",
+      "Start": "16:00",
+      "End": "17:30",
+      "Subject": "J. ros.",
+      "SubjectShort": null,
+      "Type": "Ćwiczenia",
+      "Room": "CNK P1/14",
+      "Teacher": "D. Szuper-Jakubiuk",
+      "Group": "Ćw 3",
+      "Part": null
+    }
+  ],
+  "Warnings": []
+}
