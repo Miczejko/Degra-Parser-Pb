@@ -10,15 +10,6 @@
     {
         public static Schedule Parse(String pdfPath)
         {
-            Dictionary<int, string> dayNames = new Dictionary<int, string>
-            {
-                { 0, "Poniedziałek" },
-                { 1, "Wtorek" },
-                { 2, "Środa" },
-                { 3, "Czwartek" },
-                { 4, "Piątek" }
-            };
-
 
             var pdf = PdfDocument.Open(pdfPath);
             var page = pdf.GetPage(1);
@@ -81,6 +72,14 @@
                     continue;
                 }
 
+                var day = ToDayOfWeek(timeSlots.First().Day);
+                if (day is null)
+                {
+                    warnings.Add($"Block in day column {timeSlots.First().Day} (beyond Sunday) at " +
+                                 $"({b.Box.Left:F0}, {b.Box.Top:F0}), skipped");
+                    continue;
+                }
+
                 for (int i = 0; i < b.Parts.Length; i++)
                 {
                     if (b.Parts[i].Count == 0) continue;
@@ -94,7 +93,7 @@
                     }
 
                     classEntries.Add(new ClassEntry(
-                        dayNames.TryGetValue(timeSlots.First().Day, out string? dayName) ? dayName : "Nieznany",
+                        day.Value,
                         timeSlots.First().Start,
                         timeSlots.Last().End,
                         cell.Subject,
@@ -112,6 +111,14 @@
             List<TimePeriod> periods = makeTimePeriods(timeslots);  //all time periods, with their start/end times and the 45-minute units that make them up
 
             return new Schedule("test", "0", periods, groups, classEntries, warnings);
-        }                         
+        }
+
+        /// <summary>
+        /// Maps the index of a day column in the grid (0 = first column = Monday) to <see cref="DayOfWeek"/>.
+        /// .NET numbers Sunday as 0, so Monday..Saturday are index + 1 and Sunday wraps to 0.
+        /// Returns null for an index past Sunday.
+        /// </summary>
+        internal static DayOfWeek? ToDayOfWeek(int columnIndex) =>
+            columnIndex is >= 0 and <= 6 ? (DayOfWeek)((columnIndex + 1) % 7) : null;
     }
 }

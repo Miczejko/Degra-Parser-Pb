@@ -9,7 +9,7 @@
   <p>Aktualizacja: {{ s.updatedAt | date: 'dd.MM.yyyy HH:mm' }}</p>
 
   @for (d of byDay(); track d.day) {
-    <h3>{{ d.day }}</h3>
+    <h3>{{ d.label }}</h3>
     <table>
       <thead>
         <tr><th>Godziny</th><th>Przedmiot</th><th>Typ</th><th>Sala</th><th>Prowadzący</th><th>Grupa</th></tr>

@@ -14,8 +14,8 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         Groups: [new("3A", "klasa", null, ["3A-1", "3A-2"])],
         Entries:
         [
-            new("Pn", "08:00", "08:45", "Matematyka", "MAT", "wykład", "101", "Kowalski", "3A", null),
-            new("Wt", "09:00", "09:45", "Fizyka", null, "lab", null, null, null, 1)
+            new(DayOfWeek.Monday, "08:00", "08:45", "Matematyka", "MAT", "wykład", "101", "Kowalski", "3A", null),
+            new(DayOfWeek.Tuesday, "09:00", "09:45", "Fizyka", null, "lab", null, null, null, 1)
         ],
         Warnings: ["ostrzeżenie"]);
 
@@ -79,6 +79,21 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
             .SingleAsync();
 
         Assert.True(hasKey);
+    }
+
+    [Fact]
+    public async Task Day_is_stored_as_english_name()
+    {
+        var schedule = NewSchedule();
+        await using var db = fx.CreateContext();
+        db.Schedules.Add(schedule);
+        await db.SaveChangesAsync();
+
+        var day = await db.Database
+            .SqlQuery<string>($"""SELECT "Data"->'entries'->0->>'day' AS "Value" FROM schedules WHERE "Id" = {schedule.Id}""")
+            .SingleAsync();
+
+        Assert.Equal("Monday", day);
     }
 
     [Fact]

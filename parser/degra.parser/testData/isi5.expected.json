@@ -349,7 +349,7 @@
   ],
   "Entries": [
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SYSTEMY MOBILNE",
@@ -361,7 +361,7 @@
       "Part": 1
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SYSTEMY MOBILNE",
@@ -373,7 +373,7 @@
       "Part": 2
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SYSTEMY MOBILNE",
@@ -385,7 +385,7 @@
       "Part": 1
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SYSTEMY MOBILNE",
@@ -397,7 +397,7 @@
       "Part": 2
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SYSTEMY MOBILNE",
@@ -409,7 +409,7 @@
       "Part": 1
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SYSTEMY MOBILNE",
@@ -421,7 +421,7 @@
       "Part": 2
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "OCHRONA WŁASNOŚCI INTELEKTUALNEJ",
@@ -433,7 +433,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "OCHRONA WŁASNOŚCI INTELEKTUALNEJ",
@@ -445,7 +445,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "OCHRONA WŁASNOŚCI INTELEKTUALNEJ",
@@ -457,7 +457,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "GRAFIKA KOMPUTEROWA",
@@ -469,7 +469,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "GRAFIKA KOMPUTEROWA",
@@ -481,7 +481,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "GRAFIKA KOMPUTEROWA",
@@ -493,7 +493,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ADMINISTRACJA SYSTEMAMI LINUX",
@@ -505,7 +505,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZAAWANSOWANA ADMINISTRACJA SYSTEMAMI LINUX",
@@ -517,7 +517,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "AUTOMATYZACJA ZARZADZANIEM SYSTEMAMI LINUX",
@@ -529,7 +529,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "APLIKACJE INTERNETOWE OPARTE O KOMPONENTY",
@@ -541,7 +541,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "APLIKACJE WEBOWE W ASP MVC",
@@ -553,7 +553,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "PROGRAMOWANIE APLIKACJI W JĘZYKU JAVASCRIPT",
@@ -565,7 +565,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "19:20",
       "End": "20:50",
       "Subject": "WIDZENIE MASZYNOWE",
@@ -577,7 +577,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ZAAWANSOWANE METODY I TECHNIKI PROGR. W PYTHONIE",
@@ -589,7 +589,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "WPROWADZENIE DO GOOGLE CLOUD PLATFORM",
@@ -601,7 +601,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "RZECZYWISTOŚĆ WIRTUALNA",
@@ -613,7 +613,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -625,7 +625,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -637,7 +637,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -649,7 +649,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -661,7 +661,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -673,7 +673,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -685,7 +685,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -697,7 +697,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Język angielski",
@@ -709,7 +709,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "19:20",
       "End": "20:50",
       "Subject": "PZ1",
@@ -721,7 +721,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "PZ1",
@@ -733,7 +733,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "PZ1",
@@ -745,7 +745,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "PZ1",
@@ -757,7 +757,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "19:20",
       "End": "20:50",
       "Subject": "PZ1",
@@ -769,7 +769,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Projekt zespołowy 1",
@@ -781,7 +781,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Projekt zespołowy 1",
@@ -793,7 +793,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Projekt zespołowy 1",
@@ -805,7 +805,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Projekt zespołowy 1",
@@ -817,7 +817,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Graf.",
@@ -829,7 +829,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Graf.",
@@ -841,7 +841,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Systemy mobilne",
@@ -853,7 +853,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Graf.",
@@ -865,7 +865,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Graf.",
@@ -877,7 +877,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Systemy mobilne",
@@ -889,7 +889,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Graf.",
@@ -901,7 +901,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Systemy mobilne",
@@ -913,7 +913,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Systemy mobilne",
@@ -925,7 +925,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Graf.",
@@ -937,7 +937,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "19:20",
       "End": "20:50",
       "Subject": "Systemy mobilne",
@@ -949,7 +949,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Systemy mobilne",
@@ -961,7 +961,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Systemy mobilne",
@@ -973,7 +973,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "19:20",
       "End": "20:50",
       "Subject": "Graf.",
@@ -985,7 +985,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Systemy mobilne",
@@ -997,7 +997,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Systemy mobilne",
@@ -1009,7 +1009,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Graf.",
@@ -1021,7 +1021,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Graf.",
@@ -1033,7 +1033,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ASL",
@@ -1045,7 +1045,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZASL",
@@ -1057,7 +1057,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "AZSL",
@@ -1069,7 +1069,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ASL",
@@ -1081,7 +1081,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZASL",
@@ -1093,7 +1093,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "AZSL",
@@ -1105,7 +1105,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "AZSL",
@@ -1117,7 +1117,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZASL",
@@ -1129,7 +1129,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ASL",
@@ -1141,7 +1141,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "AIOoK",
@@ -1153,7 +1153,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "AIOoK",
@@ -1165,7 +1165,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "AIOoK",
@@ -1177,7 +1177,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ASP MVC",
@@ -1189,7 +1189,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ASP MVC",
@@ -1201,7 +1201,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "ASP MVC",
@@ -1213,7 +1213,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "PAwJJS",
@@ -1225,7 +1225,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "PAwJJS",
@@ -1237,7 +1237,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "PAwJJS",
@@ -1249,7 +1249,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZMiTPwP",
@@ -1261,7 +1261,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "ZMiTPwP",
@@ -1273,7 +1273,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "ZMiTPwP",
@@ -1285,7 +1285,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Google",
@@ -1297,7 +1297,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Google",
@@ -1309,7 +1309,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "WM",
@@ -1321,7 +1321,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "19:20",
       "End": "20:50",
       "Subject": "WM",
@@ -1333,7 +1333,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "RW",
@@ -1345,7 +1345,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "RW",
@@ -1357,7 +1357,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "J.hisz.(o)",
@@ -1369,7 +1369,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "J. ros.",

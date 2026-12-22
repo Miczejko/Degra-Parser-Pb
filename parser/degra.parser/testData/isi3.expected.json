@@ -246,7 +246,7 @@
   ],
   "Entries": [
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Sieci komputerowe",
@@ -258,7 +258,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Arch.",
@@ -270,7 +270,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Sieci komputerowe",
@@ -282,7 +282,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Arch.",
@@ -294,7 +294,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Arch.",
@@ -306,7 +306,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Arch.",
@@ -318,7 +318,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "MSC",
@@ -330,7 +330,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "MSC",
@@ -342,7 +342,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "MSC",
@@ -354,7 +354,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "MSC",
@@ -366,7 +366,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Arch.",
@@ -378,7 +378,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "MSC",
@@ -390,7 +390,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "MSC",
@@ -402,7 +402,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "MSC",
@@ -414,7 +414,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "MSC",
@@ -426,7 +426,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "MSC",
@@ -438,7 +438,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "MSC",
@@ -450,7 +450,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Arch.",
@@ -462,7 +462,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Arch.",
@@ -474,7 +474,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "09:15",
       "End": "11:00",
       "Subject": "Arch.",
@@ -486,7 +486,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Arch.",
@@ -498,7 +498,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Arch.",
@@ -510,7 +510,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Sieci komputerowe",
@@ -522,7 +522,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Sieci komputerowe",
@@ -534,7 +534,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Sieci komputerowe",
@@ -546,7 +546,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Sieci komputerowe",
@@ -558,7 +558,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Sieci komputerowe",
@@ -570,7 +570,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Sieci komputerowe",
@@ -582,7 +582,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Sieci komputerowe",
@@ -594,7 +594,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Sieci komputerowe",
@@ -606,7 +606,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Algorytmy i struktury danych",
@@ -618,7 +618,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ZTP",
@@ -630,7 +630,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Algorytmy i struktury danych",
@@ -642,7 +642,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Algorytmy i struktury danych",
@@ -654,7 +654,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZTP",
@@ -666,7 +666,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "ZTP",
@@ -678,7 +678,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Algorytmy i struktury danych",
@@ -690,7 +690,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "09:15",
       "End": "11:00",
       "Subject": "Bazy danych",
@@ -702,7 +702,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Algorytmy i struktury danych",
@@ -714,7 +714,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "11:00",
       "End": "12:45",
       "Subject": "Bazy danych",
@@ -726,7 +726,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Bazy danych",
@@ -738,7 +738,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Bazy danych",
@@ -750,7 +750,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Algorytmy i struktury danych",
@@ -762,7 +762,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Algorytmy i struktury danych",
@@ -774,7 +774,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Bazy danych",
@@ -786,7 +786,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ZTP",
@@ -798,7 +798,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "ZTP",
@@ -810,7 +810,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZTP",
@@ -822,7 +822,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ZTP",
@@ -834,7 +834,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "Bazy danych",
@@ -846,7 +846,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "Bazy danych",
@@ -858,7 +858,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "ALGORYTMY I STRUKTURY DANYCH",
@@ -870,7 +870,7 @@
       "Part": null
     },
     {
-      "Day": "Poniedziałek",
+      "Day": "Monday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "SIECI KOMPUTEROWE",
@@ -882,7 +882,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "BAZY DANYCH",
@@ -894,7 +894,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "08:30",
       "End": "10:00",
       "Subject": "MODUŁOWE SYSTEMY CYFROWE",
@@ -906,7 +906,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "10:15",
       "End": "11:45",
       "Subject": "ARCHITEKTURA KOMPUTERÓW",
@@ -918,7 +918,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "HES",
@@ -930,7 +930,7 @@
       "Part": null
     },
     {
-      "Day": "Piątek",
+      "Day": "Friday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "ZAAWANSOWANE TECHNIKI PROGRAMISTYCZNE",
@@ -942,7 +942,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Algorytmy i struktury danych",
@@ -954,7 +954,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "16:00",
       "End": "17:30",
       "Subject": "Algorytmy i struktury danych",
@@ -966,7 +966,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Algorytmy i struktury danych",
@@ -978,7 +978,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "14:00",
       "End": "15:30",
       "Subject": "Algorytmy i struktury danych",
@@ -990,7 +990,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Język angielski",
@@ -1002,7 +1002,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Język angielski",
@@ -1014,7 +1014,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Język angielski",
@@ -1026,7 +1026,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Język angielski",
@@ -1038,7 +1038,7 @@
       "Part": null
     },
     {
-      "Day": "Środa",
+      "Day": "Wednesday",
       "Start": "12:00",
       "End": "13:30",
       "Subject": "Język angielski",
@@ -1050,7 +1050,7 @@
       "Part": null
     },
     {
-      "Day": "Wtorek",
+      "Day": "Tuesday",
       "Start": "17:40",
       "End": "19:10",
       "Subject": "Język hiszpański (obieralny) CNK P2/19 Język rosyjski",
@@ -1062,7 +1062,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "09:15",
       "End": "11:00",
       "Subject": "Wychowanie fizyczne",
@@ -1074,7 +1074,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "09:15",
       "End": "11:00",
       "Subject": "Wychowanie fizyczne",
@@ -1086,7 +1086,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "09:15",
       "End": "11:00",
       "Subject": "Wychowanie fizyczne",
@@ -1098,7 +1098,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "11:00",
       "End": "12:45",
       "Subject": "Wychowanie fizyczne",
@@ -1110,7 +1110,7 @@
       "Part": null
     },
     {
-      "Day": "Czwartek",
+      "Day": "Thursday",
       "Start": "11:00",
       "End": "12:45",
       "Subject": "Wychowanie fizyczne",

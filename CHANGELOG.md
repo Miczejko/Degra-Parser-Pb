@@ -14,6 +14,13 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 - Golden file tests for the parser: the full parse result of every PDF in `testData/` is compared with an approved
   `*.expected.json` snapshot; `UPDATE_GOLDEN=1` regenerates the snapshots for an intended change.
 
+### Changed
+
+- Day of week is an English enum name (`"Monday"`) instead of a Polish string (`"Poniedziałek"`) in parser output
+  and in the API (`entries[].day`). The frontend translates it to Polish for display. A data migration rewrites
+  schedules already stored in the database and forces them to be re-parsed on the next sync.
+- The parser reports a block in a day column past Sunday as a warning and skips it, instead of storing `"Nieznany"`.
+
 ## [0.1.0] - 2026-12-16
 
 Initial prototype.

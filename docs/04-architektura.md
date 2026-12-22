@@ -17,7 +17,7 @@
 | Problem | Gdzie | Zadanie |
 |---|---|---|
 | Lista PDF-ów wpisana ręcznie, interwał 1 min | `appsettings.json` | T1.6 |
-| Dzień tygodnia jako polski napis, porównywanie napisów we froncie | `Models.cs`, `schedule-detail.ts` | T1.2 |
+| ~~Dzień tygodnia jako polski napis, porównywanie napisów we froncie~~ | `Models.cs`, `schedule-detail.ts` | T1.2 (zrobione: `DayOfWeek` zapisany jako `"Monday"`, polskie nazwy tylko w UI) |
 | Brak stabilnego identyfikatora zajęć | `ClassEntry` | T1.4 |
 | `UpdatedAt` oznacza czas synchronizacji, nie publikacji planu na degrze | `Schedule` (API) | T1.7 (dwa osobne pola) |
 | Model frontendu nie ma `groups` i `timeSlots` | `models.ts` | T2.1 |
