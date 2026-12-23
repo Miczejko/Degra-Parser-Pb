@@ -11,6 +11,9 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 ### Added
 
 - Pull request template and this changelog.
+- Week pattern of a class: every entry has `weekPattern` (`"Every"`, `"WeekI"` or `"WeekII"`) in parser output and in
+  the API (`entries[].weekPattern`), replacing `part`. The week of the top-left triangle is configurable globally
+  (`ScheduleSync:TopLeftTriangleWeek`) and per schedule (`ScheduleSync:TriangleWeekOverrides`).
 - Golden file tests for the parser: the full parse result of every PDF in `testData/` is compared with an approved
   `*.expected.json` snapshot; `UPDATE_GOLDEN=1` regenerates the snapshots for an intended change.
 
@@ -19,7 +22,14 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 - Day of week is an English enum name (`"Monday"`) instead of a Polish string (`"Poniedziałek"`) in parser output
   and in the API (`entries[].day`). The frontend translates it to Polish for display. A data migration rewrites
   schedules already stored in the database and forces them to be re-parsed on the next sync.
+- `entries[].part` is removed from the API. A data migration converts stored schedules and forces them to be re-parsed
+  on the next sync; a changed triangle week setting also re-parses unchanged PDFs.
 - The parser reports a block in a day column past Sunday as a warning and skips it, instead of storing `"Nieznany"`.
+
+### Fixed
+
+- A cell with only one filled triangle (a class in one week type only) was read as a weekly class; it is now
+  `WeekI` or `WeekII`. Found in `isi1`, `isi3` and `isi5`.
 
 ## [0.1.0] - 2026-12-16
 
