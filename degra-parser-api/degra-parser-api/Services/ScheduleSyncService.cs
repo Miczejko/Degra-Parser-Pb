@@ -1,4 +1,8 @@
 using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using ParseOptions = degra.parser.ParseOptions;
+using PlanParser = degra.parser.PlanParser;
 using degra_parser_api.Data;
 using degra_parser_api.Models;
 using Microsoft.EntityFrameworkCore;
@@ -58,6 +62,14 @@ namespace degra_parser_api.Services
             logger.LogInformation("Sync round finished");
         }
 
+        public static string ContentHash(byte[] pdf, ParseOptions options)
+        {
+            using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            sha.AppendData(pdf);
+            sha.AppendData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(options)));
+            return Convert.ToHexString(sha.GetHashAndReset());
+        }
+
         private async Task SyncOneAsync(string url, CancellationToken ct)
         {
             logger.LogInformation("[{Url}] Downloading", url);
@@ -65,7 +77,8 @@ namespace degra_parser_api.Services
             var bytes = await client.GetByteArrayAsync(url, ct);
             logger.LogInformation("[{Url}] Downloaded {Size} bytes", url, bytes.Length);
 
-            var hash = Convert.ToHexString(SHA256.HashData(bytes));
+            var parseOptions = _options.ParseOptionsFor(url);
+            var hash = ContentHash(bytes, parseOptions);
 
             using var scope = scopeFactory.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -85,7 +98,7 @@ namespace degra_parser_api.Services
             try
             {
                 await File.WriteAllBytesAsync(tempPath, bytes, ct);
-                var parsed = degra.parser.PlanParser.Parse(tempPath);
+                var parsed = PlanParser.Parse(tempPath, parseOptions);
                 logger.LogInformation("[{Url}] Parsed {Entries} entries, {Warnings} warning(s)",
                     url, parsed.Entries.Count, parsed.Warnings.Count);
                 foreach (var warning in parsed.Warnings)

@@ -17,7 +17,7 @@ function entry(day: Weekday, start: string, subject: string): ClassEntry {
     room: null,
     teacher: null,
     group: null,
-    part: null,
+    weekPattern: 'Every',
   };
 }
 

@@ -32,5 +32,8 @@ export interface ClassEntry {
   room: string | null;
   teacher: string | null;
   group: string | null;
-  part: number | null;
+  weekPattern: WeekPattern;
 }
+
+/** Weeks a class takes place in: every week, or only in week I / week II (triangles in the PDF). */
+export type WeekPattern = 'Every' | 'WeekI' | 'WeekII';

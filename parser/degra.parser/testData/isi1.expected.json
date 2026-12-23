@@ -225,7 +225,7 @@
       "Room": "B5",
       "Teacher": "prof. dr hab. Ryszard Mazurek",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -237,7 +237,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Anna Borowska",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -249,7 +249,7 @@
       "Room": "B5",
       "Teacher": "dr Magdalena Kacprzak",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -261,7 +261,7 @@
       "Room": "B5",
       "Teacher": "prof. dr hab. inż. Ireneusz Mrozek",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -273,7 +273,7 @@
       "Room": "C25",
       "Teacher": "dr inż. Andrzej Chmielewski",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Wednesday",
@@ -285,7 +285,7 @@
       "Room": "B5",
       "Teacher": "dr Ewa Mrozek",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -297,7 +297,7 @@
       "Room": "B5",
       "Teacher": "dr hab. Ewa Girejko",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -309,7 +309,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Anna Łupińska-Dubicka",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -321,7 +321,7 @@
       "Room": "C16",
       "Teacher": "K. Ostrowski",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -333,7 +333,7 @@
       "Room": "C18",
       "Teacher": "K. Ostrowski",
       "Group": "Ćw 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -345,7 +345,7 @@
       "Room": "C18",
       "Teacher": "K. Ostrowski",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -357,7 +357,7 @@
       "Room": "C22",
       "Teacher": "J. Kużelewska",
       "Group": "Ćw 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -369,7 +369,7 @@
       "Room": "C18",
       "Teacher": "J. Kużelewska",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -381,7 +381,7 @@
       "Room": "C18",
       "Teacher": "J. Kużelewska",
       "Group": "Ćw 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -393,7 +393,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -405,7 +405,7 @@
       "Room": "C18",
       "Teacher": "A. Borowska",
       "Group": "Ćw 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -417,7 +417,7 @@
       "Room": "C18",
       "Teacher": "A. Borowska",
       "Group": "Ćw 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -429,7 +429,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -441,7 +441,7 @@
       "Room": "C22",
       "Teacher": "dr Ewa Mrozek",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -453,7 +453,7 @@
       "Room": "C18",
       "Teacher": "dr Ewa Mrozek",
       "Group": "Ćw 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -465,7 +465,7 @@
       "Room": "C21",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -477,7 +477,7 @@
       "Room": "C22",
       "Teacher": "dr Ewa Mrozek",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -489,7 +489,7 @@
       "Room": "C16",
       "Teacher": "mgr Ewa Gobcewicz",
       "Group": "Ćw 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -501,7 +501,7 @@
       "Room": "C22",
       "Teacher": "dr Maciej Ciężkowski",
       "Group": "Ćw 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -513,7 +513,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -525,7 +525,7 @@
       "Room": "A133",
       "Teacher": "J. Kużelewska",
       "Group": "Ćw 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -537,7 +537,7 @@
       "Room": "C18",
       "Teacher": "J. Kużelewska",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -549,7 +549,7 @@
       "Room": "C16",
       "Teacher": "dr hab. Ewa Girejko",
       "Group": "Ćw 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -561,7 +561,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -573,7 +573,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -585,7 +585,7 @@
       "Room": "C18",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -597,7 +597,7 @@
       "Room": "C18",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -609,7 +609,7 @@
       "Room": "C18",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -621,7 +621,7 @@
       "Room": "A227",
       "Teacher": "mgr M. Kopczewski",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -633,7 +633,7 @@
       "Room": "A227",
       "Teacher": "mgr M. Kopczewski",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -645,7 +645,7 @@
       "Room": "A227",
       "Teacher": "mgr M. Kopczewski",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -657,7 +657,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -669,7 +669,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -681,7 +681,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -693,7 +693,7 @@
       "Room": "A025",
       "Teacher": "J. Kużelewska",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -705,7 +705,7 @@
       "Room": "A229",
       "Teacher": "mgr inż. Bruno Mirčevski",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -717,7 +717,7 @@
       "Room": "A228",
       "Teacher": "mgr inż. Patryk Orłowski",
       "Group": "Ps 10",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -729,7 +729,7 @@
       "Room": "A211",
       "Teacher": "mgr inż. Patryk Orłowski",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -741,7 +741,7 @@
       "Room": "A228",
       "Teacher": "mgr inż. Piotr Mojkowski",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -753,7 +753,7 @@
       "Room": "A228",
       "Teacher": "mgr inż. Piotr Mojkowski",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -765,7 +765,7 @@
       "Room": "A228",
       "Teacher": "mgr inż. Piotr Mojkowski",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -777,7 +777,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -789,7 +789,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -801,7 +801,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -813,7 +813,7 @@
       "Room": "A212",
       "Teacher": "J. Kużelewska",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -825,7 +825,7 @@
       "Room": "A212",
       "Teacher": "mgr T. Hordjewicz",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -837,7 +837,7 @@
       "Room": "A211",
       "Teacher": "mgr T. Hordjewicz",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -849,7 +849,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -861,7 +861,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -873,7 +873,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -885,7 +885,7 @@
       "Room": "A212",
       "Teacher": "J. Kużelewska",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -897,7 +897,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 10",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -909,7 +909,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -921,7 +921,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 10",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -933,7 +933,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -945,7 +945,7 @@
       "Room": "A026",
       "Teacher": "mgr T. Kuczyński",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -957,7 +957,7 @@
       "Room": "A026",
       "Teacher": "mgr T. Kuczyński",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -969,7 +969,7 @@
       "Room": "A024",
       "Teacher": "dr inż. Krzysztof Jurczuk",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -981,7 +981,7 @@
       "Room": "A211",
       "Teacher": "mgr inż. Patryk Orłowski",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -993,7 +993,7 @@
       "Room": "A227",
       "Teacher": "mgr M. Kopczewski",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1005,7 +1005,7 @@
       "Room": "A02",
       "Teacher": "dr A. Łupińska-Dubicka",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1017,7 +1017,7 @@
       "Room": "A230",
       "Teacher": "dr inż. Dorota Duda",
       "Group": "Ps 10",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1029,7 +1029,7 @@
       "Room": "A230",
       "Teacher": "dr inż. Dorota Duda",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1041,7 +1041,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1053,7 +1053,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1065,7 +1065,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1077,7 +1077,7 @@
       "Room": "A017",
       "Teacher": "W. Bułatow",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1089,7 +1089,7 @@
       "Room": "A229",
       "Teacher": "mgr inż. Bruno Mirčevski",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     }
   ],
   "Warnings": []

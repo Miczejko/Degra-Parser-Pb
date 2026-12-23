@@ -11,7 +11,7 @@
 
 | ID | Pytanie | Odpowiedź (grudzień 2026) | Wpływ na dokumentację |
 |---|---|---|---|
-| Q-01 | Jak oznaczone są tygodnie w PDF-ach? | Trójkątne pola w komórce | Parser już je wykrywa (`Part`). FR-SYN-04, T1.3; legenda: Q-09 |
+| Q-01 | Jak oznaczone są tygodnie w PDF-ach? | Trójkątne pola w komórce | Parser zapisuje je jako `WeekPattern` (T1.3). FR-SYN-04, T1.3; legenda: Q-09 |
 | Q-02 | Skąd kalendarz akademicki? | Jeden obrazek od uczelni: tygodnie I, II, I/II, X; dni wolne na czerwono | Typ tygodnia zamiast parzystości; ręczne przepisanie do JSON-a. FR-CAL, §4.3, ADR-002, T1.5; szczegóły: Q-10 |
 | Q-03 | Hosting | Cloudflare (frontend) + darmowa VM Oracle Cloud (serwer) | ADR-015, §4.6, NFR-SEC-08, NFR-REL-04/07, M3 przebudowany; domena: Q-11 |
 | Q-04 | Co robi „Rozkład spersonalizowany” degry? | Lista tekstowa zajęć dla podanych numerów grup; bez tygodni I/II, struktury grup i skrótów | PDF zostaje głównym źródłem (ADR-014); lista tekstowa do kontroli parsera (T1.10); tabela w 01 §1.4 |

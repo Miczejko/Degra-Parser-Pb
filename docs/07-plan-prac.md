@@ -75,7 +75,8 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
   i nadpisanie dla kierunku (`ScheduleSync:TriangleWeekOverrides`).
 - Obsługa przypadku, gdy wypełniony jest tylko jeden trójkąt (zajęcia tylko w jednym typie tygodnia, drugi pusty).
 - Przykład w `testData/isi5.pdf` (INF1, semestr 5): wykład „Systemy mobilne”, wtorek 14:00, grupy W 1–3, oba trójkąty
-  z różnymi prowadzącymi. Pozostałe PDF-y testowe nie mają trójkątów.
+  z różnymi prowadzącymi. Pojedyncze trójkąty: `isi5` (OWI, Graf.), `isi1` (MS), `isi3` (laboratoria MSC: dwie grupy
+  na zmianę w tym samym terminie). `isi7` nie ma trójkątów.
 - **Testy:** golden file `isi5`; test opcji odwrócenia przypisania; test, że pozycje naprzemienne mają ten sam `ClassKey`
   i różny `WeekPattern`.
 - **Wym.:** FR-SYN-04. **Zależy:** T1.1. **Testy:** parser: PDF z oznaczeniami w `testData/` + golden file.

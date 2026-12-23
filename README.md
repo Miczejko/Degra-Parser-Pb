@@ -82,6 +82,12 @@ returns `Connection Healthy`.
 After startup, `ScheduleSyncService` downloads the PDFs from the URLs in `appsettings.json`
 (`ScheduleSync:Urls`) every `ScheduleSync:IntervalMinutes` minutes and stores the schedules in the database.
 
+Classes held only in week I or week II are drawn in the PDF as triangles in a cell. By default the top-left triangle
+is week I. `ScheduleSync:TopLeftTriangleWeek` (`WeekI` or `WeekII`) changes this for all schedules, and
+`ScheduleSync:TriangleWeekOverrides` changes it for single schedules, keyed by the start of the PDF file name
+(`"isi"` = all `isi*.pdf`, `"isi5"` = only `isi5.pdf`; the longest matching key wins). Invalid values stop the API at
+startup. A changed setting re-parses the affected schedules on the next sync.
+
 ### 5. Frontend
 
 ```bash

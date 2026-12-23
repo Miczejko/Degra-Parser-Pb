@@ -28,7 +28,7 @@ namespace degra.parser.test
         public void DayIsSerializedAsEnglishName()
         {
             var entry = new ClassEntry(DayOfWeek.Wednesday, "08:30", "10:00", "Subject", null, "Wykład",
-                null, null, null, null);
+                null, null, null, WeekPattern.Every);
 
             var json = JsonSerializer.Serialize(entry);
             Assert.Contains("\"Day\":\"Wednesday\"", json);

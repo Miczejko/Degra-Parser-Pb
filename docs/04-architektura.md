@@ -323,6 +323,12 @@ pozycji (z `week_pattern`), a nie do samego klucza. Wpisy wskazują termin przez
 W zwykłym tygodniu odbywa się tylko jedna z pozycji, więc termin jest jednoznaczny. W tygodniu I/II odbywają
 się obie (Q-14), dlatego wpis zapisuje też `week_pattern` pozycji.
 
+Pole z jednym trójkątem (drugi pusty) oznacza zajęcia tylko w jednym typie tygodnia, np. w `isi3.pdf` laboratoria MSC:
+grupa L 9 w tygodniu I, L 10 w tygodniu II w tym samym terminie. Parser rozpoznaje to po położeniu trójkąta
+(T1.3). Przypisanie trójkąta do tygodnia jest w konfiguracji (`ScheduleSync:TopLeftTriangleWeek`, nadpisania
+`ScheduleSync:TriangleWeekOverrides` po początku nazwy pliku PDF, docelowo po kierunku z T1.6). Hash treści obejmuje
+też to ustawienie, więc jego zmiana wymusza ponowne parsowanie.
+
 ### E. Dopasowanie nauczycieli (`TeacherNameMatcher`)
 
 1. Z nazwy z PDF-a usuń tytuły (`prof.`, `dr hab.`, `dr inż.`, `mgr` itd.) i rozbij na człony.

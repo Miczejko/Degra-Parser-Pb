@@ -8,8 +8,13 @@
 
     public static partial class PlanParser
     {
-        public static Schedule Parse(String pdfPath)
+        public static Schedule Parse(string pdfPath, ParseOptions? options = null)
         {
+            options ??= ParseOptions.Default;
+            if (options.TopLeftTriangleWeek is not (WeekPattern.WeekI or WeekPattern.WeekII))
+                throw new ArgumentException(
+                    $"{nameof(ParseOptions.TopLeftTriangleWeek)} must be WeekI or WeekII, " +
+                    $"was {options.TopLeftTriangleWeek}", nameof(options));
 
             var pdf = PdfDocument.Open(pdfPath);
             var page = pdf.GetPage(1);
@@ -26,7 +31,7 @@
             //Top position of the grid containing the schedule, used to filter out blocks that are not classes
             double gridTop = timeslots.Min(s => s.Box.Top) - 3;
 
-            var shapes = new List<(Box Box, bool Triangle)>();
+            var shapes = new List<(Box Box, bool Triangle, bool TopLeft)>();
 
             //All color filled blocks, grouped by color
             var byColor = page.Paths.Where(p => p.IsFilled)     
@@ -40,8 +45,8 @@
                 {
                     var r = p.GetBoundingRectangle();
                     if (r is null) continue;
-                    (bool isTriangle, _) = ClassifyShape(p);
-                    shapes.Add((ToBox(r.Value, h), isTriangle));
+                    (bool isTriangle, bool topLeft) = ClassifyShape(p);
+                    shapes.Add((ToBox(r.Value, h), isTriangle, topLeft));
                 }
             }
 
@@ -49,7 +54,7 @@
             var blocks = shapes
                 .GroupBy(s => (Math.Round(s.Box.Left), Math.Round(s.Box.Top),
                                Math.Round(s.Box.Right), Math.Round(s.Box.Bottom)))
-                .Select(g => new Block(g.First().Box, g.Count(s => s.Triangle) >= 2))
+                .Select(g => new Block(g.First().Box, ShapeOf(g.Where(s => s.Triangle).Select(s => s.TopLeft))))
                 .ToList();
 
             var headers = ExtractHeaders(blocks, words, gridTop);
@@ -102,7 +107,7 @@
                         cell.Room,      // room
                         cell.Teacher,   // teacher
                         group,          // group
-                        b.IsSplit ? i + 1 : null));
+                        b.WeekOf(i, options)));
 
                 }
             }

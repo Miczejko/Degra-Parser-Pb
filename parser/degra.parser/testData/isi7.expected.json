@@ -235,7 +235,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "Wszyscy",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -247,7 +247,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -259,7 +259,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -271,7 +271,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -283,7 +283,7 @@
       "Room": "A04",
       "Teacher": "Karol Wójcik",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -295,7 +295,7 @@
       "Room": "A04",
       "Teacher": "Karol Wójcik",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -307,7 +307,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 10",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -319,7 +319,7 @@
       "Room": "A04",
       "Teacher": "Karol Wójcik",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -331,7 +331,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -343,7 +343,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -355,7 +355,7 @@
       "Room": "A04",
       "Teacher": "T. Dimitrova-Grekow",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -367,7 +367,7 @@
       "Room": "A206",
       "Teacher": "dr M. Skoczylas",
       "Group": "Ps 11",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -379,7 +379,7 @@
       "Room": "A213",
       "Teacher": "prof. K. Saeed",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -391,7 +391,7 @@
       "Room": "A213",
       "Teacher": "prof. K. Saeed",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -403,7 +403,7 @@
       "Room": "A213",
       "Teacher": "prof. J. Stepaniuk",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -415,7 +415,7 @@
       "Room": "A213",
       "Teacher": "prof. J. Stepaniuk",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -427,7 +427,7 @@
       "Room": "A027",
       "Teacher": "dr inż. Eugenia Busłowska",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -439,7 +439,7 @@
       "Room": "A213",
       "Teacher": "dr A. Łupińska-Dubicka",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -451,7 +451,7 @@
       "Room": "A213",
       "Teacher": "dr A. Łupińska-Dubicka",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -463,7 +463,7 @@
       "Room": "A213",
       "Teacher": "dr inż. Dorota Duda",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -475,7 +475,7 @@
       "Room": "A227",
       "Teacher": "dr inż. Marek Tabędzki",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -487,7 +487,7 @@
       "Room": "C22",
       "Teacher": "dr Agnieszka Konopelko",
       "Group": "Ćw 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -499,7 +499,7 @@
       "Room": "C22",
       "Teacher": "dr Agnieszka Konopelko",
       "Group": "Ćw 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -511,7 +511,7 @@
       "Room": "C22",
       "Teacher": "prof. dr hab. inż. Zbigniew Skibko",
       "Group": "Ćw 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -523,7 +523,7 @@
       "Room": "C22",
       "Teacher": "prof. dr hab. inż. Zbigniew Skibko",
       "Group": "Ćw 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -535,7 +535,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Zbigniew Sołjan",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -547,7 +547,7 @@
       "Room": "C17",
       "Teacher": "dr inż. Zbigniew Sołjan",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     }
   ],
   "Warnings": []
