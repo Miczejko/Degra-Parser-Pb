@@ -1,5 +1,5 @@
 using System.Net;
-using System.Security.Cryptography;
+using degra.parser;
 using degra_parser_api.Data;
 using degra_parser_api.Services;
 using Microsoft.EntityFrameworkCore;
@@ -42,18 +42,21 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
 
     private static byte[] Pdf(string name) => File.ReadAllBytes(Path.Combine("TestData", name));
 
-    private static string Sha(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+    private static string Hash(byte[] pdf) => ScheduleSyncService.ContentHash(pdf, ParseOptions.Default);
 
     // Each test uses its own unique URL, so tests sharing one database don't affect each other
     private static string NewUrl() => $"https://degra.test/{Guid.NewGuid():N}.pdf";
 
-    private ScheduleSyncService CreateService(FakeSite site, ManualTime time, params string[] urls)
+    private ScheduleSyncService CreateService(FakeSite site, ManualTime time, params string[] urls) =>
+        CreateService(site, time, new ScheduleSyncOptions { Urls = [.. urls] });
+
+    private ScheduleSyncService CreateService(FakeSite site, ManualTime time, ScheduleSyncOptions syncOptions)
     {
         var services = new ServiceCollection()
             .AddDbContext<AppDbContext>(o => o.UseNpgsql(fx.ConnectionString))
             .BuildServiceProvider();
 
-        var options = Options.Create(new ScheduleSyncOptions { Urls = [.. urls] });
+        var options = Options.Create(syncOptions);
 
         return new ScheduleSyncService(
             services.GetRequiredService<IServiceScopeFactory>(),
@@ -78,7 +81,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         await using var db = fx.CreateContext();
         var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
 
-        Assert.Equal(Sha(pdf), row.ContentHash);
+        Assert.Equal(Hash(pdf), row.ContentHash);
         Assert.Equal(time.Now, row.UpdatedAt);
         Assert.NotEmpty(row.Data.Entries);
     }
@@ -127,7 +130,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         var row = Assert.Single(await read.Schedules.Where(s => s.SourceUrl == url).ToListAsync());
 
         Assert.Equal(firstId, row.Id);               // upsert, not a second row
-        Assert.Equal(Sha(newPdf), row.ContentHash);
+        Assert.Equal(Hash(newPdf), row.ContentHash);
         Assert.Equal(time.Now, row.UpdatedAt);
     }
 
@@ -145,5 +148,50 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         await using var db = fx.CreateContext();
         Assert.False(await db.Schedules.AnyAsync(s => s.SourceUrl == broken));
         Assert.True(await db.Schedules.AnyAsync(s => s.SourceUrl == good));
+    }
+
+    // isi5: "Systemy mobilne" (SM) has Skoczylas in the top-left triangle
+    private static async Task<WeekPattern> SkoczylasWeekAsync(PostgresFixture fx, string url)
+    {
+        await using var db = fx.CreateContext();
+        var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+        return row.Data.Entries.First(e => e.SubjectShort == "SM" && e.Teacher!.Contains("Skoczylas")).WeekPattern;
+    }
+
+    [Fact]
+    public async Task Triangle_week_override_is_applied_to_matching_source()
+    {
+        var flipped = $"https://degra.test/{Guid.NewGuid():N}/isi5.pdf?id=1";
+        var other = $"https://degra.test/{Guid.NewGuid():N}/isi1.pdf?id=2";
+        var pdf = Pdf("isi5.pdf");
+        var site = new FakeSite { Files = { [flipped] = pdf, [other] = pdf } };
+        var options = new ScheduleSyncOptions
+        {
+            Urls = [flipped, other],
+            TriangleWeekOverrides = { ["isi5"] = WeekPattern.WeekII },
+        };
+
+        await CreateService(site, new ManualTime(DateTimeOffset.UtcNow), options).SyncAllAsync(CancellationToken.None);
+
+        Assert.Equal(WeekPattern.WeekII, await SkoczylasWeekAsync(fx, flipped));
+        Assert.Equal(WeekPattern.WeekI, await SkoczylasWeekAsync(fx, other));    // "isi1" does not match "isi5"
+    }
+
+    [Fact]
+    public async Task Changed_triangle_setting_reparses_unchanged_pdf()
+    {
+        var url = NewUrl();
+        var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
+        var time = new ManualTime(new DateTimeOffset(2026, 12, 23, 12, 0, 0, TimeSpan.Zero));
+        await CreateService(site, time, url).SyncAllAsync(CancellationToken.None);
+
+        // Same PDF, but the admin flipped the global setting and restarted the API
+        time.Now = time.Now.AddHours(1);
+        var flipped = new ScheduleSyncOptions { Urls = [url], TopLeftTriangleWeek = WeekPattern.WeekII };
+        await CreateService(site, time, flipped).SyncAllAsync(CancellationToken.None);
+
+        Assert.Equal(WeekPattern.WeekII, await SkoczylasWeekAsync(fx, url));
+        await using var db = fx.CreateContext();
+        Assert.Equal(time.Now, (await db.Schedules.SingleAsync(s => s.SourceUrl == url)).UpdatedAt);
     }
 }

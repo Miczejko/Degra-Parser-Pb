@@ -4,6 +4,7 @@ using degra_parser_api.Models;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 using Parsed = degra.parser.Schedule;
+using WeekPattern = degra.parser.WeekPattern;
 
 public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresFixture>
 {
@@ -14,8 +15,8 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         Groups: [new("3A", "klasa", null, ["3A-1", "3A-2"])],
         Entries:
         [
-            new(DayOfWeek.Monday, "08:00", "08:45", "Matematyka", "MAT", "wykład", "101", "Kowalski", "3A", null),
-            new(DayOfWeek.Tuesday, "09:00", "09:45", "Fizyka", null, "lab", null, null, null, 1)
+            new(DayOfWeek.Monday, "08:00", "08:45", "Matematyka", "MAT", "wykład", "101", "Kowalski", "3A", WeekPattern.Every),
+            new(DayOfWeek.Tuesday, "09:00", "09:45", "Fizyka", null, "lab", null, null, null, WeekPattern.WeekI)
         ],
         Warnings: ["ostrzeżenie"]);
 
@@ -46,7 +47,7 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         Assert.Equal(Json(schedule.Data), Json(loaded.Data));
         Assert.Equal("Matematyka", loaded.Data.Entries[0].Subject);
         Assert.Null(loaded.Data.Entries[1].Room);
-        Assert.Equal(1, loaded.Data.Entries[1].Part);
+        Assert.Equal(WeekPattern.WeekI, loaded.Data.Entries[1].WeekPattern);
     }
 
     [Fact]
@@ -94,6 +95,26 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
             .SingleAsync();
 
         Assert.Equal("Monday", day);
+    }
+
+    [Fact]
+    public async Task Week_pattern_is_stored_as_name()
+    {
+        var schedule = NewSchedule();
+        await using var db = fx.CreateContext();
+        db.Schedules.Add(schedule);
+        await db.SaveChangesAsync();
+
+        var weeks = await db.Database
+            .SqlQuery<string>($"""
+                SELECT e->>'weekPattern' AS "Value"
+                FROM schedules, jsonb_array_elements("Data"->'entries') WITH ORDINALITY AS t(e, ord)
+                WHERE "Id" = {schedule.Id}
+                ORDER BY ord
+                """)
+            .ToListAsync();
+
+        Assert.Equal(["Every", "WeekI"], weeks);
     }
 
     [Fact]

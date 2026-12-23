@@ -1,6 +1,7 @@
 using degra_parser_api.Data;
 using degra_parser_api.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,8 +16,10 @@ builder.Services.AddDbContext<AppDbContext>(o =>
 
 builder.Services.AddSingleton(TimeProvider.System);
 
-builder.Services.Configure<ScheduleSyncOptions>(
-    builder.Configuration.GetSection(ScheduleSyncOptions.SectionName));
+builder.Services.AddOptions<ScheduleSyncOptions>()
+    .Bind(builder.Configuration.GetSection(ScheduleSyncOptions.SectionName))
+    .ValidateOnStart();
+builder.Services.AddSingleton<IValidateOptions<ScheduleSyncOptions>, ScheduleSyncOptionsValidator>();
 builder.Services.AddHttpClient();
 builder.Services.AddHostedService<ScheduleSyncService>();
 
