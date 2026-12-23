@@ -14,8 +14,10 @@ Start plan task **$ARGUMENTS**.
    its number for `Closes #N`. If `gh` is unavailable, ask the user for the number.
 3. **Dependencies.** If a task listed under "Zależy" is not merged into `develop` yet, stop and tell the user.
 4. **Branch.** Check `git status` is clean, then
-   `git fetch origin && git switch -c feature/$ARGUMENTS-<short-english-slug> origin/develop`
+   `git fetch origin && git switch --no-track -c feature/$ARGUMENTS-<short-english-slug> origin/develop`
    (`fix/` or `docs/` prefix if the task is a fix or docs only).
+   `--no-track` matters: without it the branch tracks `origin/develop` and a plain `git push` is refused (or, with
+   `HEAD:develop`, would push straight to `develop`). The first push is `git push -u origin HEAD`.
 5. **Plan.** Present, briefly:
    - what changes, by area (parser / API / web / docs), and the files you expect to touch;
    - tests to add, at the levels from `docs/06-testy-i-jakosc.md` and the task's "Testy" line, including the edge cases
