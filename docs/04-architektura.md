@@ -18,7 +18,7 @@
 |---|---|---|
 | Lista PDF-ów wpisana ręcznie, interwał 1 min | `appsettings.json` | T1.6 |
 | ~~Dzień tygodnia jako polski napis, porównywanie napisów we froncie~~ | `Models.cs`, `schedule-detail.ts` | T1.2 (zrobione: `DayOfWeek` zapisany jako `"Monday"`, polskie nazwy tylko w UI) |
-| Brak stabilnego identyfikatora zajęć | `ClassEntry` | T1.4 |
+| ~~Brak stabilnego identyfikatora zajęć~~ | `ClassEntry` | T1.4 (zrobione: `Domain/ClassKey`, liczony w pamięci, §4.4 A) |
 | `UpdatedAt` oznacza czas synchronizacji, nie publikacji planu na degrze | `Schedule` (API) | T1.7 (dwa osobne pola) |
 | Model frontendu nie ma `groups` i `timeSlots` | `models.ts` | T2.1 |
 | `GET /api/schedules` zwraca wszystkie pełne plany (duża odpowiedź, nieużywane przez front) | `SchedulesController` | T1.7 (usunąć lub ograniczyć) |
@@ -255,11 +255,20 @@ Wszystkie w `Domain/`, jako czyste funkcje z testami jednostkowymi.
 ### A. Klucz zajęć (`ClassKey`)
 
 ```
-class_key = hex(SHA-256(normalize(subject) | normalize(type) | normalize(group)))[..16]
-normalize(s) = trim, zredukowane wielokrotne spacje, ToUpperInvariant
+class_key = hex(SHA-256(UTF-8(normalize(subject) + "|" + normalize(type) + "|" + normalize(group))))[..16]
+normalize(s) = null → ""; Unicode NFC; każdy ciąg białych znaków → jedna spacja; trim; ToUpperInvariant
 ```
 
+- Wynik: pierwsze 16 znaków zapisu szesnastkowego, małymi literami (64 bity), np. `c6d31d13b5c83329`.
+- NFC, bo tekst z PDF-a może zawierać literę rozłożoną na znak bazowy i znak łączący (`e` + ogonek zamiast `ę`).
+- Białe znaki to także tabulator i twarda spacja (`\u00A0`), częste w tekście wyciągniętym z PDF-a.
+- Brak grupy (`null`) daje ten sam klucz co pusta grupa i inny niż grupa „Wszyscy”.
+- Separator `|` oddziela pola, żeby `("A B", "C")` i `("A", "B C")` miały różne klucze.
+
 Bez dnia, godziny, sali i prowadzącego, bo te mogą się zmieniać przy tych samych zajęciach.
+Pozycje równoległe bez nazwy grupy (np. lektoraty i WF: kilka pozycji o tej samej godzinie, różniących się
+tylko prowadzącym i salą) mają ten sam klucz, dzień i godzinę. Ich rozróżnienie jest poza kluczem
+(do ustalenia przed T2.4 i T4.1).
 **Uwaga:** zmiana funkcji `normalize` zmienia wszystkie klucze. Taka zmiana wymaga migracji danych
 (przeliczenia `class_key` w `notes`, `series_rules`, `schedule_changes`). Funkcja jest pokryta testem
 z ustalonymi wartościami, żeby zmiana nie przeszła niezauważona.
