@@ -69,4 +69,4 @@ don't fix those in passing, they belong to their task.
 - Time is always injected (`TimeProvider`); no `DateTime.Now` in logic.
 - Update `CHANGELOG.md` (`Unreleased`, Keep a Changelog) for user-visible changes, and `docs/`/README when scope, data
   model, API or decisions change.
-- Workflow skills: `/start-task T1.4` and `/finish-task`.
+- Workflow skills: `/start-task T1.4` and `/finish-task`; `frontend-ui`, `update-golden` and `ef-migration` load on their own when the work needs them.
