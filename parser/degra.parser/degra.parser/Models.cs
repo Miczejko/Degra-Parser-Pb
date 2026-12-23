@@ -31,8 +31,36 @@ namespace degra.parser
         string Type,
         string? Room,
         string? Teacher,
-        string? Group,             
-        int? Part);                
+        string? Group,
+        // Which weeks the class takes place in: a full block is Every, a triangle is WeekI or WeekII.
+        WeekPattern WeekPattern);
+
+    /// <summary>
+    /// Weeks a class takes place in. Serialized by name ("WeekI"). Every is the default, so JSON without
+    /// the field reads as a weekly class.
+    /// </summary>
+    [JsonConverter(typeof(JsonStringEnumConverter<WeekPattern>))]
+    public enum WeekPattern
+    {
+        Every,
+        WeekI,
+        WeekII,
+    }
+
+    /// <summary>Options that change how a PDF is read.</summary>
+    public record ParseOptions
+    {
+        public static ParseOptions Default { get; } = new();
+
+        /// <summary>
+        /// Week of the top-left triangle in a split cell; the bottom-right triangle is the other week.
+        /// Must be WeekI or WeekII.
+        /// </summary>
+        public WeekPattern TopLeftTriangleWeek { get; init; } = WeekPattern.WeekI;
+
+        internal WeekPattern BottomRightTriangleWeek =>
+            TopLeftTriangleWeek == WeekPattern.WeekI ? WeekPattern.WeekII : WeekPattern.WeekI;
+    }
 
 
     internal record Box(double Left, double Top, double Right, double Bottom)
@@ -53,12 +81,34 @@ namespace degra.parser
 
     internal record CellText(string Subject, string? Short, string Type, string? Room, string? Teacher);
 
-    internal class Block(Box box, bool isSplit)
+    /// <summary>
+    /// How a cell is drawn: a full rectangle, two triangles (a class in each week type),
+    /// or one triangle with the other half empty (a class in one week type only).
+    /// </summary>
+    internal enum BlockShape
+    {
+        Full,
+        Split,
+        TopLeftOnly,
+        BottomRightOnly,
+    }
+
+    internal class Block(Box box, BlockShape shape)
     {
         public Box Box { get; } = box;
-        public bool IsSplit { get; } = isSplit;
-        public List<TextRun>[] Parts { get; } = isSplit ? [[], []] : [[]];
+        public BlockShape Shape { get; } = shape;
+        public bool IsSplit => Shape == BlockShape.Split;
+        // A split cell has two parts: [0] top-left half, [1] bottom-right half. Every other cell has one.
+        public List<TextRun>[] Parts { get; } = shape == BlockShape.Split ? [[], []] : [[]];
 
-        public override string ToString() => $"Block(IsSplit={IsSplit}, Parts=[{string.Join(", ", Parts[0].Select(p => p.Text))}])";
+        public WeekPattern WeekOf(int part, ParseOptions options) => Shape switch
+        {
+            BlockShape.Full => WeekPattern.Every,
+            BlockShape.TopLeftOnly => options.TopLeftTriangleWeek,
+            BlockShape.BottomRightOnly => options.BottomRightTriangleWeek,
+            _ => part == 0 ? options.TopLeftTriangleWeek : options.BottomRightTriangleWeek,
+        };
+
+        public override string ToString() => $"Block(Shape={Shape}, Parts=[{string.Join(", ", Parts[0].Select(p => p.Text))}])";
     }
 }

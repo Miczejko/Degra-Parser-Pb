@@ -147,6 +147,21 @@ namespace degra.parser
             Math.Max(r.Left, r.Right),
             pageHeight - Math.Min(r.Top, r.Bottom));
 
+        /// <summary>
+        /// Shape of a cell from the triangles drawn in it (TopLeft flag of each): none = full block,
+        /// two = split, one = only that week type has a class.
+        /// </summary>
+        internal static BlockShape ShapeOf(IEnumerable<bool> triangleTopLeft)
+        {
+            var triangles = triangleTopLeft.ToList();
+            return triangles.Count switch
+            {
+                0 => BlockShape.Full,
+                1 => triangles[0] ? BlockShape.TopLeftOnly : BlockShape.BottomRightOnly,
+                _ => BlockShape.Split,
+            };
+        }
+
         static (bool Triangle, bool TopLeft) ClassifyShape(UglyToad.PdfPig.Graphics.PdfPath path)
         {
             var points = path

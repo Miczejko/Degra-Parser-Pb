@@ -358,7 +358,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 1",
-      "Part": 1
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Tuesday",
@@ -370,7 +370,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "W 1",
-      "Part": 2
+      "WeekPattern": "WeekII"
     },
     {
       "Day": "Tuesday",
@@ -382,7 +382,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 2",
-      "Part": 1
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Tuesday",
@@ -394,7 +394,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "W 2",
-      "Part": 2
+      "WeekPattern": "WeekII"
     },
     {
       "Day": "Tuesday",
@@ -406,7 +406,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 3",
-      "Part": 1
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Tuesday",
@@ -418,7 +418,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "W 3",
-      "Part": 2
+      "WeekPattern": "WeekII"
     },
     {
       "Day": "Thursday",
@@ -430,7 +430,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "W 1",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Thursday",
@@ -442,7 +442,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "W 2",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Thursday",
@@ -454,7 +454,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Rajmund Stasiewicz",
       "Group": "W 3",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Thursday",
@@ -466,7 +466,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 1",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Thursday",
@@ -478,7 +478,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 2",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Thursday",
@@ -490,7 +490,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 3",
-      "Part": null
+      "WeekPattern": "WeekI"
     },
     {
       "Day": "Monday",
@@ -502,7 +502,7 @@
       "Room": "C16",
       "Teacher": "prof. dr hab. inż. Ireneusz Mrozek",
       "Group": "W 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -514,7 +514,7 @@
       "Room": "C16",
       "Teacher": "dr inż. Andrzej Chmielewski",
       "Group": "W 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -526,7 +526,7 @@
       "Room": "C16",
       "Teacher": "dr inż. Andrzej Chmielewski",
       "Group": "W 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -538,7 +538,7 @@
       "Room": "C21",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "W 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -550,7 +550,7 @@
       "Room": "C21",
       "Teacher": "dr inż. Maciej Kopczyński",
       "Group": "W 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -562,7 +562,7 @@
       "Room": "C25/1",
       "Teacher": "dr inż. Marek Tabędzki",
       "Group": "W 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -574,7 +574,7 @@
       "Room": "C21",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "W 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -586,7 +586,7 @@
       "Room": "C16",
       "Teacher": "dr inż. Tomasz Łukaszuk",
       "Group": "W 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -598,7 +598,7 @@
       "Room": "C25/1",
       "Teacher": "dr inż. Jerzy Krawczuk",
       "Group": "W 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -610,7 +610,7 @@
       "Room": "C25/2",
       "Teacher": "dr inż. Adam Borowicz",
       "Group": "W 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -622,7 +622,7 @@
       "Room": "CNK P1/14",
       "Teacher": "mgr B. Falkowska",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -634,7 +634,7 @@
       "Room": "CNK P2/2",
       "Teacher": "mgr Alina Jabłońska Domurat",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -646,7 +646,7 @@
       "Room": "CNK P2/3",
       "Teacher": "mgr J. Nazarko",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -658,7 +658,7 @@
       "Room": "CNK P1/2",
       "Teacher": "mgr Wojciech Rogalski",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -670,7 +670,7 @@
       "Room": "CNK P2/14",
       "Teacher": "mgr Beata Smolarczyk",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -682,7 +682,7 @@
       "Room": "CNK P2/19",
       "Teacher": "mgr Aniela Staszewska",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -694,7 +694,7 @@
       "Room": "CNK P2/20",
       "Teacher": "mgr Dorota Śleszyńska",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -706,7 +706,7 @@
       "Room": "CNK P1/1",
       "Teacher": "mgr Maciej Śleszyński",
       "Group": null,
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -718,7 +718,7 @@
       "Room": "A212",
       "Teacher": "dr inż. Paweł Tadejko",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -730,7 +730,7 @@
       "Room": "A211",
       "Teacher": "dr inż. Paweł Tadejko",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -742,7 +742,7 @@
       "Room": "A228",
       "Teacher": "mgr I. Kartowicz-Stolarska",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -754,7 +754,7 @@
       "Room": "A211",
       "Teacher": "dr inż. Paweł Tadejko",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -766,7 +766,7 @@
       "Room": "A230",
       "Teacher": "mgr inż. Jakub Kowalewski",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -778,7 +778,7 @@
       "Room": "B5",
       "Teacher": "mgr inż. Paweł Zabielski",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -790,7 +790,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Maciej Kopczyński",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -802,7 +802,7 @@
       "Room": "B5",
       "Teacher": "dr inż. Maciej Kopczyński",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Wednesday",
@@ -814,7 +814,7 @@
       "Room": "B5",
       "Teacher": "mgr inż. Tomasz Hordjewicz",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -826,7 +826,7 @@
       "Room": "A04",
       "Teacher": "dr T. Dimitrova-Grekow",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -838,7 +838,7 @@
       "Room": "A203",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -850,7 +850,7 @@
       "Room": "A206",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -862,7 +862,7 @@
       "Room": "A04",
       "Teacher": "dr T. Dimitrova-Grekow",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -874,7 +874,7 @@
       "Room": "A04",
       "Teacher": "dr T. Dimitrova-Grekow",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -886,7 +886,7 @@
       "Room": "A206",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -898,7 +898,7 @@
       "Room": "A136",
       "Teacher": "mgr inż. Jakub Hapunik",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -910,7 +910,7 @@
       "Room": "A206",
       "Teacher": "mgr inż. Patryk Milewski",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -922,7 +922,7 @@
       "Room": "A206",
       "Teacher": "mgr inż. Patryk Milewski",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -934,7 +934,7 @@
       "Room": "A212",
       "Teacher": "mgr inż. Jakub Hapunik",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -946,7 +946,7 @@
       "Room": "A206",
       "Teacher": "mgr inż. Patryk Milewski",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -958,7 +958,7 @@
       "Room": "A206",
       "Teacher": "mgr inż. Tomasz Cekało",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -970,7 +970,7 @@
       "Room": "A206",
       "Teacher": "mgr inż. Tomasz Cekało",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -982,7 +982,7 @@
       "Room": "A211",
       "Teacher": "mgr K. Protasiuk",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -994,7 +994,7 @@
       "Room": "A206",
       "Teacher": "Adrian Twardowski",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1006,7 +1006,7 @@
       "Room": "A206",
       "Teacher": "Adrian Twardowski",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1018,7 +1018,7 @@
       "Room": "A211",
       "Teacher": "mgr M. Siebiatyński",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1030,7 +1030,7 @@
       "Room": "A212",
       "Teacher": "mgr inż. Ihar Balyka",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1042,7 +1042,7 @@
       "Room": "A135",
       "Teacher": "mgr inż. Kamil Duda",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1054,7 +1054,7 @@
       "Room": "A135",
       "Teacher": "mgr inż. Kamil Duda",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1066,7 +1066,7 @@
       "Room": "A135",
       "Teacher": "mgr inż. Kamil Duda",
       "Group": "Ps 3",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1078,7 +1078,7 @@
       "Room": "A135",
       "Teacher": "mgr B. Chmielewski",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1090,7 +1090,7 @@
       "Room": "A135",
       "Teacher": "mgr B. Chmielewski",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1102,7 +1102,7 @@
       "Room": "A135",
       "Teacher": "mgr B. Chmielewski",
       "Group": "Ps 2",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1114,7 +1114,7 @@
       "Room": "A135",
       "Teacher": "mgr B. Chmielewski",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1126,7 +1126,7 @@
       "Room": "A135",
       "Teacher": "mgr B. Chmielewski",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Friday",
@@ -1138,7 +1138,7 @@
       "Room": "A135",
       "Teacher": "mgr B. Chmielewski",
       "Group": "Ps 1",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -1150,7 +1150,7 @@
       "Room": "A024",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -1162,7 +1162,7 @@
       "Room": "A024",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Monday",
@@ -1174,7 +1174,7 @@
       "Room": "A024",
       "Teacher": "dr inż. Urszula Kużelewska",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1186,7 +1186,7 @@
       "Room": "A203",
       "Teacher": "dr inż. Maciej Kopczyński",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1198,7 +1198,7 @@
       "Room": "A203",
       "Teacher": "dr inż. Maciej Kopczyński",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1210,7 +1210,7 @@
       "Room": "A203",
       "Teacher": "dr inż. Maciej Kopczyński",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1222,7 +1222,7 @@
       "Room": "A203",
       "Teacher": "mgr K. Seweryn",
       "Group": "Ps 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1234,7 +1234,7 @@
       "Room": "A203",
       "Teacher": "mgr K. Seweryn",
       "Group": "Ps 5",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1246,7 +1246,7 @@
       "Room": "A203",
       "Teacher": "mgr K. Seweryn",
       "Group": "Ps 6",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1258,7 +1258,7 @@
       "Room": "A026",
       "Teacher": "mgr inż. Jakub Zaprzałka",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1270,7 +1270,7 @@
       "Room": "A026",
       "Teacher": "mgr inż. Jakub Zaprzałka",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1282,7 +1282,7 @@
       "Room": "A025",
       "Teacher": "dr inż. Tomasz Łukaszuk",
       "Group": "Ps 9",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1294,7 +1294,7 @@
       "Room": "A211",
       "Teacher": "dr inż. Jerzy Krawczuk",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1306,7 +1306,7 @@
       "Room": "A211",
       "Teacher": "dr inż. Jerzy Krawczuk",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1318,7 +1318,7 @@
       "Room": "A02",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1330,7 +1330,7 @@
       "Room": "A02",
       "Teacher": "dr inż. Marcin Skoczylas",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1342,7 +1342,7 @@
       "Room": "A02",
       "Teacher": "dr inż. Adam Borowicz",
       "Group": "Ps 7",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Thursday",
@@ -1354,7 +1354,7 @@
       "Room": "A02",
       "Teacher": "dr inż. Adam Borowicz",
       "Group": "Ps 8",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1366,7 +1366,7 @@
       "Room": "CNK P2/19",
       "Teacher": "V. Grabińska",
       "Group": "Ćw 4",
-      "Part": null
+      "WeekPattern": "Every"
     },
     {
       "Day": "Tuesday",
@@ -1378,7 +1378,7 @@
       "Room": "CNK P1/14",
       "Teacher": "D. Szuper-Jakubiuk",
       "Group": "Ćw 3",
-      "Part": null
+      "WeekPattern": "Every"
     }
   ],
   "Warnings": []
