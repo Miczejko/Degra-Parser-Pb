@@ -20,6 +20,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Saved degra pages (docs/06: testData/degra-html/), read by the HTML parser tests -->
+    <None Include="..\..\parser\degra.parser\testData\degra-html\*.html" LinkBase="TestData\degra-html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

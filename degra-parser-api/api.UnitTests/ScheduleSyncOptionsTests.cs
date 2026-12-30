@@ -1,6 +1,7 @@
 using degra.parser;
 using degra_parser_api.Services;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace api.UnitTests;
 
@@ -115,6 +116,39 @@ public class ScheduleSyncOptionsTests
 
         Assert.True(result.Failed);
         Assert.Contains(result.Failures!, f => f.Contains("ListPageUrl"));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("PlanPB/1.0 (unclosed")]
+    public void Invalid_user_agent_is_rejected(string userAgent)
+    {
+        var result = new ScheduleSyncOptionsValidator().Validate(null, new ScheduleSyncOptions { UserAgent = userAgent });
+
+        Assert.True(result.Failed);
+        Assert.Contains(result.Failures!, f => f.Contains("UserAgent"));
+    }
+
+    [Fact]
+    public void Http_clients_send_the_app_user_agent()
+    {
+        var services = new ServiceCollection();
+        services.AddOptions<ScheduleSyncOptions>().Configure(o => o.UserAgent = "PlanPB/9.9 (+https://example.com)");
+        using var provider = services.AddDegraHttpClient().BuildServiceProvider();
+
+        var client = provider.GetRequiredService<IHttpClientFactory>().CreateClient();
+
+        Assert.Equal("PlanPB/9.9 (+https://example.com)", client.DefaultRequestHeaders.UserAgent.ToString());
+    }
+
+    [Fact]
+    public void Default_user_agent_names_the_app_and_repository()
+    {
+        var userAgent = new ScheduleSyncOptions().UserAgent;
+
+        Assert.StartsWith("PlanPB/", userAgent);
+        Assert.Contains("+https://github.com/", userAgent);
+        Assert.True(new ScheduleSyncOptionsValidator().Validate(null, new ScheduleSyncOptions()).Succeeded);
     }
 
     [Fact]

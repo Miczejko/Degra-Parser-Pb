@@ -12,6 +12,9 @@ namespace degra_parser_api.Services
 
         public int DiscoveryIntervalMinutes { get; set; } = 60*6; //6h
 
+        // Sent with every request to degra (NFR-EXT-02): app name and repository link, no personal data
+        public string UserAgent { get; set; } = "PlanPB/1.0 (+https://github.com/Miczejko/Degra-Parser-Pb)";
+
         // Degra page that lists the full-time schedule PDFs; read by SourceDiscoveryService
         public string ListPageUrl { get; set; } = "https://degra.wi.pb.edu.pl/rozklady/rozklad.php?page=st";
 
@@ -76,6 +79,11 @@ namespace degra_parser_api.Services
                 listPage.Scheme is not ("http" or "https"))
                 errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.ListPageUrl)} must be an absolute " +
                            $"http(s) URL, was \"{options.ListPageUrl}\"");
+
+            if (string.IsNullOrWhiteSpace(options.UserAgent) ||
+                !new HttpRequestMessage().Headers.UserAgent.TryParseAdd(options.UserAgent))
+                errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.UserAgent)} must be a valid " +
+                           $"User-Agent like \"PlanPB/1.0 (+https://...)\", was \"{options.UserAgent}\"");
 
             if (options.Programs.Any(string.IsNullOrWhiteSpace))
                 errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.Programs)} has an empty entry");

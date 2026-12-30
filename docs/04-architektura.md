@@ -6,7 +6,7 @@
 |---|---|---|
 | `parser/degra.parser` | .NET 10, PdfPig | Parsuje PDF do `Schedule` (`TimeSlots`, `Groups`, `Entries`, `Warnings`). Test inwariantów na 4 PDF-ach w `testData/` |
 | `parser/.../cli` | .NET 10 | Narzędzie wiersza poleceń do ręcznego parsowania |
-| `degra-parser-api` | ASP.NET Core 10, EF Core, Npgsql | `ScheduleSyncService` (BackgroundService) pobiera PDF-y z listy w `appsettings.json`, porównuje hash, parsuje i robi upsert do tabeli `schedules` (wynik parsera w kolumnie `jsonb`). `SchedulesController`: `GET /api/schedules`, `/lite`, `/{id}`. `/health/db` |
+| `degra-parser-api` | ASP.NET Core 10, EF Core, Npgsql | `SourceDiscoveryService` (co 6 h) czyta listę planów z degry (`page=st`) i zapisuje źródła wybranych kierunków w `schedules`; `ScheduleSyncService` (co 15 min) pobiera PDF każdego aktywnego źródła, porównuje hash, parsuje i zapisuje wynik w tym wierszu (kolumna `jsonb`). `SchedulesController`: `GET /api/schedules`, `/lite`, `/{id}`. `/health/db` |
 | `api.IntegrationTests` | xUnit, Testcontainers (PostgreSQL), WebApplicationFactory | Testy bazy, zachowania encji, synchronizacji (fałszywy HTTP i `TimeProvider`) i kontrolera |
 | `degra-parser-web` | Angular 22, signals, `httpResource`, Vitest, ESLint | Lista planów i widok planu pogrupowany po dniach (tabela) |
 | CI | GitHub Actions | `ci-backend.yml` i `ci-frontend.yml`, uruchamiane dla `main` i `develop` |
@@ -16,7 +16,7 @@
 
 | Problem | Gdzie | Zadanie |
 |---|---|---|
-| Lista PDF-ów wpisana ręcznie, interwał 1 min | `appsettings.json` | T1.6 |
+| ~~Lista PDF-ów wpisana ręcznie, interwał 1 min~~ | `appsettings.json` | T1.6 (zrobione: źródła z listy planów na degrze, `ScheduleSync:Programs`, interwał 15 min) |
 | ~~Dzień tygodnia jako polski napis, porównywanie napisów we froncie~~ | `Models.cs`, `schedule-detail.ts` | T1.2 (zrobione: `DayOfWeek` zapisany jako `"Monday"`, polskie nazwy tylko w UI) |
 | ~~Brak stabilnego identyfikatora zajęć~~ | `ClassEntry` | T1.4 (zrobione: `Domain/ClassKey`, liczony w pamięci, §4.4 A) |
 | `UpdatedAt` oznacza czas synchronizacji, nie publikacji planu na degrze | `Schedule` (API) | T1.7 (dwa osobne pola) |
@@ -57,6 +57,7 @@ Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko
 
 1. **SourceDiscoveryService** (co 6 h): pobiera listę planów studiów stacjonarnych z degry (`page=st`),
    aktualizuje tabelę źródeł (URL, kierunek, semestr). Źródła, które zniknęły, oznacza jako nieaktywne.
+   Szczegóły poniżej („Wykrywanie źródeł”).
 2. **ScheduleSyncService** (co 15 min): dla każdego aktywnego źródła pobiera PDF → hash → przy zmianie:
    parsuje → walidacja (FR-SYN-03) → dopasowanie stary ↔ nowy (`ScheduleMatcher`) → w jednej transakcji:
    zapis nowej wersji, zapis historii zmian, przeniesienie wpisów użytkowników (`NoteRelocator`).
@@ -66,6 +67,27 @@ Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko
    kont nieaktywnych 13 miesięcy.
 5. **API**: odczyt planów, kalendarza i terminów; konto; wpisy i reguły; eksport `.ics`.
 6. **Frontend**: Angular; komunikacja wyłącznie z API pod tą samą domeną (`/api`, `/cal`).
+
+### Wykrywanie źródeł (T1.6)
+
+- **Parser strony** (`Domain/DiscoverUrls.ParsePdfUrls`, bez HTTP): strona `page=st` to ciąg `<h2>` z kierunkiem
+  („Studia stacjonarne, kierunek *informatyka*”), `<h3>` ze stopniem („Studia I stopnia …”) i linków `<a>` do PDF-ów.
+  Kod kierunku = prefiks kierunku + stopień: `informatyka` → `INF`, `informatyka i ekonometria` → `IE`,
+  `matematyka stosowana` → `MS`, `data science` → `DS`, `cyberbezpieczeństwo` → `CYB`, więc np. `INF1`, `MS2`.
+  Semestr z tekstu linku („Semestr V” = 5), etykieta bez daty aktualizacji. Pomijane: komentarze HTML, sekcje inne
+  niż „Studia …, kierunek …” (informacje ogólne, Erasmus) i linki bez „Semestr” (szkolenia biblioteczne).
+  Nieznany kierunek lub stopień → ostrzeżenie w logach. Zapisana strona: `testData/degra-html/rozklad-st.html`.
+- **Kierunki**: synchronizowane są tylko kody z `ScheduleSync:Programs` (domyślnie `INF1`, `INF2`).
+- **Zapis**: wiersze `schedules` są dopasowywane po ścieżce URL-a bez query, bo degra zmienia `?id=` przy każdej
+  aktualizacji PDF-a; wtedy zmienia się tylko `source_url` w tym samym wierszu, a synchronizacja po hashu decyduje,
+  czy parsować ponownie. Nowy PDF dostaje wiersz bez `data`; plan, którego nie ma na stronie, dostaje
+  `is_active = false`, a gdy wróci, znowu `true`. Nieaktywne źródła nie są pobierane.
+- **Strona nieczytelna** (błąd HTTP, brak jakiegokolwiek planu na stronie, błąd bazy): nic się nie zmienia, zostają
+  ostatnie dane, a w logach jest błąd lub ostrzeżenie (NFR-EXT-03).
+- **Degra**: żądania po kolei, nigdy równolegle; każde z User-Agentem `ScheduleSync:UserAgent`
+  (domyślnie `PlanPB/1.0 (+https://github.com/Miczejko/Degra-Parser-Pb)`, NFR-EXT-02). Wszystkie opcje
+  są walidowane przy starcie (`ValidateOnStart`).
+- **API**: `GET /api/schedules`, `/lite` i `/{id}` pomijają źródła, których PDF nie został jeszcze pobrany.
 
 ## 4.3 Model danych (docelowy)
 
@@ -79,11 +101,11 @@ schedules                        -- istniejąca tabela, rozszerzona
   source_url        text UNIQUE
   title             text
   study_mode        text         -- 'stacjonarne'
-  program           text         -- kierunek, np. 'informatyka'
-  semester_no       int
+  program           text         -- kod kierunku jak w ScheduleSync:Programs, np. 'INF1'
+  semester_no       int          -- w kodzie SemesterNumber
   is_active         bool         -- false, gdy plan zniknął z degry
-  content_hash      text
-  data              jsonb        -- surowy wynik parsera (degra.parser.Schedule)
+  content_hash      text         -- pusty do pierwszej synchronizacji
+  data              jsonb NULL   -- surowy wynik parsera (degra.parser.Schedule); NULL, dopóki PDF nie został pobrany
   synced_at         timestamptz  -- ostatnia zmiana treści (obecne UpdatedAt)
   checked_at        timestamptz  -- ostatnie sprawdzenie (także bez zmian)
   last_error        text NULL    -- ostatni błąd pobrania/parsowania/walidacji

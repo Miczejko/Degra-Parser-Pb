@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- degra list page rozklad.php?page=st (full-time studies), <body> as saved on 2026-12-30; <head> omitted. -->
+<html lang="pl">
+<head><meta charset="utf-8"><title>Rozkłady zajęć</title></head>
+<body>
+<div class="container-fluid">
+
+<header>
+  <div class="wilogo"></div>
+  <div class="info">
+    <h1 class="d-none d-md-block">Wydział Informatyki PB</h1>
+    <h2 class="d-none d-md-block">Rozkłady zajęć studentów i nauczycieli</h2>
+  </div>
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light rounded">
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse justify-content-md-center" id="navbarSupportedContent">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" href="./rozklad.php?page=home">Początek</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownForStudents" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Dla studentów
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownForStudents">
+          <a class="dropdown-item" href="./rozklad.php?page=st">Studia stacjonarne</a>
+          <a class="dropdown-item" href="./rozklad.php?page=nst">Studia niestacjonarne</a>
+          <a class="dropdown-item" href="./rozklad.php?page=pd">Studia podyplomowe</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="./rozklad.php?page=student">Rozkład spersonalizowany (eksperymentalne)</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="./rozklad.php?page=nau">Rozkład nauczyciela</a>
+		  </div>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownForTeachers" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Dla nauczycieli
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownForTeachers">
+          <a class="dropdown-item" href="./rozklad.php?page=sal">Zajętość sal</a>
+          <a class="dropdown-item" href="./rozklad.php?page=wolne">Znajdź wolną salę</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="./rozklad.php?page=nau">Rozkład zajęć</a>
+          <a class="dropdown-item" href="./rozklad.php?page=konedit">Edytuj terminy konsultacji</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="./rozklad.php?page=konster">Zestawienie konsultacji</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="row"><section class="animated fadeIn col-12">
+
+<div class="alert alert-warning alert-dismissible show" role="alert" id="cookiealert">
+W ramach naszego serwisu www stosujemy pliki cookies zapisywane na urządzeniu użytkownika w celu dostosowania zachowania serwisu do indywidualnych preferencji użytkownika oraz w celach statystycznych. <br>
+Użytkownik ma możliwość samodzielnej zmiany ustawień dotyczących cookies w swojej przeglądarce internetowej.<br>
+Korzystając ze strony wyrażają Państwo zgodę na używanie plików cookies, zgodnie z ustawieniami przeglądarki.
+<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+  <span aria-hidden="true">×</span>
+</button>
+</div>
+
+<script>
+
+if (getCookie("cookie_dismiss") == "yes") {
+	$('#cookiealert').alert('close')
+}
+
+$('#cookiealert').on('closed.bs.alert', function () {
+	if (getCookie("cookie_dismiss") == "yes") {
+	} else {
+		setCookie("cookie_dismiss", "yes");
+	}
+})
+
+</script>
+
+
+
+
+
+<div class="alert alert-primary" role="alert">
+<h2>Ankieta GreenMathTech2026, prośba o wypełnienie</h2>
+<p>Drodzy Studenci, kierujemy prośbę o wypełnienie krótkiej ankiety, co bardzo pomoże nam w przygotowaniu ciekawego projektu w programie Erasmus+</p>
+<p><a href="https://forms.gle/LL8p1VB3ouHtNj759">https://forms.gle/LL8p1VB3ouHtNj759</a></p><p></p>
+<p>Masz dość abstrakcyjnych zadań „o niczym”? Pomóż nam to zmienić! Wypełnienie tej ankiety zajmie Ci około 10 minut,
+a Twoje odpowiedzi bezpośrednio wpłyną na to, jak w przyszłości będą wyglądać zajęcia z matematyki i informatyki.
+Zamiast czystej teorii chcemy wprowadzić do nauki prawdziwe dane i lokalne wyzwania.</p>
+<p>Jak zmieniłoby się ryzyko powodzi w dolinie Biebrzy przy różnych sposobach gospodarowania wodą?
+Gdzie w regionie otworzyć nową przychodnię, żeby poprawić dostęp do opieki także w miejscowościach,
+z których dziś najtrudniej do niej dotrzeć? Czy prognozy AI pozwoliłyby ograniczyć zużycie energii
+na kampusie bez zakłócania pracy laboratoriów? Jak sprawdzić, czy zaoszczędzilibyśmy więcej energii niż zużywa sam model?</p>
+<p>Podziel się swoją opinią - to dzięki niej stworzymy narzędzia i gry edukacyjne dopasowane do Waszych potrzeb.</p>
+<p>Udział w ankiecie jest dobrowolny i całkowicie anonimowy.</p>
+</div>
+
+<h2>Informacje ogólne</h2>
+
+
+<p>Sprawdź kalendarz akademicki - <a href="https://pb.edu.pl/wp-content/uploads/2026/06/Zalacznik-nr-1-do-Zarzadzenia-harmonogram-roku-akad-20262027-na-studiach-stacjonarnych-i-niestacjonarnych.pdf">
+link
+</a></p>
+
+<p>
+<img src="./pics/kalendarz.png">
+</p>
+
+<p>W bieżącym tygodniu zajęcia odbywają się wg rozkładu dla tygodni: <b>"X"</b>,
+<i>w kolejnym wg rozkładu dla tygodni: <b>"X"</b></i>
+</p>
+
+
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+Uwaga! Ze względu na ciągłe zmiany uprasza się o systematyczną kontrolę rozkładów zajęć.
+<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+  <span aria-hidden="true">×</span>
+</button>
+</div>
+
+<h2>Studia stacjonarne, kierunek <i>informatyka</i></h2>
+<p>Liczby w nawiasach określają datę aktualizacji rozkładu</p>
+<h3>Studia I stopnia inżynierskie</h3>
+<ul>
+  <li><a href="./doc/isi1.pdf?id=1318955443952030562" target="_blank">Semestr I (26/11/2026)</a></li>
+  <li><a href="./doc/bib_inf.pdf?id=847736576721193326" target="_blank">Szkolenia biblioteczne dla I roku (13/10/2026)</a></li>
+  <li><a href="./doc/isi3.pdf?id=122251529896223442" target="_blank">Semestr III (26/11/2026)</a></li>
+  <li><a href="./doc/isi5.pdf?id=2771249261289364575" target="_blank">Semestr V (7/12/2026)</a></li>
+  <li><a href="./doc/isi7.pdf?id=1836085893843628116" target="_blank">Semestr VII (22/11/2026)</a></li>
+</ul>
+
+<h3>Studia II stopnia magisterskie</h3>
+<ul>
+  <li><a href="./doc/ms2iti.pdf?id=76635423032884773" target="_blank">Semestr II, spec. inteligentne technologie internetowe (28/11/2026)</a></li>
+  <li><a href="./doc/ms2io.pdf?id=168496319389285896" target="_blank">Semestr II, spec. inżynieria oprogramowania (3/10/2026)</a></li>
+  <li><a href="./doc/ms2bips.pdf?id=134621458751679600" target="_blank">Semestr II, spec. biometria i przetwarzanie sygnałów (14/11/2026)</a></li>
+</ul>
+
+<!--
+<h3>Studia III stopnia doktoranckie</h3>
+-->
+<!--? /* php echo getInfo("ds"); */ ?-->
+<!--? /* php ListSchedules($names_d, $path_to_files, $use_history); */ ?-->
+
+<h2>Studia stacjonarne, kierunek <i>cyberbezpieczeństwo</i></h2>
+<p>Liczby w nawiasach określają datę aktualizacji rozkładu</p>
+<h3>Studia I stopnia inżynierskie</h3>
+
+<ul>
+  <li><a href="./doc/iscyb1_2.pdf?id=391958543775314170" target="_blank">Semestr I, rozkład obowiązujący od 08.12.2026 (8/12/2026)</a></li>
+  <li><a href="./doc/iscyb1_1.pdf?id=73874806745692649" target="_blank">Semestr I, rozkład obowiązujący od 02.12.2026 (2/12/2026)</a></li>
+  <li><a href="./doc/iscyb1.pdf?id=3019425562283230198" target="_blank">Semestr I, rozkład oowiązujący do 02.12.2026 (10/10/2026)</a></li>
+  <li><a href="./doc/bib_cyb.pdf?id=69391710131179488" target="_blank">Szkolenia biblioteczne dla I roku (13/10/2026)</a></li>
+</ul>
+
+<h2>Studia stacjonarne, kierunek <i>data science</i></h2>
+<p>Liczby w nawiasach określają datę aktualizacji rozkładu</p>
+<h3>Studia I stopnia inżynierskie</h3>
+
+<ul>
+  <li><a href="./doc/isds1.pdf?id=785997790373438119" target="_blank">Semestr I (24/10/2026)</a></li>
+  <li><a href="./doc/bib_ds.pdf?id=938411623482216405" target="_blank">Szkolenia biblioteczne dla I roku (13/10/2026)</a></li>
+  <li><a href="./doc/isds3.pdf?id=167631431878935934" target="_blank">Semestr III (7/10/2026)</a></li>
+</ul>
+
+<h2>Studia stacjonarne, kierunek <i>informatyka i ekonometria</i></h2>
+<p>Liczby w nawiasach określają datę aktualizacji rozkładu</p>
+<h3>Studia I stopnia inżynierskie</h3>
+
+<ul>
+  <li><a href="./doc/isie5.pdf?id=3555468154851306700" target="_blank">Semestr V (3/10/2026)</a></li>
+  <li><a href="./doc/isie7.pdf?id=831132506177331092" target="_blank">Semestr VII (3/10/2026)</a></li>
+</ul>
+
+<h2>Studia stacjonarne, kierunek <i>matematyka stosowana</i></h2>
+<p>Liczby w nawiasach określają datę aktualizacji rozkładu</p>
+<h3>Studia I stopnia inżynierskie</h3>
+<ul>
+  <li><a href="./doc/isms1.pdf?id=1475147870496086800" target="_blank">Semestr I (13/10/2026)</a></li>
+  <li><a href="./doc/bib_ms.pdf?id=81457505040923814" target="_blank">Szkolenia biblioteczne dla I roku (13/10/2026)</a></li>
+  <li><a href="./doc/isms3.pdf?id=873238676715763190" target="_blank">Semestr III (28/11/2026)</a></li>
+  <li><a href="./doc/isms5.pdf?id=394648762120733514" target="_blank">Semestr V (14/11/2026)</a></li>
+  <li><a href="./doc/isms7.pdf?id=112753303249987680" target="_blank">Semestr VII (3/10/2026)</a></li>
+</ul>
+
+<h3>Studia II stopnia magisterskie</h3>
+<ul>
+  <li><a href="./doc/msms4.pdf?id=1191615821959928865" target="_blank">Semestr IV (3/10/2026)</a></li>
+</ul>
+
+<h2>Erasmus Students</h2>
+<p>The numbers in brackets indicate the date of schedule's update</p>
+<ul>
+  <li><a href="./doc/e0.pdf?id=18146784434005680" target="_blank">All computer science Erasmus students (22/12/2026)</a></li>
+</ul>
+
+</section></div>
+
+<footer class="bg-dark text-light rounded">
+  <p>
+    Wszelkie uwagi dotyczące serwisu prosimy kierować do
+    <a href="mailto:wi.rozklady@pb.edu.pl">administratora serwisu</a>
+    &nbsp;&nbsp;—&nbsp;&nbsp;
+    <a href="./rozklad.php?page=acc">Deklaracja dostępności</a>
+  </p>
+</footer>
+</div>
+
+
+</body>
+</html>
