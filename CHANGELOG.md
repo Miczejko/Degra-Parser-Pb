@@ -11,6 +11,11 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 ### Added
 
 - Pull request template and this changelog.
+- Academic calendar: semesters with every day marked as a class day of week I, II or both (I/II), or as a free day,
+  written by hand from the university's calendar image to `Calendar/<semester>.json` (winter 2026/27 included).
+  The file is validated and loaded into the new `semesters` and `academic_days` tables on every start;
+  `GET /api/semesters/current` returns the current semester (by the date in Warsaw) with its days, or 404 between
+  semesters. Requires the new EF Core migration `AddAcademicCalendar`.
 - Week pattern of a class: every entry has `weekPattern` (`"Every"`, `"WeekI"` or `"WeekII"`) in parser output and in
   the API (`entries[].weekPattern`), replacing `part`. The week of the top-left triangle is configurable globally
   (`ScheduleSync:TopLeftTriangleWeek`) and per schedule (`ScheduleSync:TriangleWeekOverrides`).

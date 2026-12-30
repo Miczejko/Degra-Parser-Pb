@@ -35,12 +35,14 @@ Struktura repozytorium pozostaje bez zmian (parser, API, web). Wewnątrz API wyd
 ```
 degra-parser-api/
   degra-parser-api/
-    Domain/          czysta logika bez EF i HTTP: ClassKey, OccurrenceGenerator, ScheduleMatcher,
-                     NoteRelocator, TeacherNameMatcher, IcsWriter, AcademicCalendar
-    Data/            AppDbContext, konfiguracja encji, seed kalendarza
+    Domain/          czysta logika bez EF, HTTP i dysku: ClassKey, OccurrenceGenerator, ScheduleMatcher,
+                     NoteRelocator, TeacherNameMatcher, IcsWriter
+      Calendar/      AcademicCalendar, CalendarValidator, CalendarFile (format pliku kalendarza)
+    Data/            AppDbContext, konfiguracja encji
     Models/          encje EF
     Services/        BackgroundService: ScheduleSyncService, SourceDiscoveryService,
-                     TeacherSyncService, CleanupService; serwisy aplikacyjne
+                     TeacherSyncService, CleanupService; serwisy aplikacyjne;
+                     kalendarz: CalendarFileReader (dysk + JSON), CalendarSeeder, CalendarSeedService (seed przy starcie)
     Auth/            uwierzytelnianie ciasteczkiem, sekrety, rate limiting
     Controllers/     REST API
     Calendar/        pliki JSON kalendarza akademickiego (np. 2026-zima.json)
@@ -147,18 +149,47 @@ Format pliku odpowiada obrazkowi, żeby przepisywanie było proste:
     { "from": "2027-02-01", "type": "I" }
   ],
   "freeDays": [
-    { "from": "2026-11-09", "to": "2026-11-11" },
+    { "from": "2026-11-09", "to": "2026-11-10", "label": "Dni wolne od zajęć" },
+    { "from": "2026-11-11", "to": "2026-11-11", "label": "Święto Niepodległości" },
     { "from": "2026-12-24", "to": "2027-01-08", "label": "Przerwa świąteczna" }
   ]
 }
 ```
 
-(Kalendarz semestru zimowego 2026/27 odczytany z obrazka; w T1.5 trafia do `Calendar/2026-zima.json`.
-Tygodnie X są pomijane w naprzemienności, a po tygodniu I/II znów jest I, więc typu nie da się pewnie wyliczać wzorem.)
-Każdy tydzień trwa od podanej daty do dnia przed kolejnym wpisem.
-Seed rozwija plik do wierszy `academic_days` (idempotentnie: wstaw lub zaktualizuj). Dni tygodnia typu `X`
-są zapisywane jako wolne (`kind = Free`), bo X oznacza tydzień bez zajęć. Weekendy nie mają znaczenia dla studiów
-stacjonarnych. Tydzień `I/II` jest zapisywany jako `Both`: odbywają się zajęcia obu typów tygodni (Q-14).
+(Kalendarz semestru zimowego 2026/27 odczytany z obrazka `parser/degra.parser/testData/calendar/2026-zima.png`,
+plik `degra-parser-api/degra-parser-api/Calendar/2026-zima.json`. Tygodnie X są pomijane w naprzemienności, a po
+tygodniu I/II znów jest I, więc typu nie da się pewnie wyliczać wzorem.)
+
+**Plik.** Jeden plik na semestr w `Calendar/` projektu API; nazwa pliku (bez `.json`) = `id` semestru. Pliki są
+kopiowane do katalogu wyjściowego i do obrazu Dockera. Każdy tydzień trwa od podanej daty do dnia przed kolejnym
+wpisem, ostatni do `endsOn`. Zakres `freeDays` obejmuje oba końce (`to` włącznie); `label` jest opcjonalny.
+
+**Walidacja** (`CalendarValidator`; test w CI sprawdza każdy plik w `Calendar/`):
+- `id` niepusty, `startsOn` ≤ `endsOn`, co najmniej jeden tydzień;
+- pierwszy tydzień zaczyna się w `startsOn` (może to być środek tygodnia, np. czwartek 1.10);
+- każdy kolejny tydzień zaczyna się w poniedziałek dokładnie 7 dni po poniedziałku poprzedniego (wykrywa brakujący
+  tydzień, duplikat, złą kolejność i zły dzień);
+- typ tygodnia ∈ {`I`, `II`, `I/II`, `X`}; żaden tydzień nie zaczyna się po `endsOn`;
+- `freeDays`: `from` ≤ `to`, w zakresie semestru, zakresy nie nakładają się na siebie (nakładanie z tygodniami,
+  także X, jest dozwolone);
+- nieznane pole w JSON-ie jest błędem (literówka nie przechodzi po cichu);
+- między plikami: `id` się nie powtarza, a zakresy dat semestrów się nie nakładają (dzień należy do jednego semestru:
+  `date` jest kluczem `academic_days`).
+
+**Rozwinięcie w dni** (`AcademicCalendar`): dla każdego dnia od `startsOn` do `endsOn`: tydzień X → `Free`;
+dzień w `freeDays` → `Free` z etykietą zakresu (także wewnątrz tygodnia X); pozostałe → `Classes` z typem tygodnia
+(`I/II` → `Both`: odbywają się zajęcia obu typów tygodni, Q-14). Weekendy podlegają tym samym regułom (dla studiów
+stacjonarnych nie mają znaczenia).
+
+**Seed** (`CalendarSeedService` przy starcie aplikacji, przed synchronizacją planów; `CalendarSeeder` dla jednego
+semestru): w jednej transakcji upsert wiersza `semesters`, usunięcie dni tego semestru (oraz dni z jego zakresu dat,
+np. po zmianie `id`) i wstawienie dni na nowo. Idempotentny: kolejny start z tym samym plikiem daje ten sam stan,
+poprawiony plik nadpisuje dni, skrócony semestr traci nadmiarowe dni. Błędny plik zatrzymuje start aplikacji. Brak
+tabel (migracje nie zostały zastosowane) albo niedostępna baza jest logowany jako błąd, a API startuje; seed powtórzy
+się przy następnym starcie.
+
+**API** (`GET /api/semesters/current`): semestr, który zawiera dzisiejszą datę w strefie Europe/Warsaw (ADR-013), ze
+wszystkimi dniami posortowanymi po dacie (`kind`, `weekType`, `label` jak w bazie); między semestrami 404.
 Dni wolne można porównać z harmonogramem roku akademickiego (zarządzenie rektora, PDF na `pb.edu.pl`).
 Zamiany dni („wg rozkładu na piątek”, np. 17.06 i 23.06.2027) są poza zakresem (Q-14): w te dni aplikacja pokazuje
 zwykły plan danego dnia tygodnia.
@@ -377,7 +408,7 @@ Wszystkie odpowiedzi w JSON (camelCase), błędy jako `ProblemDetails`.
 | `GET /api/schedules/lite` | Lista planów (istnieje), rozszerzona o kierunek, semestr, `isActive` |
 | `GET /api/schedules/{id}` | Plan ze szczegółami (istnieje) |
 | `GET /api/schedules/{id}/changes?since=` | Historia zmian planu |
-| `GET /api/semesters/current` | Bieżący semestr z dniami |
+| `GET /api/semesters/current` | Bieżący semestr z dniami (istnieje, T1.5); 404 między semestrami |
 | `GET /api/occurrences?scheduleId&groups&from&to` | Terminy w zakresie dat; z ciasteczkiem uwzględnia reguły i wpisy użytkownika |
 | `GET /api/export.ics?scheduleId&groups&weeks` | Jednorazowy eksport (z ciasteczkiem: z korektami) |
 | `GET /api/teachers/{id}` | Nauczyciel z konsultacjami |
