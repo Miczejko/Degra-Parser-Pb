@@ -59,10 +59,23 @@ namespace degra_parser_api.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Data")
-                        .IsRequired()
                         .HasColumnType("jsonb");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Program")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SemesterNumber")
+                        .HasColumnType("integer");
+
                     b.Property<string>("SourceUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("StudyMode")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -74,6 +87,9 @@ namespace degra_parser_api.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SourceUrl")
+                        .IsUnique();
 
                     b.ToTable("schedules", (string)null);
                 });

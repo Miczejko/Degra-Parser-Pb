@@ -7,12 +7,20 @@ namespace degra_parser_api.Models
         public Guid Id { get; set; }
         public string Title { get; set; } = string.Empty;
         public DateTimeOffset UpdatedAt { get; set; }
-        public ParsedSchedule Data { get; set; } = default!;
+        // Parser output; null for a source found by discovery that the sync has not downloaded yet
+        public ParsedSchedule? Data { get; set; }
 
-        // URL of the PDF this schedule was parsed from (identifies the row for upsert)
+        // Current URL of the PDF, with degra's "?id=" query. Discovery matches rows by the path without the query,
+        // since the id changes when the PDF is re-uploaded, and then stores the new URL here.
         public string SourceUrl { get; set; } = string.Empty;
-        // SHA256 (hex) of the downloaded PDF, used to detect changes
+        // SHA256 (hex) of the downloaded PDF, used to detect changes; empty until the first sync
         public string ContentHash { get; set; } = string.Empty;
 
+        // Source metadata from the degra list page (FR-SYN-07); empty / 0 for rows that discovery has not seen yet
+        public string StudyMode { get; set; } = "";      // "stacjonarne"
+        public string Program { get; set; } = "";        // program code as in ScheduleSync:Programs, e.g. "INF1"
+        public int SemesterNumber { get; set; }
+        // False once the PDF is no longer listed on degra; inactive sources are not downloaded
+        public bool IsActive { get; set; } = true;
     }
 }

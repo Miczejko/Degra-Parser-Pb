@@ -26,6 +26,7 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
     private static Schedule NewSchedule(Guid? id = null) => new()
     {
         Id = id ?? Guid.NewGuid(),
+        SourceUrl = $"https://degra.test/{Guid.NewGuid():N}.pdf",   // unique per row (unique index)
         Title = "Plan 3A",
         UpdatedAt = new DateTimeOffset(2026, 11, 22, 12, 0, 0, TimeSpan.Zero),
         Data = SampleData()
@@ -132,15 +133,20 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         await Assert.ThrowsAsync<DbUpdateException>(() => db2.SaveChangesAsync());
     }
 
+    // A source found by discovery has a row before the sync downloads its PDF (T1.6)
     [Fact]
-    public async Task Null_data_is_rejected()
+    public async Task Row_without_data_is_stored()
     {
-        await using var db = fx.CreateContext();
         var schedule = NewSchedule();
-        schedule.Data = null!;
-        db.Schedules.Add(schedule);
+        schedule.Data = null;
+        await using (var db = fx.CreateContext())
+        {
+            db.Schedules.Add(schedule);
+            await db.SaveChangesAsync();
+        }
 
-        await Assert.ThrowsAnyAsync<Exception>(() => db.SaveChangesAsync());
+        await using var read = fx.CreateContext();
+        Assert.Null((await read.Schedules.SingleAsync(s => s.Id == schedule.Id)).Data);
     }
 
     [Fact]

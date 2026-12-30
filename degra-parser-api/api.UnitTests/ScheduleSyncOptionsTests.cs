@@ -14,8 +14,8 @@ public class ScheduleSyncOptionsTests
         var options = new ScheduleSyncOptions();
 
         Assert.Equal("ScheduleSync", ScheduleSyncOptions.SectionName);
-        Assert.Equal(60, options.IntervalMinutes);
-        Assert.Empty(options.Urls);
+        Assert.Equal(15, options.IntervalMinutes);
+        Assert.Equal(["INF1", "INF2"], options.ProgramsToSync);
         Assert.Equal(WeekPattern.WeekI, options.TopLeftTriangleWeek);
         Assert.Empty(options.TriangleWeekOverrides);
     }
@@ -101,6 +101,52 @@ public class ScheduleSyncOptionsTests
         Assert.True(result.Failed);
         Assert.Equal(2, result.Failures!.Count());
         Assert.Contains(result.Failures!, f => f.Contains("TriangleWeekOverrides:isi5"));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("rozklad.php?page=st")]
+    [InlineData("ftp://degra.wi.pb.edu.pl/rozklady/rozklad.php?page=st")]
+    public void List_page_url_must_be_absolute_http(string url)
+    {
+        var options = new ScheduleSyncOptions { ListPageUrl = url };
+
+        var result = new ScheduleSyncOptionsValidator().Validate(null, options);
+
+        Assert.True(result.Failed);
+        Assert.Contains(result.Failures!, f => f.Contains("ListPageUrl"));
+    }
+
+    [Fact]
+    public void Blank_program_is_rejected()
+    {
+        var options = new ScheduleSyncOptions { Programs = ["INF1", " "] };
+
+        var result = new ScheduleSyncOptionsValidator().Validate(null, options);
+
+        Assert.True(result.Failed);
+        Assert.Contains(result.Failures!, f => f.Contains("Programs"));
+    }
+
+    [Fact]
+    public void Without_programs_in_config_the_default_ones_are_synced()
+    {
+        var options = new ConfigurationBuilder().Build()
+            .GetSection(ScheduleSyncOptions.SectionName).Get<ScheduleSyncOptions>() ?? new ScheduleSyncOptions();
+
+        Assert.Equal(["INF1", "INF2"], options.ProgramsToSync);
+    }
+
+    [Fact]
+    public void Programs_from_config_replace_the_default()
+    {
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["ScheduleSync:Programs:0"] = "MS1" })
+            .Build();
+
+        var options = config.GetSection(ScheduleSyncOptions.SectionName).Get<ScheduleSyncOptions>()!;
+
+        Assert.Equal(["MS1"], options.ProgramsToSync);
     }
 
     [Fact]

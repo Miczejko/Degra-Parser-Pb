@@ -63,4 +63,29 @@ public class SchedulesControllerTests(PostgresFixture fx) : IClassFixture<Postgr
         Assert.True(ids.IndexOf(newer.Id) < ids.IndexOf(older.Id));   // sorted by UpdatedAt desc
         Assert.Equal("Nowszy", list.First(x => x.Id == newer.Id).Title);
     }
+
+    // Discovery adds a row before the sync downloads the PDF (T1.6): there is nothing to show yet
+    [Fact]
+    public async Task Schedule_not_downloaded_yet_is_not_served()
+    {
+        var pending = NewSchedule("Semestr I", DateTimeOffset.UtcNow);
+        pending.Data = null;
+        await using (var seed = fx.CreateContext())
+        {
+            seed.Schedules.Add(pending);
+            await seed.SaveChangesAsync();
+        }
+
+        await using var db = fx.CreateContext();
+        var controller = new SchedulesController(db);
+
+        var all = Assert.IsType<List<Schedule>>(
+            Assert.IsType<OkObjectResult>((await controller.GetAll(CancellationToken.None)).Result).Value);
+        var lite = Assert.IsType<List<ScheduleLiteDto>>(
+            Assert.IsType<OkObjectResult>((await controller.GetLite(CancellationToken.None)).Result).Value);
+
+        Assert.DoesNotContain(all, s => s.Id == pending.Id);
+        Assert.DoesNotContain(lite, s => s.Id == pending.Id);
+        Assert.IsType<NotFoundResult>((await controller.GetSchedule(pending.Id, CancellationToken.None)).Result);
+    }
 }

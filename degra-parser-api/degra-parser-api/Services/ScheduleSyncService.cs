@@ -4,15 +4,14 @@ using System.Text.Json;
 using ParseOptions = degra.parser.ParseOptions;
 using PlanParser = degra.parser.PlanParser;
 using degra_parser_api.Data;
-using degra_parser_api.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 namespace degra_parser_api.Services
 {
     /// <summary>
-    /// Periodically downloads the configured PDFs and, when a PDF changed,
-    /// parses it and upserts the result into the database (one row per SourceUrl).
+    /// Periodically downloads the PDF of every active source in <c>schedules</c> (rows added by
+    /// <see cref="SourceDiscoveryService"/>) and, when a PDF changed, parses it and stores the result in that row.
     /// </summary>
     public class ScheduleSyncService(
         IServiceScopeFactory scopeFactory,
@@ -26,8 +25,7 @@ namespace degra_parser_api.Services
         protected override async Task ExecuteAsync(CancellationToken ct)
         {
             var interval = TimeSpan.FromMinutes(Math.Max(1, _options.IntervalMinutes));
-            logger.LogInformation("Schedule sync started: {Count} source(s), every {Interval}",
-                _options.Urls.Count, interval);
+            logger.LogInformation("Schedule sync started: every {Interval}", interval);
 
             await SyncAllAsync(ct);
 
@@ -41,13 +39,39 @@ namespace degra_parser_api.Services
         // Public so tests can run exactly one round without waiting for the timer
         public async Task SyncAllAsync(CancellationToken ct)
         {
-            logger.LogInformation("Sync round started");
+            List<(Guid Id, string Url)> sources;
+            try
+            {
+                using var scope = scopeFactory.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                sources = (await db.Schedules
+                        .AsNoTracking()
+                        .Where(s => s.IsActive)
+                        .OrderBy(s => s.SourceUrl)
+                        .Select(s => new { s.Id, s.SourceUrl })   // not the jsonb column
+                        .ToListAsync(ct))
+                    .Select(s => (s.Id, s.SourceUrl))
+                    .ToList();
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                // Caught so a DB error does not stop the service (and with it the host) until the next round
+                logger.LogError(ex, "Sync round skipped: cannot read sources");
+                return;
+            }
 
-            foreach (var url in _options.Urls)
+            logger.LogInformation("Sync round started: {Count} active source(s)", sources.Count);
+
+            // One after another, never in parallel (NFR-EXT-01)
+            foreach (var (id, url) in sources)
             {
                 try
                 {
-                    await SyncOneAsync(url, ct);
+                    await SyncOneAsync(id, url, ct);
                 }
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
@@ -70,7 +94,7 @@ namespace degra_parser_api.Services
             return Convert.ToHexString(sha.GetHashAndReset());
         }
 
-        private async Task SyncOneAsync(string url, CancellationToken ct)
+        private async Task SyncOneAsync(Guid id, string url, CancellationToken ct)
         {
             logger.LogInformation("[{Url}] Downloading", url);
             var client = httpFactory.CreateClient();
@@ -83,16 +107,21 @@ namespace degra_parser_api.Services
             using var scope = scopeFactory.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-            var existing = await db.Schedules.FirstOrDefaultAsync(s => s.SourceUrl == url, ct);
+            var existing = await db.Schedules.FirstOrDefaultAsync(s => s.Id == id, ct);
+            if (existing is null)
+            {
+                logger.LogInformation("[{Url}] Source removed during the round, skipping", url);
+                return;
+            }
 
-            if (existing is not null && existing.ContentHash == hash)
+            if (existing.ContentHash == hash)
             {
                 logger.LogInformation("[{Url}] Unchanged (hash {Hash}), skipping", url, hash[..8]);
                 return;
             }
 
             logger.LogInformation("[{Url}] {Reason}, parsing",
-                url, existing is null ? "New source" : "PDF changed");
+                url, existing.Data is null ? "New source" : "PDF changed");
 
             var tempPath = Path.Combine(Path.GetTempPath(), $"degra-{Guid.NewGuid():N}.pdf");
             try
@@ -104,26 +133,10 @@ namespace degra_parser_api.Services
                 foreach (var warning in parsed.Warnings)
                     logger.LogWarning("[{Url}] Parser warning: {Warning}", url, warning);
 
-                var now = time.GetUtcNow();
-                if (existing is null)
-                {
-                    db.Schedules.Add(new Schedule
-                    {
-                        Id = Guid.NewGuid(),
-                        SourceUrl = url,
-                        Title = parsed.Title ?? url,
-                        UpdatedAt = now,
-                        ContentHash = hash,
-                        Data = parsed
-                    });
-                }
-                else
-                {
-                    existing.Title = parsed.Title ?? url;
-                    existing.UpdatedAt = now;
-                    existing.ContentHash = hash;
-                    existing.Data = parsed;
-                }
+                existing.Title = parsed.Title ?? existing.Title;
+                existing.UpdatedAt = time.GetUtcNow();
+                existing.ContentHash = hash;
+                existing.Data = parsed;
 
                 await db.SaveChangesAsync(ct);
                 logger.LogInformation("[{Url}] Saved to database", url);
