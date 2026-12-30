@@ -111,8 +111,8 @@ semesters
 academic_days                    -- jeden wiersz na każdy dzień semestru
   date              date PK
   semester_id       text FK → semesters
-  kind              text         -- classes | free
-  week_type         text NULL    -- I | II | both (I/II); NULL dla dni wolnych (w tym tygodni X)
+  kind              text         -- Classes | Free (nazwy enuma `DayKind`)
+  week_type         text NULL    -- I | II | Both (I/II; enum `WeekType`); NULL dla dni wolnych (w tym tygodni X)
   label             text NULL    -- np. 'Święto Niepodległości', 'Przerwa świąteczna'
 ```
 
@@ -157,8 +157,8 @@ Format pliku odpowiada obrazkowi, żeby przepisywanie było proste:
 Tygodnie X są pomijane w naprzemienności, a po tygodniu I/II znów jest I, więc typu nie da się pewnie wyliczać wzorem.)
 Każdy tydzień trwa od podanej daty do dnia przed kolejnym wpisem.
 Seed rozwija plik do wierszy `academic_days` (idempotentnie: wstaw lub zaktualizuj). Dni tygodnia typu `X`
-są zapisywane jako wolne (`kind = free`), bo X oznacza tydzień bez zajęć. Weekendy nie mają znaczenia dla studiów
-stacjonarnych. Tydzień `I/II` jest zapisywany jako `both`: odbywają się zajęcia obu typów tygodni (Q-14).
+są zapisywane jako wolne (`kind = Free`), bo X oznacza tydzień bez zajęć. Weekendy nie mają znaczenia dla studiów
+stacjonarnych. Tydzień `I/II` jest zapisywany jako `Both`: odbywają się zajęcia obu typów tygodni (Q-14).
 Dni wolne można porównać z harmonogramem roku akademickiego (zarządzenie rektora, PDF na `pb.edu.pl`).
 Zamiany dni („wg rozkładu na piątek”, np. 17.06 i 23.06.2027) są poza zakresem (Q-14): w te dni aplikacja pokazuje
 zwykły plan danego dnia tygodnia.
@@ -309,15 +309,15 @@ Wejście: zajęcia planu po filtrze grup, dni kalendarza akademickiego w zakresi
 
 ```
 dla każdego dnia d w zakresie:
-  jeśli d.kind = free → pomiń (dzień oznaczony w UI)
+  jeśli d.kind = Free → pomiń (dzień oznaczony w UI)
   weekday = isoWeekday(d.date)
   dla każdych zajęć z (day = weekday):
      reguła = reguła użytkownika dla pozycji (class_key, start, week_pattern), jeśli istnieje
      jeśli reguła:   odbywa się = pasuje(reguła, d)          → pewny
      w przeciwnym razie:
         Every       → odbywa się                                       → pewny
-        WeekI       → odbywa się, gdy d.week_type ∈ {I, both}          → niepewny
-        WeekII      → odbywa się, gdy d.week_type ∈ {II, both}         → niepewny
+        WeekI       → odbywa się, gdy d.week_type ∈ {I, Both}          → niepewny
+        WeekII      → odbywa się, gdy d.week_type ∈ {II, Both}         → niepewny
      jeśli odbywa się: termin(class_key, d.date, start)
 zastosuj wpisy: cancelled → status odwołany; moved → przenieś termin (zachowując pierwotny jako odniesienie);
                 pozostałe wpisy dołącz do terminu
