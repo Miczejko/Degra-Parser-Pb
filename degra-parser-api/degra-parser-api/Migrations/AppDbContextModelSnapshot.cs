@@ -22,6 +22,32 @@ namespace degra_parser_api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("degra_parser_api.Models.AcademicDay", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Label")
+                        .HasColumnType("text");
+
+                    b.Property<string>("SemesterId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("WeekType")
+                        .HasColumnType("text");
+
+                    b.HasKey("Date");
+
+                    b.HasIndex("SemesterId");
+
+                    b.ToTable("academic_days", (string)null);
+                });
+
             modelBuilder.Entity("degra_parser_api.Models.Schedule", b =>
                 {
                     b.Property<Guid>("Id")
@@ -50,6 +76,36 @@ namespace degra_parser_api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("schedules", (string)null);
+                });
+
+            modelBuilder.Entity("degra_parser_api.Models.Semester", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text");
+
+                    b.Property<DateOnly>("EndsOn")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("StartsOn")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("semesters", (string)null);
+                });
+
+            modelBuilder.Entity("degra_parser_api.Models.AcademicDay", b =>
+                {
+                    b.HasOne("degra_parser_api.Models.Semester", null)
+                        .WithMany("Days")
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("degra_parser_api.Models.Semester", b =>
+                {
+                    b.Navigation("Days");
                 });
 #pragma warning restore 612, 618
         }

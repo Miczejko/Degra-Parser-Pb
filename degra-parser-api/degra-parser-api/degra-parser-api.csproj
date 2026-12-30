@@ -24,6 +24,12 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <!-- Academic calendar files (T1.5): copied next to the dll, so the seeder and the tests can read them.
+       "Update", not "Include": the Web SDK already lists *.json as Content. -->
+  <ItemGroup>
+    <Content Update="Calendar\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\parser\degra.parser\degra.parser\degra.parser.csproj" />
   </ItemGroup>

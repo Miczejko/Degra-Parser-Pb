@@ -1,6 +1,11 @@
 @degra_parser_api_HostAddress = http://localhost:5212
 
-GET {{degra_parser_api_HostAddress}}/weatherforecast/
+### Current semester with its days (404 between semesters)
+GET {{degra_parser_api_HostAddress}}/api/semesters/current
+Accept: application/json
+
+### Schedules (list without data)
+GET {{degra_parser_api_HostAddress}}/api/schedules/lite
 Accept: application/json
 
 ###

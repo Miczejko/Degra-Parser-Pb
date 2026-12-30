@@ -21,6 +21,8 @@ builder.Services.AddOptions<ScheduleSyncOptions>()
     .ValidateOnStart();
 builder.Services.AddSingleton<IValidateOptions<ScheduleSyncOptions>, ScheduleSyncOptionsValidator>();
 builder.Services.AddHttpClient();
+// Hosted services start in registration order: the calendar is seeded before the first schedule sync.
+builder.Services.AddHostedService<CalendarSeedService>();
 builder.Services.AddHostedService<ScheduleSyncService>();
 
 var app = builder.Build();
