@@ -78,8 +78,9 @@ Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko
   niż „Studia …, kierunek …” (informacje ogólne, Erasmus) i linki bez „Semestr” (szkolenia biblioteczne).
   Nieznany kierunek lub stopień → ostrzeżenie w logach. Zapisana strona: `testData/degra-html/rozklad-st.html`.
 - **Kierunki**: synchronizowane są tylko kody z `ScheduleSync:Programs` (domyślnie `INF1`, `INF2`).
-- **Zapis**: wiersze `schedules` są dopasowywane po ścieżce URL-a bez query, bo degra zmienia `?id=` przy każdej
-  aktualizacji PDF-a; wtedy zmienia się tylko `source_url` w tym samym wierszu, a synchronizacja po hashu decyduje,
+- **Zapis**: wiersze `schedules` są dopasowywane po ścieżce URL-a bez query, bo `?id=` na degrze zmienia się także
+  wtedy, gdy PDF się nie zmienił (sprawdzone na żywo: nowe id przy kolejnym wyświetleniu listy, a stary adres zwraca
+  ten sam plik). Zmienia się wtedy tylko `source_url` w tym samym wierszu, a synchronizacja po hashu decyduje,
   czy parsować ponownie. Nowy PDF dostaje wiersz bez `data`; plan, którego nie ma na stronie, dostaje
   `is_active = false`, a gdy wróci, znowu `true`. Nieaktywne źródła nie są pobierane.
 - **Strona nieczytelna** (błąd HTTP, brak jakiegokolwiek planu na stronie, błąd bazy): nic się nie zmienia, zostają
@@ -88,6 +89,8 @@ Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko
   (domyślnie `PlanPB/1.0 (+https://github.com/Miczejko/Degra-Parser-Pb)`, NFR-EXT-02). Wszystkie opcje
   są walidowane przy starcie (`ValidateOnStart`).
 - **API**: `GET /api/schedules`, `/lite` i `/{id}` pomijają źródła, których PDF nie został jeszcze pobrany.
+- **Kolejność przy starcie**: serwisy działają równolegle, więc pierwsza runda synchronizacji czeka na koniec
+  pierwszej rundy wykrywania (`SourceDiscoveryGate`, najdłużej 5 min), żeby nowe plany nie czekały 15 min.
 
 ## 4.3 Model danych (docelowy)
 

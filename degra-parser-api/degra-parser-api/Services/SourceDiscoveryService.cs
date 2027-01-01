@@ -15,6 +15,7 @@ namespace degra_parser_api.Services
         IHttpClientFactory httpFactory,
         TimeProvider time,
         IOptions<ScheduleSyncOptions> options,
+        SourceDiscoveryGate gate,
         ILogger<SourceDiscoveryService> logger) : BackgroundService
     {
         private readonly ScheduleSyncOptions _options = options.Value;
@@ -25,7 +26,15 @@ namespace degra_parser_api.Services
             logger.LogInformation("Source discovery started: {Url}, every {Interval}",
                 _options.ListPageUrl, interval);
 
-            await DiscoverAllAsync(ct);
+            try
+            {
+                await DiscoverAllAsync(ct);
+            }
+            finally
+            {
+                // The first sync round waits for this, also when the round failed (it then uses the stored sources)
+                gate.FirstRoundFinished();
+            }
 
             using var timer = new PeriodicTimer(interval, time);
             while (await timer.WaitForNextTickAsync(ct))
@@ -95,8 +104,9 @@ namespace degra_parser_api.Services
         /// <summary>
         /// Makes the <c>schedules</c> rows match <paramref name="found"/>: a new PDF gets a row without data (the sync
         /// downloads it), a listed one gets its current URL and metadata and becomes active, and a row whose PDF is no
-        /// longer listed becomes inactive. Rows are matched by URL path, because degra changes the "?id=" query when
-        /// a PDF is re-uploaded. Public so tests can call it without the list page.
+        /// longer listed becomes inactive. Rows are matched by URL path, because the "?id=" query on degra changes
+        /// even when the PDF does not (seen live: a new id on each list page, the old one still serves the same file).
+        /// Public so tests can call it without the list page.
         /// </summary>
         public async Task SaveSourcesAsync(IReadOnlyList<DiscoveredSource> found, CancellationToken ct)
         {
@@ -126,8 +136,9 @@ namespace degra_parser_api.Services
                 }
                 else if (row.SourceUrl != url)
                 {
-                    // Same PDF, new "?id=": the sync compares the content hash and re-parses only if it changed
-                    logger.LogInformation("[{Url}] Source URL changed from {OldUrl}", url, row.SourceUrl);
+                    // New "?id=" on (almost) every round, usually for the same PDF: Debug, not to flood the logs.
+                    // The sync compares the content hash and re-parses only if the PDF changed.
+                    logger.LogDebug("[{Url}] Source URL changed from {OldUrl}", url, row.SourceUrl);
                 }
 
                 row.SourceUrl = url;
