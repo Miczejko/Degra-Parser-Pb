@@ -7,11 +7,26 @@ namespace degra_parser_api.Services
     {
         public const string SectionName = "ScheduleSync";
 
-        // How often the PDFs are checked
-        public int IntervalMinutes { get; set; } = 60;
+        // How often the PDFs are checked (FR-SYN-01: 15 min by default; degra is not asked more often, NFR-EXT-01)
+        public int IntervalMinutes { get; set; } = 15;
 
-        // PDF URLs on the degra site, one per schedule
-        public List<string> Urls { get; set; } = [];
+        public int DiscoveryIntervalMinutes { get; set; } = 60*6; //6h
+
+        // Sent with every request to degra (NFR-EXT-02): app name and repository link, no personal data
+        public string UserAgent { get; set; } = "PlanPB/1.0 (+https://github.com/Miczejko/Degra-Parser-Pb)";
+
+        // Degra page that lists the full-time schedule PDFs; read by SourceDiscoveryService
+        public string ListPageUrl { get; set; } = "https://degra.wi.pb.edu.pl/rozklady/rozklad.php?page=st";
+
+        // Programs whose schedules are synced, as codes built from the list page (program prefix + degree):
+        // INF1, INF2, IE1, MS1, MS2, DS1, CYB1. Empty here on purpose: the config binder appends to a pre-filled
+        // collection, so a default in the initializer could not be replaced. Use ProgramsToSync.
+        public string[] Programs { get; set; } = [];
+
+        public static readonly string[] DefaultPrograms = ["INF1", "INF2"];
+
+        /// <summary><see cref="Programs"/> from config, or <see cref="DefaultPrograms"/> when none is set.</summary>
+        public IReadOnlyList<string> ProgramsToSync => Programs.Length > 0 ? Programs : DefaultPrograms;
 
         // Week of the top-left triangle in a split cell, for every schedule without an override (WeekI or WeekII)
         public WeekPattern TopLeftTriangleWeek { get; set; } = WeekPattern.WeekI;
@@ -59,6 +74,19 @@ namespace degra_parser_api.Services
                     errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.TriangleWeekOverrides)}:{key} " +
                                $"must be WeekI or WeekII, was {week}");
             }
+
+            if (!Uri.TryCreate(options.ListPageUrl, UriKind.Absolute, out var listPage) ||
+                listPage.Scheme is not ("http" or "https"))
+                errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.ListPageUrl)} must be an absolute " +
+                           $"http(s) URL, was \"{options.ListPageUrl}\"");
+
+            if (string.IsNullOrWhiteSpace(options.UserAgent) ||
+                !new HttpRequestMessage().Headers.UserAgent.TryParseAdd(options.UserAgent))
+                errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.UserAgent)} must be a valid " +
+                           $"User-Agent like \"PlanPB/1.0 (+https://...)\", was \"{options.UserAgent}\"");
+
+            if (options.Programs.Any(string.IsNullOrWhiteSpace))
+                errors.Add($"{ScheduleSyncOptions.SectionName}:{nameof(options.Programs)} has an empty entry");
 
             return errors.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(errors);
         }

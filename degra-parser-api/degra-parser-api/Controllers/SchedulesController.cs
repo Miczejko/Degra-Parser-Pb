@@ -19,6 +19,7 @@ namespace degra_parser_api.Controllers
         {
             var schedules = await _db.Schedules
                 .AsNoTracking()
+                .Where(s => s.Data != null)     // discovered but not downloaded yet: nothing to show
                 .OrderByDescending(s => s.UpdatedAt)
                 .ToListAsync(ct);
 
@@ -31,7 +32,7 @@ namespace degra_parser_api.Controllers
         {
             var schedule = await _db.Schedules
                 .AsNoTracking()
-                .FirstOrDefaultAsync(s => s.Id == id, ct);
+                .FirstOrDefaultAsync(s => s.Id == id && s.Data != null, ct);
 
             return schedule is null ? NotFound() : Ok(schedule);
         }
@@ -42,6 +43,7 @@ namespace degra_parser_api.Controllers
         {
             var schedules = await _db.Schedules
                 .AsNoTracking()
+                .Where(s => s.Data != null)
                 .OrderByDescending(s => s.UpdatedAt)
                 .Select(s => new ScheduleLiteDto(s.Id, s.Title, s.UpdatedAt))
                 .ToListAsync(ct);

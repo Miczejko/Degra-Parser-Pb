@@ -16,6 +16,8 @@
             {
                 e.ToTable("schedules");
                 e.HasKey(v => v.Id);
+                // One row per PDF: discovery and sync both upsert by it
+                e.HasIndex(v => v.SourceUrl).IsUnique();
                 e.Property(v => v.Data)
                     .HasColumnType("jsonb")
                     .HasConversion(

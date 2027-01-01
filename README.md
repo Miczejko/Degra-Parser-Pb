@@ -79,8 +79,11 @@ The values must match the `.env` file from step 1.
 Check: `http://localhost:8080/health/db` (Docker) or `http://localhost:5212/health/db` (local)
 returns `Connection Healthy`.
 
-After startup, `ScheduleSyncService` downloads the PDFs from the URLs in `appsettings.json`
-(`ScheduleSync:Urls`) every `ScheduleSync:IntervalMinutes` minutes and stores the schedules in the database.
+After startup, `SourceDiscoveryService` reads the degra list page (`ScheduleSync:ListPageUrl`) every
+`ScheduleSync:DiscoveryIntervalMinutes` minutes (default 6 h) and stores the schedules of the programs in
+`ScheduleSync:Programs` (default `INF1`, `INF2`; codes are the program prefix + degree, e.g. `MS2`) as sources.
+A schedule that is no longer listed is marked inactive. `ScheduleSyncService` downloads the PDF of every active
+source every `ScheduleSync:IntervalMinutes` minutes (default 15) and stores the parsed schedule.
 
 Classes held only in week I or week II are drawn in the PDF as triangles in a cell. By default the top-left triangle
 is week I. `ScheduleSync:TopLeftTriangleWeek` (`WeekI` or `WeekII`) changes this for all schedules, and

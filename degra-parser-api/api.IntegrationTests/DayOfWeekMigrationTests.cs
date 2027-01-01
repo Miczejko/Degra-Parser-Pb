@@ -39,7 +39,7 @@ public class DayOfWeekMigrationTests(PostgresFixture fx) : IClassFixture<Postgre
         await db.Database.GetService<IMigrator>().MigrateAsync(MigrationBefore);
         await db.Database.ExecuteSqlAsync($"""
             INSERT INTO schedules ("Id", "Title", "UpdatedAt", "Data", "SourceUrl", "ContentHash")
-            VALUES ({id}, 'ISI 1', now(), {OldData}::jsonb, 'https://example.com/isi1.pdf', 'ABC123')
+            VALUES ({id}, 'ISI 1', now(), {OldData}::jsonb, {$"https://example.com/{id}.pdf"}, 'ABC123')
             """);
         return id;
     }

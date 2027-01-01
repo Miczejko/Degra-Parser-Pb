@@ -16,10 +16,12 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     private sealed class FakeSite : HttpMessageHandler
     {
         public Dictionary<string, byte[]> Files { get; } = new();
+        public List<string> Requested { get; } = [];
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             var url = request.RequestUri!.ToString();
+            Requested.Add(url);
             return Task.FromResult(Files.TryGetValue(url, out var bytes)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) }
                 : new HttpResponseMessage(HttpStatusCode.InternalServerError));
@@ -47,8 +49,21 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     // Each test uses its own unique URL, so tests sharing one database don't affect each other
     private static string NewUrl() => $"https://degra.test/{Guid.NewGuid():N}.pdf";
 
-    private ScheduleSyncService CreateService(FakeSite site, ManualTime time, params string[] urls) =>
-        CreateService(site, time, new ScheduleSyncOptions { Urls = [.. urls] });
+    // A source as discovery adds it: a row without data. Returns its URL.
+    private async Task<string> AddSourceAsync(string url, bool active = true)
+    {
+        await using var db = fx.CreateContext();
+        db.Schedules.Add(new degra_parser_api.Models.Schedule
+        {
+            Id = Guid.NewGuid(), SourceUrl = url, Title = "Semestr V", UpdatedAt = DateTimeOffset.UnixEpoch,
+            Program = "INF1", SemesterNumber = 5, IsActive = active,
+        });
+        await db.SaveChangesAsync();
+        return url;
+    }
+
+    private ScheduleSyncService CreateService(FakeSite site, ManualTime time) =>
+        CreateService(site, time, new ScheduleSyncOptions());
 
     private ScheduleSyncService CreateService(FakeSite site, ManualTime time, ScheduleSyncOptions syncOptions)
     {
@@ -69,30 +84,30 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     // ---- Tests ---------------------------------------------------------------------
 
     [Fact]
-    public async Task New_source_is_parsed_and_inserted()
+    public async Task New_source_is_parsed_into_its_row()
     {
-        var url = NewUrl();
+        var url = await AddSourceAsync(NewUrl());
         var pdf = Pdf("isi5.pdf");
         var site = new FakeSite { Files = { [url] = pdf } };
         var time = new ManualTime(new DateTimeOffset(2026, 11, 28, 12, 0, 0, TimeSpan.Zero));
 
-        await CreateService(site, time, url).SyncAllAsync(CancellationToken.None);
+        await CreateService(site, time).SyncAllAsync(CancellationToken.None);
 
         await using var db = fx.CreateContext();
         var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
 
         Assert.Equal(Hash(pdf), row.ContentHash);
         Assert.Equal(time.Now, row.UpdatedAt);
-        Assert.NotEmpty(row.Data.Entries);
+        Assert.NotEmpty(row.Data!.Entries);
     }
 
     [Fact]
     public async Task Unchanged_pdf_leaves_row_untouched()
     {
-        var url = NewUrl();
+        var url = await AddSourceAsync(NewUrl());
         var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
         var time = new ManualTime(new DateTimeOffset(2026, 11, 28, 12, 0, 0, TimeSpan.Zero));
-        var service = CreateService(site, time, url);
+        var service = CreateService(site, time);
 
         await service.SyncAllAsync(CancellationToken.None);
         var firstUpdate = time.Now;
@@ -110,10 +125,10 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     [Fact]
     public async Task Changed_pdf_updates_the_same_row()
     {
-        var url = NewUrl();
+        var url = await AddSourceAsync(NewUrl());
         var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
         var time = new ManualTime(new DateTimeOffset(2026, 11, 28, 12, 0, 0, TimeSpan.Zero));
-        var service = CreateService(site, time, url);
+        var service = CreateService(site, time);
 
         await service.SyncAllAsync(CancellationToken.None);
         Guid firstId;
@@ -137,17 +152,17 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     [Fact]
     public async Task Failing_download_does_not_block_other_sources()
     {
-        var broken = NewUrl();                       // not in FakeSite -> HTTP 500
-        var good = NewUrl();
+        var broken = await AddSourceAsync(NewUrl()); // not in FakeSite -> HTTP 500
+        var good = await AddSourceAsync(NewUrl());
         var site = new FakeSite { Files = { [good] = Pdf("isi5.pdf") } };
         var time = new ManualTime(DateTimeOffset.UtcNow);
 
         // must not throw, and the second URL must still be processed
-        await CreateService(site, time, broken, good).SyncAllAsync(CancellationToken.None);
+        await CreateService(site, time).SyncAllAsync(CancellationToken.None);
 
         await using var db = fx.CreateContext();
-        Assert.False(await db.Schedules.AnyAsync(s => s.SourceUrl == broken));
-        Assert.True(await db.Schedules.AnyAsync(s => s.SourceUrl == good));
+        Assert.Null((await db.Schedules.SingleAsync(s => s.SourceUrl == broken)).Data);   // stays not downloaded
+        Assert.NotNull((await db.Schedules.SingleAsync(s => s.SourceUrl == good)).Data);
     }
 
     // isi5: "Systemy mobilne" (SM) has Skoczylas in the top-left triangle
@@ -155,19 +170,18 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     {
         await using var db = fx.CreateContext();
         var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
-        return row.Data.Entries.First(e => e.SubjectShort == "SM" && e.Teacher!.Contains("Skoczylas")).WeekPattern;
+        return row.Data!.Entries.First(e => e.SubjectShort == "SM" && e.Teacher!.Contains("Skoczylas")).WeekPattern;
     }
 
     [Fact]
     public async Task Triangle_week_override_is_applied_to_matching_source()
     {
-        var flipped = $"https://degra.test/{Guid.NewGuid():N}/isi5.pdf?id=1";
-        var other = $"https://degra.test/{Guid.NewGuid():N}/isi1.pdf?id=2";
+        var flipped = await AddSourceAsync($"https://degra.test/{Guid.NewGuid():N}/isi5.pdf?id=1");
+        var other = await AddSourceAsync($"https://degra.test/{Guid.NewGuid():N}/isi1.pdf?id=2");
         var pdf = Pdf("isi5.pdf");
         var site = new FakeSite { Files = { [flipped] = pdf, [other] = pdf } };
         var options = new ScheduleSyncOptions
         {
-            Urls = [flipped, other],
             TriangleWeekOverrides = { ["isi5"] = WeekPattern.WeekII },
         };
 
@@ -180,18 +194,45 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     [Fact]
     public async Task Changed_triangle_setting_reparses_unchanged_pdf()
     {
-        var url = NewUrl();
+        var url = await AddSourceAsync(NewUrl());
         var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
         var time = new ManualTime(new DateTimeOffset(2026, 12, 23, 12, 0, 0, TimeSpan.Zero));
-        await CreateService(site, time, url).SyncAllAsync(CancellationToken.None);
+        await CreateService(site, time).SyncAllAsync(CancellationToken.None);
 
         // Same PDF, but the admin flipped the global setting and restarted the API
         time.Now = time.Now.AddHours(1);
-        var flipped = new ScheduleSyncOptions { Urls = [url], TopLeftTriangleWeek = WeekPattern.WeekII };
+        var flipped = new ScheduleSyncOptions { TopLeftTriangleWeek = WeekPattern.WeekII };
         await CreateService(site, time, flipped).SyncAllAsync(CancellationToken.None);
 
         Assert.Equal(WeekPattern.WeekII, await SkoczylasWeekAsync(fx, url));
         await using var db = fx.CreateContext();
         Assert.Equal(time.Now, (await db.Schedules.SingleAsync(s => s.SourceUrl == url)).UpdatedAt);
+    }
+
+    [Fact]
+    public async Task Inactive_source_is_not_downloaded()
+    {
+        var inactive = await AddSourceAsync(NewUrl(), active: false);
+        var site = new FakeSite { Files = { [inactive] = Pdf("isi5.pdf") } };
+
+        await CreateService(site, new ManualTime(DateTimeOffset.UtcNow)).SyncAllAsync(CancellationToken.None);
+
+        Assert.DoesNotContain(inactive, site.Requested);
+        await using var db = fx.CreateContext();
+        Assert.Null((await db.Schedules.SingleAsync(s => s.SourceUrl == inactive)).Data);
+    }
+
+    [Fact]
+    public async Task Parsed_title_replaces_the_list_page_label()
+    {
+        var url = await AddSourceAsync(NewUrl());
+        var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
+
+        await CreateService(site, new ManualTime(DateTimeOffset.UtcNow)).SyncAllAsync(CancellationToken.None);
+
+        await using var db = fx.CreateContext();
+        var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+        Assert.Equal(row.Data!.Title, row.Title);
+        Assert.Equal(("INF1", 5, true), (row.Program, row.SemesterNumber, row.IsActive));   // metadata kept
     }
 }

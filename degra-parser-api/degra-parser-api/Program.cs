@@ -20,9 +20,11 @@ builder.Services.AddOptions<ScheduleSyncOptions>()
     .Bind(builder.Configuration.GetSection(ScheduleSyncOptions.SectionName))
     .ValidateOnStart();
 builder.Services.AddSingleton<IValidateOptions<ScheduleSyncOptions>, ScheduleSyncOptionsValidator>();
-builder.Services.AddHttpClient();
-// Hosted services start in registration order: the calendar is seeded before the first schedule sync.
+builder.Services.AddDegraHttpClient();
+// Hosted services start in registration order: the calendar is seeded and the sources are discovered
+// before the first schedule sync.
 builder.Services.AddHostedService<CalendarSeedService>();
+builder.Services.AddHostedService<SourceDiscoveryService>();
 builder.Services.AddHostedService<ScheduleSyncService>();
 
 var app = builder.Build();
