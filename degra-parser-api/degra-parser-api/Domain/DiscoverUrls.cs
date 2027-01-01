@@ -126,7 +126,7 @@ public static class DiscoverUrls
 public record DiscoveredSource(
     Uri PdfUrl, string StudyMode, string ProgramName, string Program, int SemesterNo, string Label)
 {
-    /// <summary>"/rozklady/doc/isi1.pdf": the URL without the query, which changes when the PDF is re-uploaded.</summary>
+    /// <summary>"/rozklady/doc/isi1.pdf": the URL without the query, which changes even when the PDF does not.</summary>
     public string Path => PdfUrl.AbsolutePath;
 }
 

@@ -18,14 +18,23 @@ namespace degra_parser_api.Services
         IHttpClientFactory httpFactory,
         TimeProvider time,
         IOptions<ScheduleSyncOptions> options,
+        SourceDiscoveryGate gate,
         ILogger<ScheduleSyncService> logger) : BackgroundService
     {
+        // Longest wait for the first discovery round at startup; then the sync uses the sources already stored
+        public static readonly TimeSpan DiscoveryWaitTimeout = TimeSpan.FromMinutes(5);
+
         private readonly ScheduleSyncOptions _options = options.Value;
 
         protected override async Task ExecuteAsync(CancellationToken ct)
         {
             var interval = TimeSpan.FromMinutes(Math.Max(1, _options.IntervalMinutes));
-            logger.LogInformation("Schedule sync started: every {Interval}", interval);
+            logger.LogInformation("Schedule sync started: every {Interval}, after the first source discovery", interval);
+
+            // Otherwise the first round reads the sources before discovery has saved them
+            if (!await gate.WaitForFirstRoundAsync(DiscoveryWaitTimeout, time, ct))
+                logger.LogWarning("Source discovery did not finish within {Timeout}; syncing the stored sources",
+                    DiscoveryWaitTimeout);
 
             await SyncAllAsync(ct);
 

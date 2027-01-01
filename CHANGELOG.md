@@ -13,9 +13,11 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 - Pull request template and this changelog.
 - Automatic discovery of schedules: every 6 h the API reads the degra list of full-time schedules and keeps one
   source per PDF for the programs in `ScheduleSync:Programs` (default `INF1`, `INF2`), with study mode, program and
-  semester. A schedule that is no longer listed is marked inactive and is not downloaded; a re-uploaded PDF (new
-  `?id=` in its URL) keeps its row. A list page that cannot be read leaves the sources as they were. Requests to degra
-  send the `ScheduleSync:UserAgent` header. Requires the new EF Core migration `AddScheduleSourceMetadata`.
+  semester. A schedule that is no longer listed is marked inactive and is not downloaded; a new `?id=` in a PDF's URL
+  (degra changes it even for the same file) keeps its row. The first sync after startup waits for the first
+  discovery, so new schedules are downloaded right away. A list page that cannot be read leaves the sources as they
+  were. Requests to degra send the `ScheduleSync:UserAgent` header. Requires the new EF Core migration
+  `AddScheduleSourceMetadata`.
 - Academic calendar: semesters with every day marked as a class day of week I, II or both (I/II), or as a free day,
   written by hand from the university's calendar image to `Calendar/<semester>.json` (winter 2026/27 included).
   The file is validated and loaded into the new `semesters` and `academic_days` tables on every start;

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using degra.parser;
 using degra_parser_api.Data;
@@ -16,12 +17,12 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     private sealed class FakeSite : HttpMessageHandler
     {
         public Dictionary<string, byte[]> Files { get; } = new();
-        public List<string> Requested { get; } = [];
+        public ConcurrentQueue<string> Requested { get; } = new();   // read while the service runs
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             var url = request.RequestUri!.ToString();
-            Requested.Add(url);
+            Requested.Enqueue(url);
             return Task.FromResult(Files.TryGetValue(url, out var bytes)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) }
                 : new HttpResponseMessage(HttpStatusCode.InternalServerError));
@@ -65,7 +66,8 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     private ScheduleSyncService CreateService(FakeSite site, ManualTime time) =>
         CreateService(site, time, new ScheduleSyncOptions());
 
-    private ScheduleSyncService CreateService(FakeSite site, ManualTime time, ScheduleSyncOptions syncOptions)
+    private ScheduleSyncService CreateService(
+        FakeSite site, ManualTime time, ScheduleSyncOptions syncOptions, SourceDiscoveryGate? gate = null)
     {
         var services = new ServiceCollection()
             .AddDbContext<AppDbContext>(o => o.UseNpgsql(fx.ConnectionString))
@@ -78,6 +80,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
             new FakeHttpFactory(site),
             time,
             options,
+            gate ?? new SourceDiscoveryGate(),
             NullLogger<ScheduleSyncService>.Instance);
     }
 
@@ -234,5 +237,31 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
         Assert.Equal(row.Data!.Title, row.Title);
         Assert.Equal(("INF1", 5, true), (row.Program, row.SemesterNumber, row.IsActive));   // metadata kept
+    }
+
+    [Fact]
+    public async Task First_round_after_startup_waits_for_source_discovery()
+    {
+        var url = await AddSourceAsync(NewUrl());
+        var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
+        var gate = new SourceDiscoveryGate();
+        var service = CreateService(site, new ManualTime(DateTimeOffset.UtcNow), new ScheduleSyncOptions(), gate);
+
+        await service.StartAsync(CancellationToken.None);
+        try
+        {
+            await Task.Delay(TimeSpan.FromMilliseconds(500));
+            Assert.Empty(site.Requested);                      // nothing downloaded before discovery finished
+
+            gate.FirstRoundFinished();
+            var deadline = DateTime.UtcNow.AddSeconds(30);
+            while (!site.Requested.Contains(url) && DateTime.UtcNow < deadline)
+                await Task.Delay(50);
+            Assert.Contains(url, site.Requested);
+        }
+        finally
+        {
+            await service.StopAsync(CancellationToken.None);
+        }
     }
 }

@@ -45,7 +45,10 @@ public class SourceDiscoveryServiceTests(PostgresFixture fx) : IClassFixture<Pos
     // A file name prefix unique to the test, so rows of other tests in this class don't match
     private readonly string _p = Guid.NewGuid().ToString("N")[..8];
 
-    private SourceDiscoveryService CreateService(FakeListPage page, params string[] programs)
+    private SourceDiscoveryService CreateService(FakeListPage page, params string[] programs) =>
+        CreateService(page, new SourceDiscoveryGate(), programs);
+
+    private SourceDiscoveryService CreateService(FakeListPage page, SourceDiscoveryGate gate, params string[] programs)
     {
         var services = new ServiceCollection()
             .AddDbContext<AppDbContext>(o => o.UseNpgsql(fx.ConnectionString))
@@ -58,6 +61,7 @@ public class SourceDiscoveryServiceTests(PostgresFixture fx) : IClassFixture<Pos
             new FakeHttpFactory(page),
             _time,
             Options.Create(options),
+            gate,
             NullLogger<SourceDiscoveryService>.Instance);
     }
 
@@ -188,5 +192,33 @@ public class SourceDiscoveryServiceTests(PostgresFixture fx) : IClassFixture<Pos
 
         Assert.Null(saved);
         Assert.True((await RowAsync("isi7"))!.IsActive);
+    }
+
+    [Theory]
+    [InlineData(true)]     // page read and sources saved
+    [InlineData(false)]    // degra down: the sync must still start
+    public async Task First_round_opens_the_gate_for_the_sync(bool pageAvailable)
+    {
+        var page = new FakeListPage { Html = pageAvailable ? Page(("informatyka", "I", Link("isi1", "1", "Semestr I"))) : null };
+        var gate = new SourceDiscoveryGate();
+        var service = CreateService(page, gate);
+
+        await service.StartAsync(CancellationToken.None);
+        try
+        {
+            Assert.True(await gate.WaitForFirstRoundAsync(TimeSpan.FromSeconds(30), TimeProvider.System, CancellationToken.None));
+        }
+        finally
+        {
+            await service.StopAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task Gate_gives_up_after_the_timeout()
+    {
+        var gate = new SourceDiscoveryGate();    // discovery never finishes
+
+        Assert.False(await gate.WaitForFirstRoundAsync(TimeSpan.FromMilliseconds(50), TimeProvider.System, CancellationToken.None));
     }
 }

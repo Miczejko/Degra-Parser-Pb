@@ -11,7 +11,7 @@ namespace degra_parser_api.Models
         public ParsedSchedule? Data { get; set; }
 
         // Current URL of the PDF, with degra's "?id=" query. Discovery matches rows by the path without the query,
-        // since the id changes when the PDF is re-uploaded, and then stores the new URL here.
+        // since the id changes even when the PDF does not, and then stores the latest URL here.
         public string SourceUrl { get; set; } = string.Empty;
         // SHA256 (hex) of the downloaded PDF, used to detect changes; empty until the first sync
         public string ContentHash { get; set; } = string.Empty;
