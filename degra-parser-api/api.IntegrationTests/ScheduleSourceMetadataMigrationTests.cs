@@ -11,6 +11,7 @@ public class ScheduleSourceMetadataMigrationTests(PostgresFixture fx) : IClassFi
 {
     // The last migration before ours. If a migration is added in between, update this.
     private const string MigrationBefore = "20261230105020_AddAcademicCalendar";
+    private const string OurMigration = "20261230164727_AddScheduleSourceMetadata";
 
     private const string EmptyData =
         """{"title":"ISI 5","updatedAt":null,"timeSlots":[],"groups":[],"entries":[],"warnings":[]}""";
@@ -72,7 +73,7 @@ public class ScheduleSourceMetadataMigrationTests(PostgresFixture fx) : IClassFi
     [Fact]
     public async Task Down_drops_rows_without_data_and_keeps_the_others_then_up_works_again()
     {
-        await MigrateAsync();
+        await MigrateAsync(OurMigration);    // not the latest: the rows below use the columns of that time
         var withData = Guid.NewGuid();
         var withoutData = Guid.NewGuid();
         await InsertOldRowAsync(withData);

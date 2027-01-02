@@ -1,15 +1,22 @@
 import { Weekday } from './weekdays';
 
-export interface ScheduleLite {
-    id: string;
-    title: string;
-    updatedAt: string;
-}
-
-export interface Schedule {
+/** A schedule on the list (`GET /api/schedules`), without the parsed data. */
+export interface ScheduleSummary {
   id: string;
   title: string;
-  updatedAt: string;
+  studyMode: string;
+  program: string;
+  semesterNumber: number;
+  /** False once the PDF is no longer listed on degra. */
+  isActive: boolean;
+  /** When the content last changed. */
+  syncedAt: string | null;
+  /** When the content was last confirmed to be current, also if nothing changed. */
+  checkedAt: string | null;
+}
+
+/** A single schedule (`GET /api/schedules/{id}`). */
+export interface Schedule extends ScheduleSummary {
   sourceUrl: string;
   data: ParsedSchedule;
 }

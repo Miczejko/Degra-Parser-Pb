@@ -12,5 +12,5 @@ import { RouterLink } from '@angular/router';
 })
 export class ScheduleList {
   private readonly scheduleApi = inject(ScheduleApi);
-  protected readonly schedulesLite = toSignal(this.scheduleApi.getLite());
+  protected readonly schedules = toSignal(this.scheduleApi.getAll());
 }

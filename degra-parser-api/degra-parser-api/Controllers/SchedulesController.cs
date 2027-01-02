@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using degra_parser_api.Data;
-using degra_parser_api.Models;
 
 namespace degra_parser_api.Controllers
 {
@@ -13,44 +12,60 @@ namespace degra_parser_api.Controllers
 
         public SchedulesController(AppDbContext db) => _db = db;
 
-        // GET api/schedules - full schedules, including parsed Data
+        // GET api/schedules - list of schedules without the parsed Data (the jsonb column is not loaded).
+        // Active ones first, so a client that cuts the list drops the inactive ones.
         [HttpGet]
-        public async Task<ActionResult<List<Schedule>>> GetAll(CancellationToken ct)
+        public async Task<ActionResult<List<ScheduleSummaryDto>>> GetAll(CancellationToken ct)
         {
             var schedules = await _db.Schedules
                 .AsNoTracking()
                 .Where(s => s.Data != null)     // discovered but not downloaded yet: nothing to show
-                .OrderByDescending(s => s.UpdatedAt)
+                .OrderByDescending(s => s.IsActive)
+                .ThenByDescending(s => s.SyncedAt)
+                .Select(s => new ScheduleSummaryDto(
+                    s.Id, s.Title, s.StudyMode, s.Program, s.SemesterNumber, s.IsActive, s.SyncedAt, s.CheckedAt))
                 .ToListAsync(ct);
 
             return Ok(schedules);
         }
 
-        // GET api/schedules/{id} - single full schedule
+        // GET api/schedules/{id} - single schedule with the parsed Data
         [HttpGet("{id:guid}")]
-        public async Task<ActionResult<Schedule>> GetSchedule(Guid id, CancellationToken ct)
+        public async Task<ActionResult<ScheduleDetailDto>> GetSchedule(Guid id, CancellationToken ct)
         {
-            var schedule = await _db.Schedules
+            var s = await _db.Schedules
                 .AsNoTracking()
                 .FirstOrDefaultAsync(s => s.Id == id && s.Data != null, ct);
 
-            return schedule is null ? NotFound() : Ok(schedule);
-        }
-
-        // GET api/schedules/lite - only Id/Title/UpdatedAt, the jsonb column is not loaded
-        [HttpGet("lite")]
-        public async Task<ActionResult<List<ScheduleLiteDto>>> GetLite(CancellationToken ct)
-        {
-            var schedules = await _db.Schedules
-                .AsNoTracking()
-                .Where(s => s.Data != null)
-                .OrderByDescending(s => s.UpdatedAt)
-                .Select(s => new ScheduleLiteDto(s.Id, s.Title, s.UpdatedAt))
-                .ToListAsync(ct);
-
-            return Ok(schedules);
+            return s is null
+                ? NotFound()
+                : Ok(new ScheduleDetailDto(
+                    s.Id, s.Title, s.StudyMode, s.Program, s.SemesterNumber, s.IsActive, s.SyncedAt, s.CheckedAt,
+                    s.SourceUrl, s.Data!));
         }
     }
 
-    public record ScheduleLiteDto(Guid Id, string Title, DateTimeOffset UpdatedAt);
+    /// <summary>A schedule on the list. SyncedAt: content last changed; CheckedAt: content last confirmed current.</summary>
+    public record ScheduleSummaryDto(
+        Guid Id,
+        string Title,
+        string StudyMode,
+        string Program,
+        int SemesterNumber,
+        bool IsActive,
+        DateTimeOffset? SyncedAt,
+        DateTimeOffset? CheckedAt);
+
+    /// <summary>The same fields plus the source and the parser output. Internal fields (LastError, ContentHash) stay out.</summary>
+    public record ScheduleDetailDto(
+        Guid Id,
+        string Title,
+        string StudyMode,
+        string Program,
+        int SemesterNumber,
+        bool IsActive,
+        DateTimeOffset? SyncedAt,
+        DateTimeOffset? CheckedAt,
+        string SourceUrl,
+        degra.parser.Schedule Data);
 }

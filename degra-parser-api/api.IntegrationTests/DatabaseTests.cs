@@ -48,7 +48,9 @@ public class DatabaseTests(PostgresFixture fx) : IClassFixture<PostgresFixture>
 
         Assert.Contains("Id", columns);
         Assert.Contains("Title", columns);
-        Assert.Contains("UpdatedAt", columns);
+        Assert.Contains("SyncedAt", columns);
+        Assert.Contains("CheckedAt", columns);
+        Assert.Contains("LastError", columns);
         Assert.Contains("Data", columns);
     }
 
@@ -73,7 +75,9 @@ public class DatabaseTests(PostgresFixture fx) : IClassFixture<PostgresFixture>
 
         Assert.Equal("uuid", columnTypes["Id"]);
         Assert.Equal("text", columnTypes["Title"]);
-        Assert.Equal("timestamp with time zone", columnTypes["UpdatedAt"]);
+        Assert.Equal("timestamp with time zone", columnTypes["SyncedAt"]);
+        Assert.Equal("timestamp with time zone", columnTypes["CheckedAt"]);
+        Assert.Equal("text", columnTypes["LastError"]);
         Assert.Equal("jsonb", columnTypes["Data"]);
     }
 

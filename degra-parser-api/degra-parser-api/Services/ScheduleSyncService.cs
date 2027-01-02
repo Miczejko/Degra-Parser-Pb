@@ -89,6 +89,7 @@ namespace degra_parser_api.Services
                 catch (Exception ex)
                 {
                     logger.LogError(ex, "[{Url}] Sync failed", url);
+                    await SaveErrorAsync(id, url, ex, ct);
                 }
             }
 
@@ -101,6 +102,29 @@ namespace degra_parser_api.Services
             sha.AppendData(pdf);
             sha.AppendData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(options)));
             return Convert.ToHexString(sha.GetHashAndReset());
+        }
+
+        // Only LastError changes: the old data stays served, and CheckedAt keeps the time it was last confirmed
+        private async Task SaveErrorAsync(Guid id, string url, Exception error, CancellationToken ct)
+        {
+            try
+            {
+                // New context: the one that failed may still hold changes that cannot be saved
+                using var scope = scopeFactory.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                await db.Schedules
+                    .Where(s => s.Id == id)
+                    .ExecuteUpdateAsync(u => u.SetProperty(s => s.LastError, error.Message), ct);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                // E.g. the database is down, which may be why the sync failed; the other sources still get their turn
+                logger.LogError(ex, "[{Url}] Saving the sync error failed", url);
+            }
         }
 
         private async Task SyncOneAsync(Guid id, string url, CancellationToken ct)
@@ -123,8 +147,14 @@ namespace degra_parser_api.Services
                 return;
             }
 
+            // Saved only if the rest succeeds
+            var now = time.GetUtcNow();
+            existing.CheckedAt = now;
+            existing.LastError = null;
+
             if (existing.ContentHash == hash)
             {
+                await db.SaveChangesAsync(ct);
                 logger.LogInformation("[{Url}] Unchanged (hash {Hash}), skipping", url, hash[..8]);
                 return;
             }
@@ -143,7 +173,7 @@ namespace degra_parser_api.Services
                     logger.LogWarning("[{Url}] Parser warning: {Warning}", url, warning);
 
                 existing.Title = parsed.Title ?? existing.Title;
-                existing.UpdatedAt = time.GetUtcNow();
+                existing.SyncedAt = now;
                 existing.ContentHash = hash;
                 existing.Data = parsed;
 

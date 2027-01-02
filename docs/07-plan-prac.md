@@ -108,7 +108,7 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 
 #### T1.7 Porządki w tabeli i API planów
 - `UpdatedAt` → `synced_at` (zmiana treści) + `checked_at` + `last_error`; migracja z zachowaniem danych.
-- `GET /api/schedules` (pełne plany) usunięty lub zastąpiony; `lite` rozszerzony o metadane z T1.6.
+- `GET /api/schedules` zwraca lekką listę z metadanymi z T1.6 (zamiast pełnych planów) i zastępuje `/lite`.
 - **Testy:** integracyjne kontrolera i synchronizacji (zaktualizowane istniejące).
 
 #### T1.8 Walidacja wyniku synchronizacji

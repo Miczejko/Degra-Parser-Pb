@@ -6,7 +6,13 @@ namespace degra_parser_api.Models
     {
         public Guid Id { get; set; }
         public string Title { get; set; } = string.Empty;
-        public DateTimeOffset UpdatedAt { get; set; }
+        // When the stored content last changed; null until the first successful sync
+        public DateTimeOffset? SyncedAt { get; set; }
+        // When the sync last confirmed that the content is current, also if nothing changed. A failed attempt does not
+        // move it, so an old value means the data may be stale.
+        public DateTimeOffset? CheckedAt { get; set; }
+        // Why the last sync attempt failed; null after a successful one. For the admin, not served by the API.
+        public string? LastError { get; set; }
         // Parser output; null for a source found by discovery that the sync has not downloaded yet
         public ParsedSchedule? Data { get; set; }
 
