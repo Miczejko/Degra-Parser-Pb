@@ -117,9 +117,8 @@ namespace degra_parser_api.Services
             var rows = await db.Schedules.ToListAsync(ct);
             var byPath = rows
                 .GroupBy(r => PathOf(r.SourceUrl))
-                .ToDictionary(g => g.Key, g => g.OrderByDescending(r => r.UpdatedAt).First());
+                .ToDictionary(g => g.Key, g => g.OrderByDescending(r => r.SyncedAt).First());
 
-            var now = time.GetUtcNow();
             var listed = new HashSet<Guid>();
             int added = 0, deactivated = 0;
 
@@ -128,7 +127,7 @@ namespace degra_parser_api.Services
                 var url = source.PdfUrl.ToString();
                 if (!byPath.TryGetValue(source.Path, out var row))
                 {
-                    row = new Schedule { Id = Guid.NewGuid(), Title = source.Label, UpdatedAt = now };
+                    row = new Schedule { Id = Guid.NewGuid(), Title = source.Label };
                     db.Schedules.Add(row);
                     added++;
                     logger.LogInformation("[{Url}] New source ({Program}, semester {Semester})",

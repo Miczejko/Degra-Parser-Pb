@@ -28,7 +28,9 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         Id = id ?? Guid.NewGuid(),
         SourceUrl = $"https://degra.test/{Guid.NewGuid():N}.pdf",   // unique per row (unique index)
         Title = "Plan 3A",
-        UpdatedAt = new DateTimeOffset(2026, 11, 22, 12, 0, 0, TimeSpan.Zero),
+        SyncedAt = new DateTimeOffset(2026, 11, 22, 12, 0, 0, TimeSpan.Zero),
+        CheckedAt = new DateTimeOffset(2026, 11, 23, 12, 0, 0, TimeSpan.Zero),
+        LastError = "HTTP 500",
         Data = SampleData()
     };
 
@@ -65,7 +67,9 @@ public class ScheduleBehaviorTests(PostgresFixture fx) : IClassFixture<PostgresF
         var loaded = await read.Schedules.SingleAsync(s => s.Id == schedule.Id);
 
         Assert.Equal(schedule.Title, loaded.Title);
-        Assert.Equal(schedule.UpdatedAt.UtcDateTime, loaded.UpdatedAt.UtcDateTime);
+        Assert.Equal(schedule.SyncedAt, loaded.SyncedAt);
+        Assert.Equal(schedule.CheckedAt, loaded.CheckedAt);
+        Assert.Equal(schedule.LastError, loaded.LastError);
     }
 
     [Fact]

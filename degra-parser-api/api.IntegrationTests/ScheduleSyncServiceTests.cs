@@ -18,11 +18,14 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
     {
         public Dictionary<string, byte[]> Files { get; } = new();
         public ConcurrentQueue<string> Requested { get; } = new();   // read while the service runs
+        public Action? OnRequest { get; init; }
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             var url = request.RequestUri!.ToString();
             Requested.Enqueue(url);
+            OnRequest?.Invoke();
+            ct.ThrowIfCancellationRequested();
             return Task.FromResult(Files.TryGetValue(url, out var bytes)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) }
                 : new HttpResponseMessage(HttpStatusCode.InternalServerError));
@@ -34,7 +37,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
     }
 
-    // Clock we can move by hand, so "UpdatedAt" assertions are deterministic
+    // Clock we can move by hand, so timestamp assertions are deterministic
     private sealed class ManualTime(DateTimeOffset start) : TimeProvider
     {
         public DateTimeOffset Now { get; set; } = start;
@@ -56,7 +59,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         await using var db = fx.CreateContext();
         db.Schedules.Add(new degra_parser_api.Models.Schedule
         {
-            Id = Guid.NewGuid(), SourceUrl = url, Title = "Semestr V", UpdatedAt = DateTimeOffset.UnixEpoch,
+            Id = Guid.NewGuid(), SourceUrl = url, Title = "Semestr V",
             Program = "INF1", SemesterNumber = 5, IsActive = active,
         });
         await db.SaveChangesAsync();
@@ -100,12 +103,14 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
 
         Assert.Equal(Hash(pdf), row.ContentHash);
-        Assert.Equal(time.Now, row.UpdatedAt);
+        Assert.Equal(time.Now, row.SyncedAt);
+        Assert.Equal(time.Now, row.CheckedAt);
+        Assert.Null(row.LastError);
         Assert.NotEmpty(row.Data!.Entries);
     }
 
     [Fact]
-    public async Task Unchanged_pdf_leaves_row_untouched()
+    public async Task Unchanged_pdf_only_moves_CheckedAt()
     {
         var url = await AddSourceAsync(NewUrl());
         var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
@@ -122,7 +127,8 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         var rows = await db.Schedules.Where(s => s.SourceUrl == url).ToListAsync();
 
         var row = Assert.Single(rows);
-        Assert.Equal(firstUpdate, row.UpdatedAt);    // not rewritten
+        Assert.Equal(firstUpdate, row.SyncedAt);     // not rewritten
+        Assert.Equal(time.Now, row.CheckedAt);
     }
 
     [Fact]
@@ -149,7 +155,8 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
 
         Assert.Equal(firstId, row.Id);               // upsert, not a second row
         Assert.Equal(Hash(newPdf), row.ContentHash);
-        Assert.Equal(time.Now, row.UpdatedAt);
+        Assert.Equal(time.Now, row.SyncedAt);
+        Assert.Equal(time.Now, row.CheckedAt);
     }
 
     [Fact]
@@ -164,8 +171,66 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         await CreateService(site, time).SyncAllAsync(CancellationToken.None);
 
         await using var db = fx.CreateContext();
-        Assert.Null((await db.Schedules.SingleAsync(s => s.SourceUrl == broken)).Data);   // stays not downloaded
-        Assert.NotNull((await db.Schedules.SingleAsync(s => s.SourceUrl == good)).Data);
+        var brokenRow = await db.Schedules.SingleAsync(s => s.SourceUrl == broken);
+        Assert.Null(brokenRow.Data);                 // stays not downloaded
+        Assert.Null(brokenRow.SyncedAt);
+        Assert.Null(brokenRow.CheckedAt);
+        Assert.Contains("500", brokenRow.LastError);
+
+        var goodRow = await db.Schedules.SingleAsync(s => s.SourceUrl == good);
+        Assert.NotNull(goodRow.Data);
+        Assert.Null(goodRow.LastError);
+    }
+
+    [Theory]
+    [InlineData(false)]    // download fails (HTTP 500)
+    [InlineData(true)]     // downloaded, but it is not a PDF: parsing fails
+    public async Task Failed_sync_keeps_old_data_and_times_until_the_next_success(bool notAPdf)
+    {
+        var url = await AddSourceAsync(NewUrl());
+        var pdf = Pdf("isi5.pdf");
+        var site = new FakeSite { Files = { [url] = pdf } };
+        var time = new ManualTime(new DateTimeOffset(2026, 11, 28, 12, 0, 0, TimeSpan.Zero));
+        var service = CreateService(site, time);
+        await service.SyncAllAsync(CancellationToken.None);
+        var firstSync = time.Now;
+
+        if (notAPdf) site.Files[url] = "<html>maintenance</html>"u8.ToArray();
+        else site.Files.Remove(url);
+        time.Now = firstSync.AddHours(1);
+        await service.SyncAllAsync(CancellationToken.None);
+
+        await using (var db = fx.CreateContext())
+        {
+            var failed = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+            Assert.False(string.IsNullOrEmpty(failed.LastError));
+            Assert.Equal((firstSync, firstSync), (failed.SyncedAt, failed.CheckedAt));
+            Assert.Equal(Hash(pdf), failed.ContentHash);
+            Assert.NotEmpty(failed.Data!.Entries);
+        }
+
+        site.Files[url] = pdf;                       // degra works again, with the same PDF
+        time.Now = firstSync.AddHours(2);
+        await service.SyncAllAsync(CancellationToken.None);
+
+        await using var read = fx.CreateContext();
+        var row = await read.Schedules.SingleAsync(s => s.SourceUrl == url);
+        Assert.Null(row.LastError);
+        Assert.Equal((firstSync, time.Now), (row.SyncedAt, row.CheckedAt));
+    }
+
+    [Fact]
+    public async Task Shutdown_during_a_download_is_not_saved_as_an_error()
+    {
+        var url = await AddSourceAsync(NewUrl());
+        using var cts = new CancellationTokenSource();
+        var site = new FakeSite { OnRequest = cts.Cancel };
+        var service = CreateService(site, new ManualTime(DateTimeOffset.UtcNow));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => service.SyncAllAsync(cts.Token));
+
+        await using var db = fx.CreateContext();
+        Assert.Null((await db.Schedules.SingleAsync(s => s.SourceUrl == url)).LastError);
     }
 
     // isi5: "Systemy mobilne" (SM) has Skoczylas in the top-left triangle
@@ -209,7 +274,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
 
         Assert.Equal(WeekPattern.WeekII, await SkoczylasWeekAsync(fx, url));
         await using var db = fx.CreateContext();
-        Assert.Equal(time.Now, (await db.Schedules.SingleAsync(s => s.SourceUrl == url)).UpdatedAt);
+        Assert.Equal(time.Now, (await db.Schedules.SingleAsync(s => s.SourceUrl == url)).SyncedAt);
     }
 
     [Fact]

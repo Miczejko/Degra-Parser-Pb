@@ -5,7 +5,7 @@ GET {{degra_parser_api_HostAddress}}/api/semesters/current
 Accept: application/json
 
 ### Schedules (list without data)
-GET {{degra_parser_api_HostAddress}}/api/schedules/lite
+GET {{degra_parser_api_HostAddress}}/api/schedules
 Accept: application/json
 
 ###
