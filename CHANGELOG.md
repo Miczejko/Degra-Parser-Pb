@@ -11,6 +11,10 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 ### Added
 
 - Pull request template and this changelog.
+- Validation of synced schedules: a new version is rejected, and the last good one stays, when the parser fails, finds
+  no classes, or more than 30% of the classes disappeared. The reason is logged as a warning and stored in
+  `LastError`; the next round tries again. The 30% rule does not apply to the first change after a new semester
+  starts (by the academic calendar) or when `ContentHash` was cleared.
 - Automatic discovery of schedules: every 6 h the API reads the degra list of full-time schedules and keeps one
   source per PDF for the programs in `ScheduleSync:Programs` (default `INF1`, `INF2`), with study mode, program and
   semester. A schedule that is no longer listed is marked inactive and is not downloaded; a new `?id=` in a PDF's URL

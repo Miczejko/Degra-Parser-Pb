@@ -11,7 +11,7 @@ Kolumna „Etap” odwołuje się do kamieni milowych z [07-plan-prac.md](07-pla
 |---|---|---|---|
 | FR-SYN-01 | System sam ustala listę PDF-ów planów z degry (studia stacjonarne) i pobiera je co ustalony interwał (domyślnie 15 min, maks. 30 min). Synchronizowane są tylko kierunki z listy w konfiguracji (na start `INF1` i `INF2`; później ewentualnie `IE1`, `MS1`, `MS2`, `DS1`, `CYB1`); dodanie kierunku = zmiana konfiguracji | M | M1 |
 | FR-SYN-02 | PDF jest parsowany tylko wtedy, gdy zmienił się jego hash SHA-256 (istnieje) | M | gotowe |
-| FR-SYN-03 | Wynik parsowania jest odrzucany (zostaje ostatnia dobra wersja), jeśli: parser rzucił wyjątek, zwrócił 0 zajęć albo w porównaniu z poprzednią wersją zniknęło > 30% zajęć. Zdarzenie jest logowane jako ostrzeżenie | M | M1 |
+| FR-SYN-03 | Wynik parsowania jest odrzucany (zostaje ostatnia dobra wersja), jeśli: parser rzucił wyjątek, zwrócił 0 zajęć albo w porównaniu z poprzednią wersją zniknęło > 30% zajęć (nie dotyczy pierwszej zmiany po rozpoczęciu nowego semestru). Zdarzenie jest logowane jako ostrzeżenie | M | M1 |
 | FR-SYN-04 | Parser zamienia oznaczenia tygodni na pole `WeekPattern`: blok pełny → `Every`, trójkątne pole → `WeekI` albo `WeekII`; pole z jednym trójkątem to zajęcia tylko w tym tygodniu. Domyślnie lewy górny trójkąt = tydzień I; przypisanie można zmienić w konfiguracji, globalnie i dla pojedynczego kierunku | M | M1 |
 | FR-SYN-05 | Parser zwraca dzień tygodnia jako wartość liczbową / enum, a nie polski napis | M | M1 |
 | FR-SYN-06 | Endpoint stanu synchronizacji zwraca czas ostatniej udanej synchronizacji i liczbę błędów z ostatniej rundy | S | M1 |
