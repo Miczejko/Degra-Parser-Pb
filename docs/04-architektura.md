@@ -68,6 +68,21 @@ Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko
 5. **API**: odczyt planów, kalendarza i terminów; konto; wpisy i reguły; eksport `.ics`.
 6. **Frontend**: Angular; komunikacja wyłącznie z API pod tą samą domeną (`/api`, `/cal`).
 
+### Walidacja nowej wersji planu (T1.8)
+
+Nowa wersja jest odrzucana (`Domain/ScheduleValidator`, FR-SYN-03), gdy parser rzucił wyjątek, nie ma w niej zajęć
+albo brakuje w niej > 30% unikalnych kluczy (`ClassKey`) zapisanej wersji. Zmiana samej godziny, sali lub prowadzącego
+nie jest brakiem. Od T4.2 próg będzie liczony z wyniku `ScheduleMatcher`.
+
+- **Odrzucenie**: powód w `last_error` i ostrzeżenie w logach; `data`, `content_hash`, `synced_at` i `checked_at` bez
+  zmian, więc API podaje ostatnią dobrą wersję, a następna runda próbuje ponownie.
+- **Nowy semestr**: jeśli od `synced_at` zaczął się semestr z tabeli `semesters` (data w Warszawie), pierwsza zmiana
+  planu nie jest porównywana ze starą wersją. Plan opublikowany przed tą datą czeka na nią jako odrzucony, a potem
+  wchodzi sam. Wymaga kalendarza nowego semestru w `Calendar/`.
+- **Ręczne przyjęcie**: pusty `content_hash` też wyłącza porównanie:
+  `UPDATE schedules SET "ContentHash" = '' WHERE "Id" = '…';`. Tak samo działają migracje wymuszające ponowne
+  parsowanie, więc poprawka parsera, która zmienia klucze, nie jest odrzucana.
+
 ### Wykrywanie źródeł (T1.6)
 
 - **Parser strony** (`Domain/DiscoverUrls.ParsePdfUrls`, bez HTTP): strona `page=st` to ciąg `<h2>` z kierunkiem

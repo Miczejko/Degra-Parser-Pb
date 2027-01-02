@@ -113,6 +113,7 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 
 #### T1.8 Walidacja wyniku synchronizacji
 - Odrzucenie wersji: wyjątek parsera, 0 zajęć, > 30% kluczy zajęć ze starej wersji nieobecnych w nowej.
+- Reguła 30% nie dotyczy pierwszej zmiany po rozpoczęciu nowego semestru ani wierszy z pustym `content_hash`.
 - Odrzucenie zapisuje `last_error`, loguje Warning, nie zmienia `data` ani `content_hash` (ponowna próba w następnej rundzie).
 - **Wym.:** FR-SYN-03, NFR-REL-01, NFR-OBS-03. **Zależy:** T1.4, T1.7.
 - **Testy:** integracyjne: każdy z trzech warunków odrzucenia; poprawna wersja po odrzuconej jest przyjmowana.
