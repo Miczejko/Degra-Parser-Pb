@@ -33,7 +33,14 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 
 - Schedules are synced from the discovered sources instead of `ScheduleSync:Urls`, which is removed. PDFs are checked
   every 15 min by default (`ScheduleSync:IntervalMinutes`, was 1 min in `appsettings.json`).
-- `GET /api/schedules`, `/lite` and `/{id}` leave out sources whose PDF has not been downloaded yet.
+- `GET /api/schedules` returns the list of schedules without the parsed data and replaces `GET /api/schedules/lite`,
+  which is removed. Each item also has `studyMode`, `program`, `semesterNumber`, `isActive` and `checkedAt`; active
+  schedules come first, then the most recently changed.
+- `updatedAt` of a schedule is now `syncedAt` (when its content last changed), next to the new `checkedAt` (when it was
+  last confirmed current). The reason of a failed sync is stored in the database (`LastError`).
+  `GET /api/schedules/{id}` no longer returns `contentHash`. Requires the new EF Core migration
+  `SplitScheduleTimestamps`, which keeps the existing times.
+- `GET /api/schedules` and `/{id}` leave out sources whose PDF has not been downloaded yet.
 - Day of week is an English enum name (`"Monday"`) instead of a Polish string (`"Poniedziałek"`) in parser output
   and in the API (`entries[].day`). The frontend translates it to Polish for display. A data migration rewrites
   schedules already stored in the database and forces them to be re-parsed on the next sync.

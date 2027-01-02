@@ -44,9 +44,9 @@ CI (`.github/workflows/`) runs the same commands; each workflow triggers only on
 
 ## Architecture: the big picture
 
-`ScheduleSyncService` (a `BackgroundService`) downloads each PDF from `ScheduleSync:Urls`, hashes it, and only when the
-hash changed calls `PlanParser.Parse(path)` and upserts one `schedules` row per `SourceUrl`.
-`SchedulesController` serves `GET /api/schedules`, `/lite`, `/{id}`.
+`ScheduleSyncService` (a `BackgroundService`) downloads the PDF of every active source in `schedules` (rows added by
+`SourceDiscoveryService`), hashes it, and only when the hash changed calls `PlanParser.Parse(path)` and updates that row.
+`SchedulesController` serves `GET /api/schedules` (list without the parsed data) and `/{id}`.
 
 **The parser's output is stored as-is in a `jsonb` column** (ADR-012): `Schedule.Data` is the `degra.parser.Schedule`
 record, serialized by a value converter in `AppDbContext` (camelCase). There is no classes table. So the parser's

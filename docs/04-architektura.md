@@ -6,7 +6,7 @@
 |---|---|---|
 | `parser/degra.parser` | .NET 10, PdfPig | Parsuje PDF do `Schedule` (`TimeSlots`, `Groups`, `Entries`, `Warnings`). Test inwariantów na 4 PDF-ach w `testData/` |
 | `parser/.../cli` | .NET 10 | Narzędzie wiersza poleceń do ręcznego parsowania |
-| `degra-parser-api` | ASP.NET Core 10, EF Core, Npgsql | `SourceDiscoveryService` (co 6 h) czyta listę planów z degry (`page=st`) i zapisuje źródła wybranych kierunków w `schedules`; `ScheduleSyncService` (co 15 min) pobiera PDF każdego aktywnego źródła, porównuje hash, parsuje i zapisuje wynik w tym wierszu (kolumna `jsonb`). `SchedulesController`: `GET /api/schedules`, `/lite`, `/{id}`. `/health/db` |
+| `degra-parser-api` | ASP.NET Core 10, EF Core, Npgsql | `SourceDiscoveryService` (co 6 h) czyta listę planów z degry (`page=st`) i zapisuje źródła wybranych kierunków w `schedules`; `ScheduleSyncService` (co 15 min) pobiera PDF każdego aktywnego źródła, porównuje hash, parsuje i zapisuje wynik w tym wierszu (kolumna `jsonb`). `SchedulesController`: `GET /api/schedules` (lista bez danych planu), `/{id}`. `/health/db` |
 | `api.IntegrationTests` | xUnit, Testcontainers (PostgreSQL), WebApplicationFactory | Testy bazy, zachowania encji, synchronizacji (fałszywy HTTP i `TimeProvider`) i kontrolera |
 | `degra-parser-web` | Angular 22, signals, `httpResource`, Vitest, ESLint | Lista planów i widok planu pogrupowany po dniach (tabela) |
 | CI | GitHub Actions | `ci-backend.yml` i `ci-frontend.yml`, uruchamiane dla `main` i `develop` |
@@ -19,9 +19,9 @@
 | ~~Lista PDF-ów wpisana ręcznie, interwał 1 min~~ | `appsettings.json` | T1.6 (zrobione: źródła z listy planów na degrze, `ScheduleSync:Programs`, interwał 15 min) |
 | ~~Dzień tygodnia jako polski napis, porównywanie napisów we froncie~~ | `Models.cs`, `schedule-detail.ts` | T1.2 (zrobione: `DayOfWeek` zapisany jako `"Monday"`, polskie nazwy tylko w UI) |
 | ~~Brak stabilnego identyfikatora zajęć~~ | `ClassEntry` | T1.4 (zrobione: `Domain/ClassKey`, liczony w pamięci, §4.4 A) |
-| `UpdatedAt` oznacza czas synchronizacji, nie publikacji planu na degrze | `Schedule` (API) | T1.7 (dwa osobne pola) |
+| ~~`UpdatedAt` oznacza czas synchronizacji, nie publikacji planu na degrze~~ | `Schedule` (API) | T1.7 (zrobione: `SyncedAt`, `CheckedAt` i `LastError`) |
 | Model frontendu nie ma `groups` i `timeSlots` | `models.ts` | T2.1 |
-| `GET /api/schedules` zwraca wszystkie pełne plany (duża odpowiedź, nieużywane przez front) | `SchedulesController` | T1.7 (usunąć lub ograniczyć) |
+| ~~`GET /api/schedules` zwraca wszystkie pełne plany (duża odpowiedź, nieużywane przez front)~~ | `SchedulesController` | T1.7 (zrobione: zwraca lekką listę, zastąpił `/lite`) |
 | Kontener API uruchamiany z `ASPNETCORE_ENVIRONMENT: Development` | `docker-compose.yml` | T3.4 |
 | `UseHttpsRedirection` zbędne za Cloudflare (TLS kończy się na proxy) | `Program.cs` | T3.4 |
 | CI nie uruchamia się dla branchy funkcjonalnych | workflows | T0.2 |
@@ -88,7 +88,7 @@ Projekt `api.UnitTests` jest osobny, bo testy jednostkowe mają działać szybko
 - **Degra**: żądania po kolei, nigdy równolegle; każde z User-Agentem `ScheduleSync:UserAgent`
   (domyślnie `PlanPB/1.0 (+https://github.com/Miczejko/Degra-Parser-Pb)`, NFR-EXT-02). Wszystkie opcje
   są walidowane przy starcie (`ValidateOnStart`).
-- **API**: `GET /api/schedules`, `/lite` i `/{id}` pomijają źródła, których PDF nie został jeszcze pobrany.
+- **API**: `GET /api/schedules` i `/{id}` pomijają źródła, których PDF nie został jeszcze pobrany.
 - **Kolejność przy starcie**: serwisy działają równolegle, więc pierwsza runda synchronizacji czeka na koniec
   pierwszej rundy wykrywania (`SourceDiscoveryGate`, najdłużej 5 min), żeby nowe plany nie czekały 15 min.
 
@@ -109,9 +109,9 @@ schedules                        -- istniejąca tabela, rozszerzona
   is_active         bool         -- false, gdy plan zniknął z degry
   content_hash      text         -- pusty do pierwszej synchronizacji
   data              jsonb NULL   -- surowy wynik parsera (degra.parser.Schedule); NULL, dopóki PDF nie został pobrany
-  synced_at         timestamptz  -- ostatnia zmiana treści (obecne UpdatedAt)
-  checked_at        timestamptz  -- ostatnie sprawdzenie (także bez zmian)
-  last_error        text NULL    -- ostatni błąd pobrania/parsowania/walidacji
+  synced_at         timestamptz NULL  -- ostatnia zmiana treści; NULL do pierwszej synchronizacji
+  checked_at        timestamptz NULL  -- ostatnie udane sprawdzenie (także bez zmian); błąd go nie zmienia
+  last_error        text NULL    -- ostatni błąd pobrania/parsowania/walidacji; udana próba go czyści; nie jest w API
 
 schedule_changes
   id                uuid PK
@@ -430,7 +430,7 @@ Wszystkie odpowiedzi w JSON (camelCase), błędy jako `ProblemDetails`.
 
 | Metoda i ścieżka | Opis |
 |---|---|
-| `GET /api/schedules/lite` | Lista planów (istnieje), rozszerzona o kierunek, semestr, `isActive` |
+| `GET /api/schedules` | Lista planów bez danych (istnieje): kierunek, semestr, tryb, `isActive`, `syncedAt`, `checkedAt`; najpierw aktywne, potem od ostatnio zmienionych |
 | `GET /api/schedules/{id}` | Plan ze szczegółami (istnieje) |
 | `GET /api/schedules/{id}/changes?since=` | Historia zmian planu |
 | `GET /api/semesters/current` | Bieżący semestr z dniami (istnieje, T1.5); 404 między semestrami |
