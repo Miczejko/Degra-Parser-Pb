@@ -77,7 +77,8 @@ dotnet run
 The values must match the `.env` file from step 1.
 
 Check: `http://localhost:8080/health/db` (Docker) or `http://localhost:5212/health/db` (local)
-returns `Connection Healthy`.
+returns `Connection Healthy`. `/health/sync` shows the state of the schedule sync: 503 when no schedule was checked
+successfully in the last 2 h, `Degraded` with 200 when single schedules fail or the next academic calendar is missing.
 
 After startup, `SourceDiscoveryService` reads the degra list page (`ScheduleSync:ListPageUrl`) every
 `ScheduleSync:DiscoveryIntervalMinutes` minutes (default 6 h) and stores the schedules of the programs in

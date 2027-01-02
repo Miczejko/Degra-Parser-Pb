@@ -34,7 +34,7 @@ Kryteria akceptacji:
 | FR-CAL-05 | Kalendarz jest dostępny przez API (dla frontu i do weryfikacji) | M | M1 |
 | FR-CAL-06 | Każdy semestr ma inny kalendarz, więc obrazek trzeba odczytać co semestr. Narzędzie CLI odczytuje obrazek na podstawie kolorów komórek i daty pierwszego dnia semestru i generuje plik JSON do sprawdzenia i ewentualnej poprawki | S | M1 |
 | FR-CAL-07 | Podgląd kalendarza w tym samym układzie co obrazek uczelni (wiersze = dni, kolumny = tygodnie, kolory typów tygodni), do porównania z oryginałem przy review | S | M1 |
-| FR-CAL-08 | Gdy do końca semestru w bazie zostało mniej niż 21 dni, a nie ma kalendarza następnego semestru, `/health/sync` zgłasza ostrzeżenie | S | M1 |
+| FR-CAL-08 | Gdy do końca semestru w bazie zostało 7 dni lub mniej (także po jego zakończeniu), a nie ma kalendarza następnego semestru, `/health/sync` zgłasza ostrzeżenie | S | M1 |
 
 ## 2.3 Plan spersonalizowany (FR-PLAN)
 

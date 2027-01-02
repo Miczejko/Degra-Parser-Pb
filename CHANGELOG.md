@@ -11,6 +11,9 @@ Each milestone from `docs/07-plan-prac.md` is released as a minor version (M2 = 
 ### Added
 
 - Pull request template and this changelog.
+- `GET /health/sync`: time of the last successful sync, number of active sources and of those with an error, and
+  warnings. Returns 503 (`Unhealthy`) when the last success is more than 2 h old, 200 otherwise (`Healthy`, or
+  `Degraded` when a source fails or the calendar of the next semester is missing 7 days before the current one ends).
 - Validation of synced schedules: a new version is rejected, and the last good one stays, when the parser fails, finds
   no classes, or more than 30% of the classes disappeared. The reason is logged as a warning and stored in
   `LastError`; the next round tries again. The 30% rule does not apply to the first change after a new semester

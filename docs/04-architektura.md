@@ -83,6 +83,22 @@ nie jest brakiem. Od T4.2 próg będzie liczony z wyniku `ScheduleMatcher`.
   `UPDATE schedules SET "ContentHash" = '' WHERE "Id" = '…';`. Tak samo działają migracje wymuszające ponowne
   parsowanie, więc poprawka parsera, która zmienia klucze, nie jest odrzucana.
 
+### Stan synchronizacji (T1.9)
+
+`GET /health/sync` (publiczny): `status`, `lastSuccessAt`, `activeSources`, `sourcesWithError`, `warnings`.
+Liczone z aktywnych wierszy `schedules`, bez osobnej tabeli: ostatni sukces to najnowsze `checked_at`, źródło z błędem
+ma `last_error` (także wersja odrzucona w walidacji). Treść błędów jest tylko w bazie i logach.
+
+| `status` | Kiedy | HTTP |
+|---|---|---|
+| `Healthy` | wszystko działa | 200 |
+| `Degraded` | synchronizacja działa, ale źródło ma błąd albo jest ostrzeżenie | 200 |
+| `Unhealthy` | ostatni sukces > 2 h temu albo nie było żadnego | 503 |
+
+Jeden zepsuty plan nie daje 503, bo to problem z PDF-em, a nie z serwerem. Monitor (T3.7), który ma zgłaszać też
+`Degraded`, musi sprawdzać treść odpowiedzi, nie tylko kod. Ostrzeżenie o kalendarzu (FR-CAL-08) pojawia się 7 dni przed
+końcem ostatniego semestru w bazie i zostaje do dodania następnego.
+
 ### Wykrywanie źródeł (T1.6)
 
 - **Parser strony** (`Domain/DiscoverUrls.ParsePdfUrls`, bez HTTP): strona `page=st` to ciąg `<h2>` z kierunkiem
