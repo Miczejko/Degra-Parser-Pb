@@ -22,16 +22,16 @@ describe('ScheduleList', () => {
     await fixture.whenStable();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Ładowanie');
-    http.expectOne('/api/schedules/lite').flush([]);
+    http.expectOne('/api/schedules').flush([]);
   });
 
   it('renders a link to the details page for every schedule', async () => {
     const fixture = TestBed.createComponent(ScheduleList);
     await fixture.whenStable();
 
-    http.expectOne('/api/schedules/lite').flush([
-      { id: 'abc', title: 'ISI 1', updatedAt: '2026-11-28T10:00:00+00:00' },
-      { id: 'def', title: 'ISI 5', updatedAt: '2026-11-27T10:00:00+00:00' },
+    http.expectOne('/api/schedules').flush([
+      { id: 'abc', title: 'ISI 1', syncedAt: '2026-11-28T10:00:00+00:00' },
+      { id: 'def', title: 'ISI 5', syncedAt: '2026-11-27T10:00:00+00:00' },
     ]);
     await fixture.whenStable();
 
@@ -46,7 +46,7 @@ describe('ScheduleList', () => {
     const fixture = TestBed.createComponent(ScheduleList);
     await fixture.whenStable();
 
-    http.expectOne('/api/schedules/lite').flush([]);
+    http.expectOne('/api/schedules').flush([]);
     await fixture.whenStable();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Brak planów');

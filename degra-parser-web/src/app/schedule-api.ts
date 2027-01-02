@@ -1,13 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ScheduleLite } from './models';
+import { ScheduleSummary } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ScheduleApi {
     private readonly http = inject(HttpClient);
 
-    getLite(): Observable<ScheduleLite[]> {
-        return this.http.get<ScheduleLite[]>('/api/schedules/lite');
+    getAll(): Observable<ScheduleSummary[]> {
+        return this.http.get<ScheduleSummary[]>('/api/schedules');
     }
 }

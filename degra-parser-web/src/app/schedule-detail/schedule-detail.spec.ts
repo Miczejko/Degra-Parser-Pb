@@ -24,7 +24,12 @@ function entry(day: Weekday, start: string, subject: string): ClassEntry {
 const schedule: Schedule = {
   id: 'abc',
   title: 'ISI 1',
-  updatedAt: '2026-11-28T10:00:00+00:00',
+  studyMode: 'stacjonarne',
+  program: 'INF1',
+  semesterNumber: 1,
+  isActive: true,
+  syncedAt: '2026-11-28T10:00:00+00:00',
+  checkedAt: '2026-11-29T10:00:00+00:00',
   sourceUrl: 'https://example.com/isi1.pdf',
   data: {
     title: 'ISI 1',
