@@ -120,7 +120,8 @@ Oznaczenia w zadaniach: **Wym.**: realizowane wymagania; **Zależy**: zadania, k
 
 #### T1.9 Stan synchronizacji
 - `GET /health/sync`: czas ostatniej udanej rundy, liczba źródeł z błędem; status błędu, gdy ostatnia udana runda > 2 h temu.
-- **Wym.:** FR-SYN-06, NFR-OBS-02. **Testy:** integracyjne z `FakeTimeProvider`.
+- Ostrzeżenie o brakującym kalendarzu następnego semestru (7 dni przed końcem obecnego).
+- **Wym.:** FR-SYN-06, NFR-OBS-02, FR-CAL-08. **Testy:** integracyjne z `FakeTimeProvider`.
 
 #### T1.10 Kontrola parsera rozkładem spersonalizowanym
 - Parser listy tekstowej z `page=student` (format: „godz. 9:15-10:00 ćwiczenia z …, prowadzący … w sali …, grupa nr 1”).

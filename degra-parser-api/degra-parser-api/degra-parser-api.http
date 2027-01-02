@@ -1,5 +1,9 @@
 @degra_parser_api_HostAddress = http://localhost:5212
 
+### State of the schedule sync (503 when it stands still)
+GET {{degra_parser_api_HostAddress}}/health/sync
+Accept: application/json
+
 ### Current semester with its days (404 between semesters)
 GET {{degra_parser_api_HostAddress}}/api/semesters/current
 Accept: application/json
