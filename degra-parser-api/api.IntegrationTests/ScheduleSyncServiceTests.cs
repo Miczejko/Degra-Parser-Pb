@@ -5,8 +5,12 @@ using degra_parser_api.Data;
 using degra_parser_api.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using UglyToad.PdfPig.Content;
+using UglyToad.PdfPig.Core;
+using UglyToad.PdfPig.Fonts.Standard14Fonts;
+using UglyToad.PdfPig.Writer;
 using Xunit;
 
 public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<PostgresFixture>
@@ -44,6 +48,18 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         public override DateTimeOffset GetUtcNow() => Now;
     }
 
+    private sealed class ListLogger : ILogger<ScheduleSyncService>
+    {
+        public ConcurrentQueue<(LogLevel Level, string Text)> Entries { get; } = new();
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter) => Entries.Enqueue((logLevel, formatter(state, exception)));
+    }
+
+    private readonly ListLogger _log = new();
+
     // ---- Helpers -------------------------------------------------------------------
 
     private static byte[] Pdf(string name) => File.ReadAllBytes(Path.Combine("TestData", name));
@@ -66,6 +82,43 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         return url;
     }
 
+    // A PDF the parser reads without an error but finds no class in: one time slot, no blocks
+    private static byte[] PdfWithoutClasses()
+    {
+        var builder = new PdfDocumentBuilder();
+        var font = builder.AddStandard14Font(Standard14Font.Helvetica);
+        builder.AddPage(PageSize.A4).AddText("8:30-9:15", 10, new PdfPoint(50, 700), font);
+        return builder.Build();
+    }
+
+    // Replaces the stored version, as if it came from an older PDF. Returns what is stored now.
+    private async Task<degra_parser_api.Models.Schedule> StoreOldVersionAsync(
+        string url, Func<List<ClassEntry>, IEnumerable<ClassEntry>> change, string hash = "OLD")
+    {
+        await using var db = fx.CreateContext();
+        var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+        row.Data = row.Data! with { Entries = change(row.Data.Entries).ToList() };
+        row.ContentHash = hash;
+        await db.SaveChangesAsync();
+        return row;
+    }
+
+    // As many extra classes as there are now: in the next version half of the old ones "disappear"
+    private static IEnumerable<ClassEntry> WithAsManyOthers(List<ClassEntry> entries) =>
+        entries.Concat(entries.Select(e => e with { Subject = "Dawny: " + e.Subject }));
+
+    private async Task AssertRejectedAsync(degra_parser_api.Models.Schedule before, string reason)
+    {
+        await using var db = fx.CreateContext();
+        var row = await db.Schedules.SingleAsync(s => s.Id == before.Id);
+        Assert.Contains(reason, row.LastError);
+        Assert.Equal(before.ContentHash, row.ContentHash);       // so the next round tries again
+        Assert.Equal(before.Data!.Entries, row.Data!.Entries);
+        Assert.Equal((before.SyncedAt, before.CheckedAt), (row.SyncedAt, row.CheckedAt));
+        Assert.Contains(_log.Entries, e =>
+            e.Level == LogLevel.Warning && e.Text.Contains(before.SourceUrl) && e.Text.Contains(reason));
+    }
+
     private ScheduleSyncService CreateService(FakeSite site, ManualTime time) =>
         CreateService(site, time, new ScheduleSyncOptions());
 
@@ -84,7 +137,7 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
             time,
             options,
             gate ?? new SourceDiscoveryGate(),
-            NullLogger<ScheduleSyncService>.Instance);
+            _log);
     }
 
     // ---- Tests ---------------------------------------------------------------------
@@ -140,21 +193,18 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         var service = CreateService(site, time);
 
         await service.SyncAllAsync(CancellationToken.None);
-        Guid firstId;
-        await using (var db = fx.CreateContext())
-            firstId = (await db.Schedules.SingleAsync(s => s.SourceUrl == url)).Id;
-
-        // Same URL, but degra published a different PDF
-        var newPdf = Pdf("isi1.pdf");
-        site.Files[url] = newPdf;
+        // The stored version came from an older PDF: one class less, and the first one in another room
+        var old = await StoreOldVersionAsync(url, e => e.Skip(1).SkipLast(1).Prepend(e[0] with { Room = "stara" }));
         time.Now = time.Now.AddHours(1);
         await service.SyncAllAsync(CancellationToken.None);
 
         await using var read = fx.CreateContext();
         var row = Assert.Single(await read.Schedules.Where(s => s.SourceUrl == url).ToListAsync());
 
-        Assert.Equal(firstId, row.Id);               // upsert, not a second row
-        Assert.Equal(Hash(newPdf), row.ContentHash);
+        Assert.Equal(old.Id, row.Id);                // upsert, not a second row
+        Assert.Equal(Hash(Pdf("isi5.pdf")), row.ContentHash);
+        Assert.Equal(old.Data!.Entries.Count + 1, row.Data!.Entries.Count);
+        Assert.NotEqual("stara", row.Data.Entries[0].Room);
         Assert.Equal(time.Now, row.SyncedAt);
         Assert.Equal(time.Now, row.CheckedAt);
     }
@@ -217,6 +267,120 @@ public class ScheduleSyncServiceTests(PostgresFixture fx) : IClassFixture<Postgr
         var row = await read.Schedules.SingleAsync(s => s.SourceUrl == url);
         Assert.Null(row.LastError);
         Assert.Equal((firstSync, time.Now), (row.SyncedAt, row.CheckedAt));
+    }
+
+    // ---- Rejected versions (FR-SYN-03) ----------------------------------------------
+
+    private static readonly DateTimeOffset Start = new(2026, 11, 28, 12, 0, 0, TimeSpan.Zero);
+
+    // A source synced at `syncedAt` from isi5.pdf, with the fake site, clock and service to run more rounds
+    private async Task<(string Url, FakeSite Site, ManualTime Time, ScheduleSyncService Service)> SyncedSourceAsync(
+        DateTimeOffset syncedAt)
+    {
+        var url = await AddSourceAsync(NewUrl());
+        var site = new FakeSite { Files = { [url] = Pdf("isi5.pdf") } };
+        var time = new ManualTime(syncedAt);
+        var service = CreateService(site, time);
+        await service.SyncAllAsync(CancellationToken.None);
+        return (url, site, time, service);
+    }
+
+    [Fact]
+    public async Task Parser_exception_rejects_the_version()
+    {
+        var (url, site, time, service) = await SyncedSourceAsync(Start);
+        var before = await StoreOldVersionAsync(url, e => e);
+
+        site.Files[url] = "not a PDF"u8.ToArray();
+        time.Now = Start.AddHours(1);
+        await service.SyncAllAsync(CancellationToken.None);
+
+        await AssertRejectedAsync(before, "Parser failed");
+    }
+
+    [Fact]
+    public async Task Version_without_classes_is_rejected()
+    {
+        var (url, site, time, service) = await SyncedSourceAsync(Start);
+        var before = await StoreOldVersionAsync(url, e => e);
+
+        site.Files[url] = PdfWithoutClasses();
+        time.Now = Start.AddHours(1);
+        await service.SyncAllAsync(CancellationToken.None);
+
+        await AssertRejectedAsync(before, "No classes found");
+    }
+
+    [Fact]
+    public async Task Version_without_half_of_the_classes_is_rejected_and_a_good_one_is_accepted_later()
+    {
+        var (url, _, time, service) = await SyncedSourceAsync(Start);
+        var before = await StoreOldVersionAsync(url, WithAsManyOthers);
+
+        time.Now = Start.AddHours(1);
+        await service.SyncAllAsync(CancellationToken.None);
+        await AssertRejectedAsync(before, "classes disappeared");
+
+        // The next version is close to the stored one again
+        await StoreOldVersionAsync(url, e => e.Where(c => !c.Subject.StartsWith("Dawny: ")));
+        time.Now = Start.AddHours(2);
+        await service.SyncAllAsync(CancellationToken.None);
+
+        await using var db = fx.CreateContext();
+        var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+        Assert.Null(row.LastError);
+        Assert.Equal(Hash(Pdf("isi5.pdf")), row.ContentHash);
+        Assert.Equal((time.Now, time.Now), (row.SyncedAt, row.CheckedAt));
+    }
+
+    [Fact]
+    public async Task Cleared_hash_accepts_a_very_different_version()
+    {
+        var (url, _, time, service) = await SyncedSourceAsync(Start);
+        await StoreOldVersionAsync(url, WithAsManyOthers, hash: "");
+
+        time.Now = Start.AddHours(1);
+        await service.SyncAllAsync(CancellationToken.None);
+
+        await using var db = fx.CreateContext();
+        var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+        Assert.Null(row.LastError);
+        Assert.Equal(time.Now, row.SyncedAt);
+    }
+
+    [Fact]
+    public async Task Very_different_version_is_accepted_once_a_new_semester_starts()
+    {
+        // Far from the dates in the other tests, which share the database
+        await using (var db = fx.CreateContext())
+        {
+            db.Semesters.Add(new degra_parser_api.Models.Semester
+            {
+                Id = "sync-test", StartsOn = new DateOnly(2031, 3, 1), EndsOn = new DateOnly(2031, 6, 30),
+            });
+            await db.SaveChangesAsync();
+        }
+        var (url, _, time, service) = await SyncedSourceAsync(new DateTimeOffset(2031, 2, 10, 12, 0, 0, TimeSpan.Zero));
+        var before = await StoreOldVersionAsync(url, WithAsManyOthers);
+
+        time.Now = new DateTimeOffset(2031, 2, 28, 22, 30, 0, TimeSpan.Zero);    // 23:30 in Warsaw: not started yet
+        await service.SyncAllAsync(CancellationToken.None);
+        await AssertRejectedAsync(before, "classes disappeared");
+
+        time.Now = new DateTimeOffset(2031, 2, 28, 23, 30, 0, TimeSpan.Zero);    // 00:30 on 1 March in Warsaw
+        await service.SyncAllAsync(CancellationToken.None);
+        await using (var db = fx.CreateContext())
+        {
+            var row = await db.Schedules.SingleAsync(s => s.SourceUrl == url);
+            Assert.Null(row.LastError);
+            Assert.Equal(time.Now, row.SyncedAt);
+        }
+
+        // Only the first change is let through: later in the semester the versions are compared again
+        before = await StoreOldVersionAsync(url, WithAsManyOthers);
+        time.Now = time.Now.AddDays(10);
+        await service.SyncAllAsync(CancellationToken.None);
+        await AssertRejectedAsync(before, "classes disappeared");
     }
 
     [Fact]

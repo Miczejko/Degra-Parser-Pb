@@ -1,4 +1,5 @@
 using degra_parser_api.Data;
+using degra_parser_api.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,13 +10,11 @@ namespace degra_parser_api.Controllers
     [Route("api/semesters")]
     public class SemestersController(AppDbContext db, TimeProvider time) : ControllerBase
     {
-        private static readonly TimeZoneInfo Warsaw = TimeZoneInfo.FindSystemTimeZoneById("Europe/Warsaw");
-
         /// <summary>The semester that contains today's date in Warsaw, with all its days; 404 between semesters.</summary>
         [HttpGet("current")]
         public async Task<ActionResult<SemesterDto>> GetCurrent(CancellationToken ct)
         {
-            DateOnly today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(time.GetUtcNow(), Warsaw).DateTime);
+            DateOnly today = WarsawTime.DateOf(time.GetUtcNow());
 
             var semester = await db.Semesters
                 .AsNoTracking()

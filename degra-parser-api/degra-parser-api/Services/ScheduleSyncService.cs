@@ -4,6 +4,8 @@ using System.Text.Json;
 using ParseOptions = degra.parser.ParseOptions;
 using PlanParser = degra.parser.PlanParser;
 using degra_parser_api.Data;
+using degra_parser_api.Domain;
+using degra_parser_api.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -12,6 +14,8 @@ namespace degra_parser_api.Services
     /// <summary>
     /// Periodically downloads the PDF of every active source in <c>schedules</c> (rows added by
     /// <see cref="SourceDiscoveryService"/>) and, when a PDF changed, parses it and stores the result in that row.
+    /// A result that fails <see cref="ScheduleValidator"/> is rejected: the last good version stays (NFR-REL-01) and the
+    /// next round tries again.
     /// </summary>
     public class ScheduleSyncService(
         IServiceScopeFactory scopeFactory,
@@ -85,6 +89,12 @@ namespace degra_parser_api.Services
                 catch (OperationCanceledException) when (ct.IsCancellationRequested)
                 {
                     throw;
+                }
+                catch (ScheduleRejectedException ex)
+                {
+                    logger.LogWarning(ex.InnerException, "[{Url}] New version rejected, keeping the stored one: {Reason}",
+                        url, ex.Message);
+                    await SaveErrorAsync(id, url, ex, ct);
                 }
                 catch (Exception ex)
                 {
@@ -166,11 +176,15 @@ namespace degra_parser_api.Services
             try
             {
                 await File.WriteAllBytesAsync(tempPath, bytes, ct);
-                var parsed = PlanParser.Parse(tempPath, parseOptions);
+                var parsed = Parse(tempPath, parseOptions);
                 logger.LogInformation("[{Url}] Parsed {Entries} entries, {Warnings} warning(s)",
                     url, parsed.Entries.Count, parsed.Warnings.Count);
                 foreach (var warning in parsed.Warnings)
                     logger.LogWarning("[{Url}] Parser warning: {Warning}", url, warning);
+
+                var previous = await VersionToCompareAsync(db, existing, now, ct);
+                if (ScheduleValidator.RejectionReason(parsed, previous) is { } reason)
+                    throw new ScheduleRejectedException(reason);
 
                 existing.Title = parsed.Title ?? existing.Title;
                 existing.SyncedAt = now;
@@ -185,5 +199,49 @@ namespace degra_parser_api.Services
                 File.Delete(tempPath);
             }
         }
+
+        private static degra.parser.Schedule Parse(string path, ParseOptions options)
+        {
+            try
+            {
+                return PlanParser.Parse(path, options);
+            }
+            catch (Exception ex)
+            {
+                throw new ScheduleRejectedException($"Parser failed: {ex.Message}", ex);
+            }
+        }
+
+        /// <summary>
+        /// The stored version the new one must resemble, or null when a completely different schedule is expected:
+        /// <list type="bullet">
+        /// <item>nothing is stored yet;</item>
+        /// <item>the hash is empty: a migration or the admin cleared it to force the next version in;</item>
+        /// <item>a semester has started since the content last changed, so this is the new semester's schedule.</item>
+        /// </list>
+        /// </summary>
+        private async Task<degra.parser.Schedule?> VersionToCompareAsync(
+            AppDbContext db, Schedule stored, DateTimeOffset now, CancellationToken ct)
+        {
+            if (stored.Data is null || stored.ContentHash == "")
+                return null;
+
+            if (stored.SyncedAt is { } syncedAt)
+            {
+                var lastChange = WarsawTime.DateOf(syncedAt);
+                var today = WarsawTime.DateOf(now);
+                if (await db.Semesters.AnyAsync(s => s.StartsOn > lastChange && s.StartsOn <= today, ct))
+                {
+                    logger.LogInformation("[{Url}] First change in a new semester, not compared with the stored version",
+                        stored.SourceUrl);
+                    return null;
+                }
+            }
+
+            return stored.Data;
+        }
+
+        /// <summary>The downloaded PDF did not give a schedule good enough to replace the stored one (FR-SYN-03).</summary>
+        private sealed class ScheduleRejectedException(string reason, Exception? inner = null) : Exception(reason, inner);
     }
 }
